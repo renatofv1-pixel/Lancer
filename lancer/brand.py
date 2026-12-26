@@ -40,7 +40,7 @@ SCREENS = ("web/src/", "web/index.html", "ui-tui/src/", "apps/desktop/src/", "ap
            "gateway/", "hermes_cli/", "agent/", "tools/", "tui_gateway/", "cron/", "plugins/", "skills/")
 
 # "Hermes" como nome de produto. Fora: identificadores, caminhos, cabeçalhos X-Hermes-*, os modelos
-# Hermes 3/4 e os serviços operados pela Nous (renomeá-los diria que são da MaxiChat).
+# Hermes 3/4 e os serviços operados pela Nous (renomeá-los diria que são da MaxxiChat).
 _START = r"(?:(?<=\\[nt])|(?<![\w@/\\.$]))(?<!X-)"
 _NOUS_SERVICE = r"(?! (?:Cloud|Portal|Labs)\b)"
 _END = r"(?![\w/]|-\d|\.[A-Za-z]| \d\b)" + _NOUS_SERVICE

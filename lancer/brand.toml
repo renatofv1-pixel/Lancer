@@ -1,6 +1,6 @@
 # Identidade do produto. Mude aqui, rode `python3 lancer/brand.py build` e tudo acompanha.
 name = "Lancer"
-vendor = "MaxiChat"
+vendor = "MaxxiChat"
 glyph = "◆"                 # sucede o caduceu (☤ / ⚕) no terminal
 command = "lancer"          # comando mostrado ao usuário; `hermes` continua existindo por baixo
 image = "lancer"            # imagem Docker citada nas mensagens de atualização

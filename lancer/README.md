@@ -1,6 +1,6 @@
 # Lancer
 
-O Lancer é o agente de IA da MaxiChat, montado sobre o [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+O Lancer é o agente de IA da MaxxiChat, montado sobre o [Hermes Agent](https://github.com/NousResearch/hermes-agent)
 (licença MIT). Esta pasta guarda **tudo** o que é nosso. O resto do repositório é do upstream e não deve ser
 editado aqui: é isso que mantém as atualizações sem conflito.
 
@@ -46,7 +46,7 @@ Se o upstream mover algo que trocamos, o build para com `âncora mudou no upstre
   entra como plugin, skill ou configuração.
 - **A `LICENSE` acompanha o produto.** A MIT permite vender com outra marca, mas exige manter o aviso de copyright em
   toda cópia entregue.
-- **Não trocamos o nome da Nous em cobrança, consentimento ou autoria.** Diria ao cliente que a MaxiChat cobra ou coleta
+- **Não trocamos o nome da Nous em cobrança, consentimento ou autoria.** Diria ao cliente que a MaxxiChat cobra ou coleta
   algo que não é dela. A função é escondida em `apply_hidden`.
 - **O agente não mente sobre a origem.** Ele se apresenta como Lancer e não puxa o assunto; se perguntarem, diz que usa
   tecnologia de terceiros e de código aberto.
