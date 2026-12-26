@@ -1,0 +1,14 @@
+# Identidade do produto. Mude aqui, rode `python3 lancer/brand.py build` e tudo acompanha.
+name = "Lancer"
+vendor = "MaxiChat"
+glyph = "◆"                 # sucede o caduceu (☤ / ⚕) no terminal
+command = "lancer"          # comando mostrado ao usuário; `hermes` continua existindo por baixo
+image = "lancer"            # imagem Docker citada nas mensagens de atualização
+data_dir = "/opt/data"      # pasta de dados no container, mostrada no lugar de ~/.hermes
+docs_url = ""               # site de ajuda do Lancer. Vazio = links de documentação não são trocados
+
+[colors]
+# Marca provisória: troque junto com assets/mark-*.svg quando a identidade final existir.
+primary = "#4F8CFF"
+accent = "#8FB8FF"
+border = "#2F5FC4"

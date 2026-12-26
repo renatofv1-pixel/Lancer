@@ -1,0 +1,7 @@
+# Vai para /etc/hermes/config.yaml: vale para todos os perfis e o usuário não consegue mudar.
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+updates:
+  check: false
