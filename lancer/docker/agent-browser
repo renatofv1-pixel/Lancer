@@ -1,0 +1,153 @@
+#!/opt/hermes/.venv/bin/python
+"""agent-browser na tela do agente: a pessoa vê a navegação ao vivo e pode assumir.
+
+Liga a tela se preciso, abre (ou reaproveita) o navegador dela e conecta o agent-browser nele, com uma aba por
+conversa. `--invisible` navega por trás, num navegador à parte e sem tela.
+"""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+REAL = os.environ.get("LANCER_AGENT_BROWSER", "/opt/agent-browser/node_modules/.bin/agent-browser")
+CHROMIUM_PATH = Path("/etc/hermes/chromium-executable-path")
+# Não abrem página nenhuma, ou a pessoa já disse em que navegador conectar.
+NO_PAGE = {"skills", "session", "doctor", "install", "upgrade", "plugin", "auth", "dashboard", "connect"}
+OWN_BROWSER = ("--cdp", "--auto-connect", "--provider", "-p", "--version", "-V", "--help", "-h")
+WITH_VALUE = {"--session", "--namespace", "--screenshot-dir", "--screenshot-quality", "--headers", "--user-agent"}
+DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+HUMAN = ("human_has_control: a person is using your screen, so nothing was run. Tell them what you need and wait "
+         "until they hand back control.")
+
+
+def invisible(args: list[str]) -> None:
+    if CHROMIUM_PATH.is_file():
+        os.environ.setdefault("AGENT_BROWSER_EXECUTABLE_PATH", CHROMIUM_PATH.read_text().strip())
+    os.execv(REAL, [REAL, *args])
+
+
+def command_of(args: list[str]) -> str:
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in WITH_VALUE:
+            skip = True
+        elif not arg.startswith("-"):
+            return arg
+    return ""
+
+
+def session_of(args: list[str]) -> tuple[str, list[str]]:
+    """The conversation's session, and the options to add when the command does not name one."""
+    for i, arg in enumerate(args):
+        if arg == "--session" and i + 1 < len(args):
+            return args[i + 1], []
+        if arg.startswith("--session="):
+            return arg.split("=", 1)[1], []
+    name = os.environ.get("AGENT_BROWSER_SESSION")
+    if not name:
+        conversation = os.environ.get("HERMES_SESSION_ID") or "default"
+        name = "conversation-" + hashlib.sha256(conversation.encode()).hexdigest()[:16]
+    return name, ["--session", name]
+
+
+def still_there(mark: Path) -> tuple[int, str] | None:
+    """The browser this conversation used last, when it still answers: skips the slow start-up checks."""
+    try:
+        port, browser_id = mark.read_text().split(" ", 1)
+        with DIRECT.open(f"http://127.0.0.1:{int(port)}/json/version", timeout=2) as reply:
+            return (int(port), browser_id) if json.load(reply)["webSocketDebuggerUrl"].endswith(browser_id) else None
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def visible_browser() -> tuple[int, str]:
+    """``(port, browser id)`` of the browser on the screen, started when there is none."""
+    from bots.desktop import runtime
+    from browser import desktop_profile, launcher, launcher_holders
+    from browser.session import build_browser_env
+
+    runtime.ensure_started_for_tool()
+    if not runtime.published_env().get("DISPLAY"):
+        raise RuntimeError("the screen could not be started")
+    profile = str(desktop_profile.profile_dir())
+    state = launcher._shared_state_dir(profile)
+    if state is None:
+        raise RuntimeError("the browser profile is not accessible")
+    with launcher_holders.records_lock(state):
+        deadline = time.monotonic() + 20
+        while (running := launcher.running_instance(profile)) is None:
+            holder = launcher._live_local_holder(profile)
+            if holder is None:
+                break
+            if time.monotonic() >= deadline:
+                if launcher._replace_hung(profile, holder):
+                    break
+                raise RuntimeError("the browser on the screen is not responding")
+            time.sleep(0.5)
+        if running is not None:
+            return running[0], running[1]
+        executable = desktop_profile.executable()
+        if executable is None:
+            raise RuntimeError("there is no browser installed")
+        launcher._prepare_dir(profile, False)
+        proc = launcher._spawn([*desktop_profile.dock_argv(executable, profile), "about:blank"], build_browser_env(), profile)
+        found, error = launcher._wait_for_devtools(proc, profile, time.monotonic() + 90)
+        if found is None:
+            raise RuntimeError(error or "the browser did not start")
+        return found[0], found[1]
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if "--invisible" in args:
+        args = [arg for arg in args if arg != "--invisible"]
+        name, extra = session_of(args)
+        invisible(["--session", f"hidden-{name}", *args] if extra else args)
+    command = command_of(args)
+    if not command or command in NO_PAGE or any(arg.split("=", 1)[0] in OWN_BROWSER for arg in args):
+        invisible(args)
+
+    sys.path.insert(0, os.environ.get("LANCER_HOME", "/opt/hermes"))
+    from bots.desktop import lease, runtime
+    if lease.human_holds():
+        print(HUMAN, file=sys.stderr)
+        return 3
+    session, extra = session_of(args)
+    mark = runtime.state_dir() / "agent-browser" / hashlib.sha256(session.encode()).hexdigest()[:24]
+    known = still_there(mark)
+    try:
+        port, browser_id = known or visible_browser()
+    except (RuntimeError, OSError) as exc:
+        print(f"The visible browser is unavailable: {exc}. Nothing was run. Tell the person, and offer --invisible, "
+              "which nobody can watch or take over.", file=sys.stderr)
+        return 4
+    base = [REAL, "--cdp", str(port), "--session", session]
+    runtime.touch_activity()
+    if command != "close" and known is None:
+        # Primeira vez desta conversa neste navegador: aba própria, para não mexer na página de outra.
+        subprocess.run([*base, "tab", "new"], capture_output=True, timeout=60, check=False)
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text(f"{port} {browser_id}")
+    if command == "close" and mark.is_file():
+        subprocess.run([*base, "tab", "close"], capture_output=True, timeout=60, check=False)
+        mark.unlink(missing_ok=True)
+    before = lease.get().epoch
+    done = subprocess.run([REAL, "--cdp", str(port), *extra, *args], capture_output=True, check=False)
+    if lease.get().epoch != before:
+        print("human_has_control: a person took over while this ran; its result was discarded, but the action may have "
+              "taken effect. Wait until they hand back control and check the page before repeating it.", file=sys.stderr)
+        return 3
+    sys.stdout.buffer.write(done.stdout)
+    sys.stderr.buffer.write(done.stderr)
+    return done.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

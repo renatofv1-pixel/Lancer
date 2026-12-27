@@ -214,14 +214,13 @@ RUN printf '#!/bin/sh\\nexec /opt/hermes/bin/hermes "$@"\\n' > /opt/hermes/bin/{
     chmod 0755 /opt/hermes/bin/{brand["command"]}
 COPY --chmod=0755 docker/cont-init.d/03-browser-locks /etc/cont-init.d/03-browser-locks
 # agent-browser (Vercel Labs) em /opt/agent-browser (fora do store do pm e do volume /opt/data),
-# reaproveitando o Chromium já presente em /etc/hermes/chromium-executable-path.
+# e o comando que navega na tela do agente.
 RUN mkdir -p /opt/agent-browser && \\
     npm install --prefix /opt/agent-browser --no-audit --no-fund --fetch-retries=5 agent-browser && \\
     npm cache clean --force && \\
-    chmod -R a+rX /opt/agent-browser && \\
-    printf '#!/bin/sh\\nif [ -z "${{AGENT_BROWSER_EXECUTABLE_PATH:-}}" ] && [ -r /etc/hermes/chromium-executable-path ]; then\\n  AGENT_BROWSER_EXECUTABLE_PATH="$(cat /etc/hermes/chromium-executable-path)"\\n  export AGENT_BROWSER_EXECUTABLE_PATH\\nfi\\nexec /opt/agent-browser/node_modules/.bin/agent-browser "$@"\\n' > /opt/hermes/bin/agent-browser && \\
-    chmod 0755 /opt/hermes/bin/agent-browser && \\
-    /opt/hermes/bin/agent-browser --version
+    chmod -R a+rX /opt/agent-browser
+COPY --chmod=0755 docker/agent-browser /opt/hermes/bin/agent-browser
+RUN /opt/hermes/bin/agent-browser --version
 COPY --chmod=0444 docker/lancer-managed-config.yaml /etc/hermes/config.yaml""")
 
 

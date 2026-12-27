@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -96,7 +97,8 @@ class Sessions(unittest.TestCase):
             for rel in self.PATCHED:
                 Path(tmp, rel).parent.mkdir(parents=True, exist_ok=True)
                 Path(tmp, rel).write_text((root / rel).read_text(encoding="utf-8"), encoding="utf-8")
-            sessions.apply_sessions(Path(tmp))
+            with unittest.mock.patch.object(sessions, "apply_visible"):
+                sessions.apply_sessions(Path(tmp))
             for rel in self.PATCHED:
                 compile(Path(tmp, rel).read_text(encoding="utf-8"), rel, "exec")
 

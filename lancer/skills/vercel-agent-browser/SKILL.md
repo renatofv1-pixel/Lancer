@@ -1,6 +1,6 @@
 ---
 name: vercel-agent-browser
-description: "Invisible browser (agent-browser CLI) via terminal, for when the person chose it or for public pages with no login."
+description: "Browse the web with the agent-browser CLI, visibly on the agent's screen (default) or invisibly with --invisible."
 version: 1.0.0
 author: Lancer
 license: MIT
@@ -12,9 +12,14 @@ metadata:
 
 # Navegação com agent-browser
 
-Este é o navegador **invisível**: ninguém vê a tela nem consegue assumir. Use quando a pessoa escolher o invisível. Se ela ainda não escolheu, pergunte antes; o visível é o `browser_exec`.
+Use o CLI `agent-browser` pelo terminal. Ele tem dois modos:
 
-O wrapper `/opt/hermes/bin/agent-browser` já aponta `AGENT_BROWSER_EXECUTABLE_PATH` para o Chromium instalado na imagem e roda em modo **headless** por padrão. **Não** execute `agent-browser install` (não é necessário baixar outro navegador).
+- **Visível (padrão):** navega na tela do agente. A pessoa acompanha ao vivo, pode assumir o controle, e os logins ficam salvos. A tela liga sozinha.
+- **Invisível:** acrescente `--invisible` em **todos** os comandos da tarefa. Roda por trás, sem tela e sem os logins salvos.
+
+Se a pessoa ainda não escolheu o modo, pergunte antes. **Não** execute `agent-browser install`, nem use `--cdp`, `--headed` ou `--executable-path`: o comando já cuida do navegador. Cada conversa tem a própria aba.
+
+Se a resposta for `human_has_control`, a pessoa está usando a tela: pare e espere ela devolver o controle.
 
 ## Fluxo principal
 
@@ -39,7 +44,7 @@ O wrapper `/opt/hermes/bin/agent-browser` já aponta `AGENT_BROWSER_EXECUTABLE_P
    agent-browser get title
    agent-browser snapshot -i
    ```
-5. **Encerrar a sessão ao terminar (libera o processo do Chromium):**
+5. **Encerrar ao terminar (fecha só a sua aba). Não encerre se a pessoa ainda precisa da página:**
    ```bash
    agent-browser close
    ```
@@ -61,4 +66,4 @@ O wrapper `/opt/hermes/bin/agent-browser` já aponta `AGENT_BROWSER_EXECUTABLE_P
 
 ## Login, código e CAPTCHA
 
-Quando um site pedir login, código de verificação, CAPTCHA ou pagamento, **pare**, informe a pessoa exatamente o que é necessário e ofereça abrir a página no navegador visível (`browser_exec`), onde ela pode assumir a tela. Não tente resolver, adivinhar nem contornar essas etapas.
+Quando um site pedir login, código de verificação, CAPTCHA ou pagamento, **pare**, informe a pessoa exatamente o que é necessário e deixe a página aberta. No modo visível ela abre a tela, assume o controle, resolve e devolve. No invisível, ofereça abrir a página no visível. Não tente resolver, adivinhar nem contornar essas etapas.

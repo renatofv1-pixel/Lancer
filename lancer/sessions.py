@@ -79,3 +79,21 @@ def apply_sessions(out: Path) -> None:
         "return None", "return None if sidecar else browser_harness_dirs.conversation_daemon_name(stem)")))
     # Bloqueios deixados por um navegador de antes de o container subir.
     shutil.copy(HERE / "docker/03-browser-locks", out / "docker/cont-init.d/03-browser-locks")
+    apply_visible(out)
+
+
+def apply_visible(out: Path) -> None:
+    """O agent-browser navega na tela do agente, e ela abre sozinha (a pessoa pode desligar no menu do agente)."""
+    shutil.copy(HERE / "docker/agent-browser", out / "docker/agent-browser")
+    bots = out / "apps/desktop/src/plugins/hermes-bots"
+    replace(bots / "screen-autoraise.ts",
+            ("!botRosterMeta(bot, meta)?.screenAutoOpen ||", "botRosterMeta(bot, meta)?.screenAutoOpen === false ||"),
+            ("  const payload = event.payload as { name?: string } | undefined\n\n  if (!isScreenTool(payload?.name)) {",
+             "  const payload = event.payload as { args?: { command?: unknown }; name?: string } | undefined\n"
+             "  const command = payload?.name === 'terminal' ? String(payload.args?.command ?? '') : ''\n"
+             "  const visible = /\\bagent-browser\\b/.test(command) && !command.includes('--invisible')\n\n"
+             "  if (!visible && !isScreenTool(payload?.name)) {"))
+    replace(bots / "screen-open.tsx", ("const next = !current.screenAutoOpen", "const next = current.screenAutoOpen === false"))
+    replace(bots / "bot-row.tsx", ("checked={Boolean(meta?.screenAutoOpen)}", "checked={meta?.screenAutoOpen !== false}"))
+    replace(out / "apps/desktop/src/app/chat/sidebar/portal/portal-bot-agent-items.tsx",
+            ("checked={Boolean(botMeta?.screenAutoOpen)}", "checked={botMeta?.screenAutoOpen !== false}"))
