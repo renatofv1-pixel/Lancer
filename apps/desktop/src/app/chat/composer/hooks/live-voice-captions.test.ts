@@ -43,7 +43,7 @@ afterEach(() => {
 })
 
 describe('live voice captions', () => {
-  it("shows the user's question no Hermes turn took, then the voice's answer to it, even when it restates the result", () => {
+  it("shows the user's question no Lancer turn took, then the voice's answer to it, even when it restates the result", () => {
     const { captions, filed } = call()
 
     captions.voiceSaid(voice('The tests are fixed and all three pass now.', 0, { relayed: true }))
@@ -62,7 +62,7 @@ describe('live voice captions', () => {
     ])
   })
 
-  it('a request a Hermes turn took shows as its prompt row, not as "You said"; the acknowledgement still shows', () => {
+  it('a request a Lancer turn took shows as its prompt row, not as "You said"; the acknowledgement still shows', () => {
     const { captions, filed } = call()
 
     captions.userSaid(user('Fix the failing test in the bike shop project.'))

@@ -59,7 +59,11 @@ _RE_USERNAME = re.compile(
 
 
 def _normalize_text(value: str) -> str:
-    value = unicodedata.normalize("NFKD", value).lower()
+    # Split camelCase field names (codigoVerificacao) before lowercasing, then drop combining
+    # accents so Portuguese labels normalize whole (código -> codigo, verificação -> verificacao).
+    value = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ", value)
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(ch for ch in value if not unicodedata.combining(ch)).lower()
     return re.sub(r"[^a-z0-9]+", " ", value).strip()
 
 
@@ -140,7 +144,15 @@ def classify_login_control(control: LoginControl) -> Optional[ClassifiedLoginCon
 
 _RE_OTP = re.compile(
     r"\b(?:one[\s-]?time|verification|security|auth(?:entication|enticator)?|2fa|two[\s-]?factor|mfa|totp|otp|"
-    r"passcode|sms)\b.*\b(?:code|pin|token)\b|\b(?:otp|totp|2fa|mfa|verification\s*code|passcode)\b"
+    r"passcode|sms)\b.*\b(?:code|pin|token)\b|\b(?:otp|totp|2fa|mfa|verification\s*code|passcode)\b|"
+    # Portuguese (accent-folded by _normalize_text): codigo de verificacao/seguranca/autenticacao/
+    # acesso, informe/digite o codigo, codigo enviado por e-mail/SMS/WhatsApp, token. Deliberately
+    # not bare "codigo": codigo postal, CEP and CPF fields must never take a one-time code.
+    r"\bcodigo\s+(?:de\s+|da\s+|do\s+)?(?:verificacao|seguranca|autenticacao|acesso|confirmacao|validacao)\b|"
+    r"\b(?:informe|digite|insira|entre\s+com)\s+(?:o\s+)?codigo\b|"
+    r"\bcodigo\s+(?:enviado|recebido)\b|"
+    r"\b(?:autenticacao\s+de\s+dois\s+fatores|verificacao\s+em\s+duas\s+etapas)\b|"
+    r"\btoken(?:\s+(?:de\s+)?(?:autenticacao|acesso|seguranca))?\b"
 )
 
 

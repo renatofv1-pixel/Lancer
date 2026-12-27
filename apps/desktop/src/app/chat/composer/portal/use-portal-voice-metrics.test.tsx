@@ -29,7 +29,7 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('usePortalVoiceMetrics', () => {
-  it('does not count Talk-to-Hermes playback as Read Aloud', () => {
+  it('does not count Talk-to-Lancer playback as Read Aloud', () => {
     renderHook(() => usePortalVoiceMetrics({ autoSpeak: false }))
 
     act(() => playback('voice-conversation', 'preparing', 8))

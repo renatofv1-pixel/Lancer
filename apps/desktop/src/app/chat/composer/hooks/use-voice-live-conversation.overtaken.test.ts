@@ -129,7 +129,7 @@ describe('Live voice: an answer the user changed is never read out', () => {
   // lvf-s3-01: the steer joined the turn as it was finishing its Paris answer. Hermes never read it;
   // the gateway ran it as a follow-up turn whose Rome answer the voice never said, because the Paris
   // answer was read out first (the follow-up's aside row only reaches the chat on a later refresh).
-  it('an answer finished before Hermes could read an aside is never voiced: the follow-up answer is', async () => {
+  it('an answer finished before Lancer could read an aside is never voiced: the follow-up answer is', async () => {
     const turn: Turn = { reply: null, steps: 2, tool: null }
     const { aside, hook, onAside, said, wait } = await delegatingWithAside(turn)
 
@@ -219,7 +219,7 @@ describe('Live voice: an answer the user changed is never read out', () => {
     expect(session.dropQueuedSpeech).toHaveBeenCalled()
   })
 
-  it('an aside Hermes read at a later step leaves its answer to be voiced as usual', async () => {
+  it('an aside Lancer read at a later step leaves its answer to be voiced as usual', async () => {
     const turn: Turn = { reply: null, steps: 2, tool: null }
     const { aside, hook, said, wait } = await delegatingWithAside(turn)
 
@@ -250,7 +250,7 @@ describe('Live voice: an answer the user changed is never read out', () => {
   })
 })
 
-describe('Live voice: a side question while Hermes works', () => {
+describe('Live voice: a side question while Lancer works', () => {
   beforeEach(() => {
     transport.handlers.length = 0
     transport.sessions.length = 0

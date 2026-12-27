@@ -434,12 +434,12 @@ describe('Portal sidebar', () => {
 
     const agentGroup = screen.getByRole('group', { name: /^Hermes ·/ })
 
-    expect(within(agentGroup).getAllByRole('button', { name: 'Hermes' })).toHaveLength(1)
+    expect(within(agentGroup).getAllByRole('button', { name: 'Lancer' })).toHaveLength(1)
     expect(within(research).getAllByRole('button', { name: 'Research' })).toHaveLength(1)
     expect(screen.queryByRole('button', { name: 'Bot Chat' })).toBeNull()
     expect(within(agentGroup).queryByText('Pinned plan')).toBeNull()
     expect(within(agentGroup).queryByText('Chats', { exact: true })).toBeNull()
-    expect(within(agentGroup).queryByLabelText('Agents: Hermes')).toBeNull()
+    expect(within(agentGroup).queryByLabelText('Agents: Lancer')).toBeNull()
     expect(screen.getByLabelText('Agents: research')).toBeTruthy()
     fireEvent.click(screen.getByText('Regular chat'))
     expect(resume).toHaveBeenCalledWith('regular', expect.objectContaining({ profile: 'default' }))
@@ -600,9 +600,9 @@ describe('Portal sidebar', () => {
     expect(loadMore).toHaveBeenCalledTimes(1)
 
     // A collapsed agent offers its Expand toggle, never paging.
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Hermes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Lancer' }))
     expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Expand: Hermes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Expand: Lancer' }))
     expect(await within(hermes()).findByRole('button', { name: 'Load more' })).toBeTruthy()
   })
   it('states the folded chats on Show more and pages them in one click once expanded (HADESK-837)', async () => {
@@ -685,14 +685,14 @@ describe('Portal sidebar', () => {
     // Which profile the unloaded Telegram chats belong to is not known yet: folding the agent whose
     // chat was loaded hands the pager to the agents still open.
     expect(await within(hermes()).findByRole('button', { name: 'Load more' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Hermes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse: Lancer' }))
     expect(await within(research()).findByRole('button', { name: 'Load more' })).toBeTruthy()
 
     // A page reports each profile's share: the other Telegram chat is Research's, so its pager stays
     // with Research even after Hermes opens again.
     fireEvent.click(within(research()).getByRole('button', { name: 'Load more' }))
     await waitFor(() => expect($messagingPlatformTotals.get()).toMatchObject({ 'research:telegram': 1 }))
-    fireEvent.click(screen.getByRole('button', { name: 'Expand: Hermes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Expand: Lancer' }))
     await waitFor(() =>
       expect(within(research()).getByRole('button', { name: 'Load more' }).hasAttribute('disabled')).toBe(false)
     )
@@ -734,7 +734,7 @@ describe('Portal sidebar', () => {
     expect(within(idle).queryByRole('button', { name: /^(Collapse|Expand): Idle$/ })).toBeNull()
     // Research's only chat is pinned (lives in Pinned), so it shows no dead fold chevron either.
     expect(screen.queryByRole('button', { name: /^(Collapse|Expand): Research$/ })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Collapse: Hermes' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Collapse: Lancer' })).toBeTruthy()
 
     act(() => $sessions.set([...$sessions.get(), makeSessionInfo({ id: 'first', title: 'First chat', profile: 'idle' })]))
     expect(within(idle).getByRole('button', { name: 'Collapse: Idle' })).toBeTruthy()
@@ -1152,7 +1152,7 @@ describe('Portal sidebar', () => {
     $sessions.set([...$sessions.get(), makeSessionInfo({ id: 'research-side', title: 'Research side', profile: 'research' })])
     mount()
     const research = screen.getByRole('button', { name: 'Collapse: Research', expanded: true })
-    const defaultAgent = screen.getByRole('button', { name: 'Collapse: Hermes', expanded: true })
+    const defaultAgent = screen.getByRole('button', { name: 'Collapse: Lancer', expanded: true })
     fireEvent.click(research)
     fireEvent.click(screen.getByText('Regular chat'))
     act(() => {
@@ -1893,7 +1893,7 @@ describe('Portal sidebar', () => {
     const heading = () => view.container.querySelector('[data-slot="gateway-group"]')
 
     // Collapse the local device heading (writes canonical ["gateway","local"]: false).
-    fireEvent.click(screen.getAllByRole('button', { name: 'Collapse agents for Hermes host' })[0]!)
+    fireEvent.click(screen.getAllByRole('button', { name: 'Collapse agents for Lancer host' })[0]!)
     expect(heading()?.getAttribute('data-open')).toBe('false')
 
     // The pin stays highlighted in Pinned, but the user's collapse stands.
