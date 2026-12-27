@@ -13,6 +13,7 @@ upstream (Hermes) ──merge──▶ este repositório ──brand.py build─
 |---|---|
 | `brand.toml` | nome, empresa, comando, imagem, site de ajuda |
 | `SOUL.md` | a alma: quem o agente é, como fala, o que não faz |
+| `souls/` | as almas já publicadas; ao mudar a `SOUL.md`, guarde aqui a anterior para quem já tem o Lancer receber a nova |
 | `assets/mark-black.svg`, `mark-white.svg` | símbolo para fundo claro e escuro; gera todos os ícones |
 | `assets/fonts/`, `icons.toml` | letra Archivo (licença OFL) e a troca dos ícones pixelados por Tabler |
 | `assets/art/` | ilustrações em verde, geradas por `art.py` (só rode de novo para mudar o desenho) |

@@ -109,8 +109,10 @@ def apply_soul(out: Path) -> None:
     for rel in ("SOUL.md", "docker/SOUL.md"):
         (out / rel).write_text(soul, encoding="utf-8")
     # A alma padrão do Hermes entra na lista de "não personalizadas": instalações antigas migram sozinhas.
+    # As almas que já publicamos também, senão quem tem o Lancer instalado fica com a antiga.
+    published = [path.read_text(encoding="utf-8").strip() for path in sorted((HERE / "souls").glob("*.md"))]
     append(out / "hermes_cli/default_soul.py", r"^DEFAULT_SOUL_MD = \(",
-           f"_LEGACY_TEMPLATE_SOULS = (*_LEGACY_TEMPLATE_SOULS, DEFAULT_SOUL_MD)\nDEFAULT_SOUL_MD = {soul!r}")
+           f"_LEGACY_TEMPLATE_SOULS = (*_LEGACY_TEMPLATE_SOULS, DEFAULT_SOUL_MD, *{published!r})\nDEFAULT_SOUL_MD = {soul!r}")
     append(out / "agent/prompt_builder.py", r"^DEFAULT_AGENT_IDENTITY = \(", f"DEFAULT_AGENT_IDENTITY = {soul!r}")
 
 

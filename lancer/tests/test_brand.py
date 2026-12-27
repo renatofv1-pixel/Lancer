@@ -65,6 +65,25 @@ class Login(unittest.TestCase):
         self.assertNotRegex(html, r"\bHermes\b|\bNous\b|#ffac02")
 
 
+class Soul(unittest.TestCase):
+    def test_an_installed_lancer_gets_the_new_soul_and_a_custom_one_stays(self):
+        root = Path(brand.__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in ("hermes_cli/default_soul.py", "agent/prompt_builder.py"):
+                Path(tmp, rel).parent.mkdir(parents=True)
+                Path(tmp, rel).write_text((root / rel).read_text(encoding="utf-8"), encoding="utf-8")
+            Path(tmp, "docker").mkdir()
+            brand.apply_soul(Path(tmp))
+            built: dict = {"__name__": "default_soul"}
+            exec(Path(tmp, "hermes_cli/default_soul.py").read_text(encoding="utf-8"), built)
+        published = sorted((brand.HERE / "souls").glob("*.md"))
+        self.assertTrue(published)
+        for path in published:
+            self.assertTrue(built["is_legacy_template_soul"](path.read_text(encoding="utf-8")), path.name)
+        self.assertFalse(built["is_legacy_template_soul"](built["DEFAULT_SOUL_MD"]))
+        self.assertFalse(built["is_legacy_template_soul"](published[0].read_text(encoding="utf-8") + "\nFale como pirata."))
+
+
 class Language(unittest.TestCase):
     def test_every_catalog_parses_and_carries_no_european_portuguese(self):
         for surface in language.SURFACES:
