@@ -1,0 +1,11 @@
+#!/command/with-contenv /bin/sh
+# Ao subir, nenhum navegador está aberto neste container. O bloqueio que o anterior deixou nos dados (o Chromium
+# grava nele o nome da máquina, que muda a cada instalação) faria o agente recusar o navegador para sempre.
+# Só com LANCER_EXCLUSIVE_DATA=1: quem sobe o container garante que nenhum outro usa o mesmo volume.
+[ "${LANCER_EXCLUSIVE_DATA:-}" = 1 ] || exit 0
+data="${HERMES_HOME:-/opt/data}"
+find "$data" -xdev -maxdepth 8 -type l \( -name SingletonLock -o -name SingletonCookie -o -name SingletonSocket \) \
+    -print -delete 2>/dev/null | sed 's/^/[lancer] bloqueio antigo do navegador removido: /'
+# Marcas de "aba própria" levam o número do processo, que se repete depois de reiniciar.
+find /tmp -xdev -maxdepth 2 -type f -name '*-bu-owntab-*' -delete 2>/dev/null
+exit 0

@@ -24,6 +24,7 @@ from pathlib import Path
 
 from language import apply_language, missing
 from look import add_css, apply_look
+from sessions import apply_sessions
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -198,6 +199,7 @@ def apply_docker(out: Path, brand: dict) -> None:
 # ---------- {brand["name"]} ----------
 RUN printf '#!/bin/sh\\nexec /opt/hermes/bin/hermes "$@"\\n' > /opt/hermes/bin/{brand["command"]} && \\
     chmod 0755 /opt/hermes/bin/{brand["command"]}
+COPY --chmod=0755 docker/cont-init.d/03-browser-locks /etc/cont-init.d/03-browser-locks
 COPY --chmod=0444 docker/lancer-managed-config.yaml /etc/hermes/config.yaml""")
 
 
@@ -314,6 +316,7 @@ def build(out: Path) -> None:
     apply_language(out, brand, rebrand_text)
     apply_hidden(out)
     apply_docker(out, brand)
+    apply_sessions(out)
     print(f"{brand['name']} montado em {out} ({changed} arquivos com texto trocado)")
 
 

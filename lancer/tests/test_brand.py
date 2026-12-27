@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import brand
 import language
 import look
+import sessions
 
 BRAND = {**brand.load_brand(), "docs_url": ""}
 
@@ -82,6 +83,40 @@ class Soul(unittest.TestCase):
             self.assertTrue(built["is_legacy_template_soul"](path.read_text(encoding="utf-8")), path.name)
         self.assertFalse(built["is_legacy_template_soul"](built["DEFAULT_SOUL_MD"]))
         self.assertFalse(built["is_legacy_template_soul"](published[0].read_text(encoding="utf-8") + "\nFale como pirata."))
+
+
+class Sessions(unittest.TestCase):
+    PATCHED = ("browser/launcher.py", "browser/session.py", "browser/session_lifecycle.py",
+               "tools/browser_use_cli.py", "tools/browser_harness_dirs.py")
+
+    def test_the_browser_changes_still_fit_the_upstream(self):
+        root = Path(brand.__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "docker/cont-init.d").mkdir(parents=True)
+            for rel in self.PATCHED:
+                Path(tmp, rel).parent.mkdir(parents=True, exist_ok=True)
+                Path(tmp, rel).write_text((root / rel).read_text(encoding="utf-8"), encoding="utf-8")
+            sessions.apply_sessions(Path(tmp))
+            for rel in self.PATCHED:
+                compile(Path(tmp, rel).read_text(encoding="utf-8"), rel, "exec")
+
+    def boot(self, home: str, **env: str) -> None:
+        script = (sessions.HERE / "docker/03-browser-locks").read_text(encoding="utf-8")
+        subprocess.run(["sh", "-s"], input=script, text=True, check=True, capture_output=True,
+                       env={"PATH": "/usr/bin:/bin", "HERMES_HOME": home, **env})
+
+    def test_a_lock_from_an_earlier_container_goes_away_and_the_sign_ins_stay(self):
+        with tempfile.TemporaryDirectory() as home:
+            profiles = [Path(home, rel) for rel in ("bot-desktop/browser-profile", "profiles/ana/bot-desktop/browser-profile")]
+            for profile in profiles:
+                (profile / "Default").mkdir(parents=True)
+                (profile / "Default/Cookies").write_text("login")
+                (profile / "SingletonLock").symlink_to("containerantigo-812")
+            self.boot(home)
+            self.assertTrue(all((p / "SingletonLock").is_symlink() for p in profiles), "sem volume exclusivo, não mexe")
+            self.boot(home, LANCER_EXCLUSIVE_DATA="1")
+            self.assertFalse(any((p / "SingletonLock").is_symlink() for p in profiles))
+            self.assertTrue(all((p / "Default/Cookies").read_text() == "login" for p in profiles))
 
 
 class Language(unittest.TestCase):
