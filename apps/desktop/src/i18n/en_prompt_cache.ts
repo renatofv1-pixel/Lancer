@@ -24,7 +24,7 @@ export const enPromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `${tokens} tokens written by unexpected misses (provider-reported)`,
   missRecached: (tokens) =>
-    `~${tokens} tokens not read from cache (Hermes estimate)`,
+    `~${tokens} tokens not read from cache (Lancer estimate)`,
   scopeMain: "Scope: this chat. Keep-alives are not counted.",
   scopeChild: "Scope: this subagent. Keep-alives are not counted.",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const enPromptCache: PromptCacheCopy = {
     expired: "cache had expired",
     upstream_changed: "another upstream served it",
     scope_changed: "cache scope changed",
-    unexplained: "no change found on Hermes' side",
+    unexplained: "no change found on Lancer' side",
   },
   missConfidence: {
     expected: "expected",

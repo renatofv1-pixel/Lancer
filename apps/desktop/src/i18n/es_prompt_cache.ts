@@ -24,7 +24,7 @@ export const esPromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `${tokens} tokens escritos por fallos inesperados (según el proveedor)`,
   missRecached: (tokens) =>
-    `~${tokens} tokens no leídos de la caché (estimación de Hermes)`,
+    `~${tokens} tokens no leídos de la caché (estimación de Lancer)`,
   scopeMain: "Ámbito: este chat. No se cuentan los keep-alives.",
   scopeChild: "Ámbito: este subagente. No se cuentan los keep-alives.",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const esPromptCache: PromptCacheCopy = {
     expired: "la caché había caducado",
     upstream_changed: "lo atendió otro upstream",
     scope_changed: "cambió el ámbito de la caché",
-    unexplained: "no se encontró ningún cambio por parte de Hermes",
+    unexplained: "no se encontró ningún cambio por parte de Lancer",
   },
   missConfidence: {
     expected: "esperado",
