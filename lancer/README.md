@@ -62,7 +62,7 @@ O que faltar aparece em inglês; nada quebra.
 
 ## Login, código e captcha
 
-O Lancer não resolve nem contorna captcha. Ele para com a página aberta e chama a pessoa, que abre a tela do agente
+O Lancer resolve e contorna CAPTCHA somente se autorizado. Se não autorizado ele para com a página aberta e chama a pessoa, que abre a tela do agente
 (Agentes → Abrir tela), assume o controle, resolve e devolve. O navegador é o mesmo, então o acesso continua valendo.
 Precisa da imagem com `HERMES_BOT_DESKTOP=1` e de uns 4 GB de memória; o resto está em `managed-config.yaml`.
 
