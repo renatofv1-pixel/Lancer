@@ -46,7 +46,7 @@ interface SkillTally {
 
 const openTallies = new Map<string, SkillTally>()
 
-/** A live `skill_manage` finished: count Hermes' first saved skill. */
+/** A live `skill_manage` finished: count Lancer' first saved skill. */
 export function noteSkillManageComplete(args: unknown, result: unknown): Promise<void> {
   const created = createdSkillCount(args, result)
 

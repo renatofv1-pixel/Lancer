@@ -1570,7 +1570,7 @@ export const GROUP_CHAT_MAX_MEMBERS = 6
  *  a Bot Mode title or a core profile display_name (e.g. default renamed to
  *  "Lucy") labels the speaker everywhere this helper feeds — the "X is
  *  thinking…" working line, the activity feed, and transcript lines — so a
- *  renamed bot never shows up as its raw profile id or a stale "Hermes"
+ *  renamed bot never shows up as its raw profile id or a stale "Lancer"
  *  (community report, Aug 21 2026: renamed default still read "Hermes is
  *  thinking…" in group rooms). The untitled primary profile is literally
  *  named "default" — render it as Hermes (matching displayName and the
@@ -1583,7 +1583,7 @@ export const GROUP_CHAT_MAX_MEMBERS = 6
  *  same pipeline the Bots tab renders — and a raw name resolves the same
  *  way when exactly one roster row carries it. Same-named members that
  *  resolve to the same label get their connection label appended, so two
- *  failing `default`s are never one anonymous "Hermes" — judged against the
+ *  failing `default`s are never one anonymous "Lancer" — judged against the
  *  ROOM's seats when the caller names the room (#94869: a room whose only
  *  `reviewer` is local reads plain "Reviewer" however many other connections
  *  expose one), against the whole roster otherwise. A key with no roster row
@@ -1621,7 +1621,7 @@ export function groupSpeakerLabel(name?: null | string, group?: null | string) {
     // Exact key only: the bare `profile` key is a single-source record and
     // names whichever machine wrote it, never this connection's bot.
     const title = String(meta?.[trimmed]?.title || '').trim()
-    const label = title || (profile.toLowerCase() === 'default' ? 'Hermes' : profile)
+    const label = title || (profile.toLowerCase() === 'default' ? 'Lancer' : profile)
 
     // Another connection still exposes this name: keep them tellable apart.
     return rows.some(bot => bot.name === profile) ? `${label} · ${connection}` : label
@@ -1654,7 +1654,7 @@ export function groupSpeakerLabel(name?: null | string, group?: null | string) {
     return renamed
   }
 
-  return isDefault ? 'Hermes' : trimmed
+  return isDefault ? 'Lancer' : trimmed
 }
 
 /** Trim a room log + its watermarks to the retained window, keeping

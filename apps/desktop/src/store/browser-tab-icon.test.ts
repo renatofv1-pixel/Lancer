@@ -96,7 +96,7 @@ it('follows the focused chat, whichever order the artwork loads in', () => {
   expect(link.href).toBe(WRITER)
 })
 
-it('returns to the Hermes icon with one agent, in classic, or when the artwork fails', () => {
+it('returns to the Lancer icon with one agent, in classic, or when the artwork fails', () => {
   uninstall = installBrowserTabIcon()
   images.at(-1)!.onload?.()
   expect(link.href).toBe(WRITER)

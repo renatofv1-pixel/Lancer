@@ -1,5 +1,5 @@
 /**
- * The notifications tray's "Hermes Mobile app is here!" item (app/discovery/tray-items.tsx).
+ * The notifications tray's "Lancer Mobile app is here!" item (app/discovery/tray-items.tsx).
  *
  * The item itself is news once for every install that reaches this version; its × clears it for
  * good (the tray's own cleared ledger: its token never changes). This module only answers whether

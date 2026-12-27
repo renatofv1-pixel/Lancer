@@ -1,5 +1,5 @@
 /**
- * CMS-ready editorial notices: the "From Hermes" cards the app shows beside its own notices.
+ * CMS-ready editorial notices: the "From Lancer" cards the app shows beside its own notices.
  *
  * A notice is plain data (no markup, no behaviour): the tray renders it with the same card as a
  * native item, so a CMS-authored post and an app update read alike. Links are the one executable

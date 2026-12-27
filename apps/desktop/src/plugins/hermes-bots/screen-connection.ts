@@ -62,13 +62,13 @@ export function isDisplayUnavailable(error: unknown): boolean {
   return message.includes('method not found') || message.includes('method-not-found')
 }
 
-/** The bot's backend is a Portal-managed runtime (Hermes Cloud): its Hermes is updated by the
- *  platform, never by the user, so "update the bot's Hermes" is not an instruction the user
+/** The bot's backend is a Portal-managed runtime (Lancer Cloud): its Hermes is updated by the
+ *  platform, never by the user, so "update the bot's Lancer" is not an instruction the user
  *  can follow. A `display.*` method-not-found from a managed release simply means Screen has
  *  not reached that release yet (#120852).
  *
- *  A relayed Hermes Cloud connection says so (`cloud`). The Webapp's own agents always ride the
- *  `local` connection, so on a tab a Hermes Cloud agent serves they are managed too; a
+ *  A relayed Lancer Cloud connection says so (`cloud`). The Webapp's own agents always ride the
+ *  `local` connection, so on a tab a Lancer Cloud agent serves they are managed too; a
  *  self-managed remote/SSH connection relayed through that tab is not. */
 export function isManagedBackend(bot: RosterRow): boolean {
   if (bot.connectionKind === 'cloud') {

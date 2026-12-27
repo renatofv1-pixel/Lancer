@@ -1,6 +1,6 @@
 /**
- * A `display.*` method-not-found from a Portal-managed (Hermes Cloud) backend must not be
- * rendered as "Update the bot's Hermes": the user cannot update a managed release, and the
+ * A `display.*` method-not-found from a Portal-managed (Lancer Cloud) backend must not be
+ * rendered as "Update the bot's Lancer": the user cannot update a managed release, and the
  * managed Cloud tab already reports it is on the latest release (#120852). A self-upgradable
  * (git/remote) backend keeps the update instruction.
  *
@@ -55,7 +55,7 @@ const text = translateBotsIn('en')
 
 const cloudBot: RosterRow = { name: 'default', connectionId: 'cloud-a', connectionKind: 'cloud' }
 const gitBot: RosterRow = { name: 'default', connectionId: 'host-a', connectionKind: 'remote' }
-// The Webapp's own agent: the serving origin is always the `local` connection, even on Hermes Cloud.
+// The Webapp's own agent: the serving origin is always the `local` connection, even on Lancer Cloud.
 const originBot: RosterRow = { name: 'default', connectionId: 'local', connectionKind: 'local' }
 
 beforeEach(() => {
@@ -126,7 +126,7 @@ it('a self-managed host without screen packages keeps the install card', async (
   view.unmount()
 })
 
-it("a Hermes Cloud-served Webapp's own bot says Screen is not included, with no install", async () => {
+it("a Lancer Cloud-served Webapp's own bot says Screen is not included, with no install", async () => {
   vi.mocked(host.servedByHermesCloud).mockReturnValue(true)
   vi.mocked(host.requestProfile).mockResolvedValue(packagesMissing)
   const view = render(<BotScreenPane bot={originBot} />)

@@ -40,7 +40,7 @@ const NINE_FINDINGS = [
   '--force does not override a dangerous verdict.',
   '',
   'Not installed: the security scan found 9 high-risk pattern(s) in ',
-  "'acme/demo-skill' (listed above). Hermes never installs unverified skills with ",
+  "'acme/demo-skill' (listed above). Lancer never installs unverified skills with ",
   'high-risk findings, even with --force. Review the findings or ask the author to ',
   'fix them; to read the skill without installing, run `hermes skills inspect ',
   'acme/demo-skill`.'
@@ -56,7 +56,7 @@ const TWO_FINDINGS = [
   '--force does not override a dangerous verdict.',
   '',
   'Not installed: the security scan found 2 high-risk pattern(s) in ',
-  "'acme/demo-skill' (listed above). Hermes never installs unverified skills with ",
+  "'acme/demo-skill' (listed above). Lancer never installs unverified skills with ",
   'high-risk findings, even with --force.'
 ]
 
@@ -89,7 +89,7 @@ const RETRIED = {
     'destructive_root_rm, read_secrets_file',
     '',
     'Not installed: the security scan found 3 high-risk pattern(s) in ',
-    "'skills-sh/acme/demo/tool' (listed above). Hermes never installs unverified ",
+    "'skills-sh/acme/demo/tool' (listed above). Lancer never installs unverified ",
     'skills with high-risk findings, even with --force. Review the findings or ask ',
     'the author to fix them; to read the skill without installing, run `hermes skills',
     'inspect skills-sh/acme/demo/tool`.',
@@ -113,7 +113,7 @@ const RETRIED = {
     'persistence_cron',
     '',
     'Not installed: the security scan found 2 high-risk pattern(s) in ',
-    "'skills-sh/acme/demo/tool' (listed above). Hermes never installs unverified ",
+    "'skills-sh/acme/demo/tool' (listed above). Lancer never installs unverified ",
     'skills with high-risk findings, even with --force. Review the findings or ask ',
     'the author to fix them; to read the skill without installing, run `hermes skills',
     'inspect skills-sh/acme/demo/tool`.'
@@ -149,7 +149,7 @@ const copiedHeader = (folder: string[]) => [
   'rules: aws_dir_access, destructive_root_rm, read_secrets_file',
   '',
   'Not installed: the security scan found 3 high-risk pattern(s) in ',
-  "'skills-sh/acme/xy/a1' (listed above). Hermes never installs unverified skills ",
+  "'skills-sh/acme/xy/a1' (listed above). Lancer never installs unverified skills ",
   'with high-risk findings, even with --force. Review the findings or ask the ',
   'author to fix them; to read the skill without installing, run `hermes skills ',
   'inspect skills-sh/acme/xy/a1`.'
@@ -185,7 +185,7 @@ const COPIED_HEADING = {
     'curl_pipe_shell, destructive_root_rm, read_secrets_file, reverse_shell',
     '',
     'Not installed: the security scan found 5 high-risk pattern(s) in ',
-    "'skills-sh/acme/demo/wrap' (listed above). Hermes never installs unverified ",
+    "'skills-sh/acme/demo/wrap' (listed above). Lancer never installs unverified ",
     'skills with high-risk findings, even with --force. Review the findings or ask ',
     'the author to fix them; to read the skill without installing, run `hermes skills',
     'inspect skills-sh/acme/demo/wrap`.'

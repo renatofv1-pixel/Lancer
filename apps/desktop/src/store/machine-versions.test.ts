@@ -83,7 +83,7 @@ describe('each machine reports its own version', () => {
     })
   })
 
-  it('a Hermes Cloud machine shows its version but is never updatable from the app', () => {
+  it('a Lancer Cloud machine shows its version but is never updatable from the app', () => {
     expect(machineVersionFrom(mapBackendCheck(BEHIND), true)).toMatchObject({
       cloud: true,
       current: '1.0.2',

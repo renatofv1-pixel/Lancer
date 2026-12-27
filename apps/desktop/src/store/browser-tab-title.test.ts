@@ -21,7 +21,7 @@ const state = (storedId: string, over: { busy?: boolean; needsInput?: boolean } 
 })
 
 const tabTitle = (over: Partial<BrowserTabStatus> = {}) =>
-  browserTabTitle({ agent: 'Hermes', caption: 'Fix login', needsInput: false, unread: 0, working: false, ...over })
+  browserTabTitle({ agent: 'Lancer', caption: 'Fix login', needsInput: false, unread: 0, working: false, ...over })
 
 let uninstall = () => {}
 
@@ -40,7 +40,7 @@ function reset() {
   $unreadFinishedMarkers.set({})
   $unreadFinishedSessionIds.set([])
   delete document.documentElement.dataset.hermesDesktopHost
-  document.title = 'Hermes'
+  document.title = 'Lancer'
 }
 
 describe('browserTabTitle', () => {
@@ -113,10 +113,10 @@ describe('installBrowserTabTitle', () => {
     $selectedStoredSessionId.set('s1')
     uninstall = installBrowserTabTitle()
 
-    expect(document.title).toBe('Fix login – Hermes (Family Planner)')
+    expect(document.title).toBe('Fix login – Lancer (Family Planner)')
 
     $selectedStoredSessionId.set('s2')
-    expect(document.title).toBe('Hermes (Family Planner)')
+    expect(document.title).toBe('Lancer (Family Planner)')
   })
 
   it("names a hidden Bot Chat's agent once, from its tab", () => {
@@ -169,7 +169,7 @@ describe('installBrowserTabTitle', () => {
     $selectedStoredSessionId.set('s1')
     uninstall = installBrowserTabTitle()
 
-    expect(document.title).toBe('Hermes')
+    expect(document.title).toBe('Lancer')
   })
 
   it('leaves the native window title alone', () => {
@@ -178,6 +178,6 @@ describe('installBrowserTabTitle', () => {
     uninstall = installBrowserTabTitle()
     publishSessionState('r1', state('s1', { busy: true }))
 
-    expect(document.title).toBe('Hermes')
+    expect(document.title).toBe('Lancer')
   })
 })
