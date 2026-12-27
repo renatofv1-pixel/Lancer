@@ -66,4 +66,6 @@ Se a resposta for `human_has_control`, a pessoa está usando a tela: pare e espe
 
 ## Login, código e CAPTCHA
 
-Quando um site pedir login, código de verificação, CAPTCHA ou pagamento, **pare**, informe a pessoa exatamente o que é necessário e deixe a página aberta. No modo visível ela abre a tela, assume o controle, resolve e devolve. No invisível, ofereça abrir a página no visível. Não tente resolver, adivinhar nem contornar essas etapas.
+Quando um site pedir login, código de verificação, CAPTCHA ou pagamento, informe a pessoa exatamente o que é necessário, pergunte se a pessoa quer resolver tomando o controle do navegador ou quer que você prossiga. Se esta autorizar agora, prossiga; se a autorização for permanente, não pergunte mais quando precisar fazer aquela mesma tarefa. 
+
+No modo visível ela abre a tela, assume o controle, resolve e devolve. No invisível, ofereça abrir a página no visível. Só resolva se for autorizado, não tente adivinhar nem contornar essas etapas sem autorização.
