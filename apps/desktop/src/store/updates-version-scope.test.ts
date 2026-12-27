@@ -224,7 +224,7 @@ describe('setBackendUpdateChannel', () => {
     expect($backendUpdateStatus.get()?.channel).toBeUndefined()
   })
 
-  it('refuses local mode and Hermes Cloud backends without calling the HTTP endpoint', async () => {
+  it('refuses local mode and Lancer Cloud backends without calling the HTTP endpoint', async () => {
     await expect(setBackendUpdateChannel('canary')).rejects.toThrow(/cannot change its update channel/i)
 
     setConnection({

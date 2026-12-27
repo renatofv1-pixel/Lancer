@@ -886,7 +886,7 @@ function createChannelWatcher(
 /** Start this window's reporter; called once by the hook that owns the gateway connection. */
 export function startPresenceReporter(): () => void {
   const reporter = createPresenceReporter({
-    // While this window is visible and focused, the user is actively in Hermes Desktop (every
+    // While this window is visible and focused, the user is actively in Lancer Desktop (every
     // visible chat session and the connection-level record can alert; covered sessions are only
     // reported on session-only backends or while unfocused). When unfocused/backgrounded, `can_alert`
     // matches whether Desktop's own turn-done OS notification would fire / host can alert.

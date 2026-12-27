@@ -1,5 +1,5 @@
 /**
- * The Welcome screen's "Hermes works in your browser too" nudge (HADESK-525): a cloud machine
+ * The Welcome screen's "Lancer works in your browser too" nudge (HADESK-525): a cloud machine
  * connected in Desktop already serves the web app at its own address, so the nudge opens that
  * address in the person's own browser, where the machine's sign-in takes over.
  *

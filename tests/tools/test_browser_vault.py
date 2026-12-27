@@ -32,6 +32,7 @@ from agent.vault_login_classifier import (
     LoginControl,
     build_fill_js,
     classify_login_control,
+    classify_otp_controls,
     select_password_fill,
 )
 from agent.vault_store import (
@@ -226,6 +227,29 @@ class TestClassifier:
 
     def test_unmatched_returns_none(self):
         assert classify_login_control(_ctrl(label="Search the docs")) is None
+
+    @pytest.mark.parametrize("label,name", [
+        ("Código de verificação", ""),          # SICAQ-style label, accents folded
+        ("Informe o código enviado para o seu e-mail", ""),
+        ("Código de segurança", ""),
+        ("Código de autenticação", ""),
+        ("Digite o código recebido por SMS", ""),
+        ("Token", ""),
+        ("", "codigoVerificacao"),              # camelCase field name
+        ("", "codigo_acesso"),
+    ])
+    def test_otp_controls_portuguese_labels(self, label, name):
+        res = classify_otp_controls([_ctrl(label=label, name=name)])
+        assert [(r.token, r.score) for r in res] == [("one-time-code", 70)]
+
+    @pytest.mark.parametrize("label,name", [
+        ("CEP", "cep"),
+        ("CPF", "cpf"),
+        ("Código postal", "codigoPostal"),
+        ("Código do produto", "codigoProduto"),
+    ])
+    def test_otp_controls_never_match_cep_cpf_or_postal_code(self, label, name):
+        assert classify_otp_controls([_ctrl(label=label, name=name)]) == []
 
     def test_select_password_fill_picks_best_password(self):
         user = ClassifiedLoginControl(_ctrl(index=0, form_index=0, autocomplete="username"), 100, "username")
