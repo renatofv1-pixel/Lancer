@@ -8,7 +8,7 @@ updates:
 nous:
   guest: false             # sem conta de visitante criada sozinha na Nous
 browser:
-  headed: true             # navega na tela do agente, para a pessoa poder assumir (login, código, captcha)
-  inactivity_timeout: 1800 # 30 min: com os 2 min de fábrica, a página some antes de a pessoa chegar
+  headed: true             # pergunta ao usuário sempre, e para de perguntar se este autorizar a resolução sempre para este site/atividade. Se não autorizar, para na tela do agente, para a pessoa poder assumir (login, código, captcha)
+  inactivity_timeout: 1800 # 30 min: com os 3 min de fábrica, a página some antes de a pessoa chegar
 bot_desktop:
   auto_start: true
