@@ -19,6 +19,15 @@ describe('SearchField', () => {
     expect(onChange).toHaveBeenCalledWith('')
   })
 
+  it('opts out of browser and password-manager autofill', () => {
+    const { getByRole } = render(<SearchField onChange={() => {}} placeholder="Search" value="" />)
+    const input = getByRole('textbox') as HTMLInputElement
+
+    expect(input.autocomplete).toBe('off')
+    expect(input.name).toBe('hermes-search')
+    expect(input.dataset.lpignore).toBe('true')
+  })
+
   it('renders no clear button while empty or loading', () => {
     const { queryByRole, rerender } = render(<SearchField onChange={() => {}} placeholder="Search" value="" />)
 

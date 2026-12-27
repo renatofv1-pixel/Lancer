@@ -127,6 +127,10 @@ export function SearchField({
           boxed && 'h-auto w-full flex-1 text-sm leading-5 [field-sizing:initial]',
           inputClassName
         )}
+        autoComplete="off"
+        data-1p-ignore="true"
+        data-lpignore="true"
+        name="hermes-search"
         onChange={event => onChange(event.target.value)}
         onFocus={onFocus}
         onKeyDown={escapeClears ? handleKeyDown : onKeyDown}

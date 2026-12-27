@@ -95,7 +95,7 @@ export function statusBarGatewayHealth({
   transition = null
 }: GatewayHealthPillInput): GatewayHealthPill {
   const connectionOpen = connectionState === 'open'
-  const connectionConnecting = connectionState === 'connecting'
+  const connectionConnecting = connectionState === 'connecting' || connectionState === 'idle'
   const downNames = unhealthyPlatformNames(platforms)
 
   const messagingDown =

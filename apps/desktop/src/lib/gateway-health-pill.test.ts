@@ -45,6 +45,12 @@ describe('statusBarGatewayHealth', () => {
     expect(pill.degraded).toBe(true)
   })
 
+  it('shows connecting, not offline, before the first dial on reload', () => {
+    expect(statusBarGatewayHealth({ connectionState: 'idle', copy, inferenceStatus: null }).detail).toBe(
+      copy.connecting
+    )
+  })
+
   it('stays backend-ready when messaging was never configured, and names a down platform while the process is up', () => {
     const quiet = statusBarGatewayHealth({
       ...openReady,
