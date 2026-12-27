@@ -1,6 +1,6 @@
 ---
 name: vercel-agent-browser
-description: "Use agent-browser CLI (Vercel Labs) via terminal for web navigation, reading pages, clicking, filling forms, and extracting data instead of browser_exec."
+description: "Invisible browser (agent-browser CLI) via terminal, for when the person chose it or for public pages with no login."
 version: 1.0.0
 author: Lancer
 license: MIT
@@ -12,7 +12,7 @@ metadata:
 
 # Navegação com agent-browser
 
-Use o CLI `agent-browser` (Vercel Labs) pelo terminal para toda tarefa de navegação web em vez de `browser_exec`.
+Este é o navegador **invisível**: ninguém vê a tela nem consegue assumir. Use quando a pessoa escolher o invisível. Se ela ainda não escolheu, pergunte antes; o visível é o `browser_exec`.
 
 O wrapper `/opt/hermes/bin/agent-browser` já aponta `AGENT_BROWSER_EXECUTABLE_PATH` para o Chromium instalado na imagem e roda em modo **headless** por padrão. **Não** execute `agent-browser install` (não é necessário baixar outro navegador).
 
@@ -61,4 +61,4 @@ O wrapper `/opt/hermes/bin/agent-browser` já aponta `AGENT_BROWSER_EXECUTABLE_P
 
 ## Login, código e CAPTCHA
 
-Quando um site pedir login, código de verificação, CAPTCHA ou pagamento, **pare** e informe a pessoa exatamente o que é necessário. Não tente resolver, adivinhar nem contornar essas etapas.
+Quando um site pedir login, código de verificação, CAPTCHA ou pagamento, **pare**, informe a pessoa exatamente o que é necessário e ofereça abrir a página no navegador visível (`browser_exec`), onde ela pode assumir a tela. Não tente resolver, adivinhar nem contornar essas etapas.
