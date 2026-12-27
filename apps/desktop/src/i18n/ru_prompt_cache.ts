@@ -24,7 +24,7 @@ export const ruPromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `${tokens} токенов записано из-за неожиданных промахов (по данным провайдера)`,
   missRecached: (tokens) =>
-    `~${tokens} токенов не прочитано из кэша (оценка Hermes)`,
+    `~${tokens} токенов не прочитано из кэша (оценка Lancer)`,
   scopeMain: "Область: этот чат. Keep-alive не учитываются.",
   scopeChild: "Область: этот субагент. Keep-alive не учитываются.",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const ruPromptCache: PromptCacheCopy = {
     expired: "кэш истёк",
     upstream_changed: "ответил другой вышестоящий сервер",
     scope_changed: "изменилась область кэша",
-    unexplained: "на стороне Hermes изменений не найдено",
+    unexplained: "на стороне Lancer изменений не найдено",
   },
   missConfidence: {
     expected: "ожидаемо",

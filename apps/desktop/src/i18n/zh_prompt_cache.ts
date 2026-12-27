@@ -19,7 +19,7 @@ export const zhPromptCache: PromptCacheCopy = {
     `读取 ${read} · 写入 ${written} 个令牌（提供商报告）`,
   missWriteUnknown: "未报告",
   missWritten: (tokens) => `意外未命中写入了 ${tokens} 个令牌（提供商报告）`,
-  missRecached: (tokens) => `约 ${tokens} 个令牌未从缓存读取（Hermes 估计）`,
+  missRecached: (tokens) => `约 ${tokens} 个令牌未从缓存读取（Lancer 估计）`,
   scopeMain: "范围：此对话。不计入保活请求。",
   scopeChild: "范围：此子代理。不计入保活请求。",
   missChildren: (expected, surprises) =>
@@ -36,7 +36,7 @@ export const zhPromptCache: PromptCacheCopy = {
     expired: "缓存已过期",
     upstream_changed: "由另一个上游提供",
     scope_changed: "缓存范围已更改",
-    unexplained: "未发现 Hermes 一侧有任何变化",
+    unexplained: "未发现 Lancer 一侧有任何变化",
   },
   missConfidence: {
     expected: "预期内",

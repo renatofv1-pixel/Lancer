@@ -129,7 +129,7 @@ export async function cloudAgentNames(request: TransferRequestFn, target: Transf
     path: '/api/status'
   })
   if (!status?.profile_import) {
-    throw new Error('This cloud machine needs a Hermes update to receive agents side by side.')
+    throw new Error('This cloud machine needs a Lancer update to receive agents side by side.')
   }
   if (status.config_file_tooling === false) {
     throw new Error('This cloud machine keeps its settings in remote configuration, so it cannot receive agents.')

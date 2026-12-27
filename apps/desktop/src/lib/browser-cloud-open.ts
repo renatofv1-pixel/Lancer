@@ -31,7 +31,7 @@ const stopsTheOpen = (error: unknown) =>
 /** One reach per machine at a time: overlapping opens share it (and its one waking notice). */
 const reaching = new Map<string, Promise<void>>()
 
-/** Reach *connectionId* first when it is a Hermes Cloud machine; any other row dials as before.
+/** Reach *connectionId* first when it is a Lancer Cloud machine; any other row dials as before.
  *  Throws CloudSignInRequiredError (the relay already offered the sign-in) and this page's own
  *  sign-in gates. */
 export function reachCloudMachine(relays: BrowserSavedConnections, connectionId: string): Promise<void> {
