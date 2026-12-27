@@ -45,7 +45,7 @@ function preview(identifier: string, extra: Partial<LinearIssuePreview> = {}): L
     stateName,
     stateType,
     teamKey: 'HADESK',
-    teamName: 'Hermes Desktop',
+    teamName: 'Lancer Desktop',
     title: `${identifier} title`,
     updatedAt: '2026-12-05T08:00:44Z',
     url: `https://linear.app/hermes/issue/${identifier}`,

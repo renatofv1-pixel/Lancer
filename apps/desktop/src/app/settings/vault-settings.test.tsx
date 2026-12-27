@@ -77,7 +77,7 @@ describe('VaultSettings in the redesign while the gateway is closed', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText('Hermes is offline. Saved credentials appear once it reconnects.')).toBeTruthy()
+    expect(screen.getByText('Lancer is offline. Saved credentials appear once it reconnects.')).toBeTruthy()
     expect(screen.getByText('Advanced')).toBeTruthy()
     expect(requestGateway).not.toHaveBeenCalled()
   })
@@ -289,7 +289,7 @@ describe('VaultSettings', () => {
     await waitFor(() =>
       expect(
         screen.getByText(
-          'This Hermes version can’t edit saved items yet. Update Hermes, or delete this item and add it again.'
+          'This Lancer version can’t edit saved items yet. Update Lancer, or delete this item and add it again.'
         )
       ).toBeTruthy()
     )

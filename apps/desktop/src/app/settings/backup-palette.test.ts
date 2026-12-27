@@ -17,7 +17,7 @@ describe('Backup & Transfer entry points', () => {
     expect(backupPaletteEntries(en).map(entry => entry.id)).toEqual(['backup-agent', 'transfer-to-cloud'])
   })
 
-  it('offers only the backup row on a Webapp Hermes Cloud serves', () => {
+  it('offers only the backup row on a Webapp Lancer Cloud serves', () => {
     host.cloud = true
 
     expect(backupPaletteEntries(en).map(entry => entry.id)).toEqual(['backup-agent'])

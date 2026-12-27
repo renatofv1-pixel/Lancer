@@ -1374,7 +1374,7 @@ const ERROR_ACTION_RENDERERS: Record<ErrorActionId, (ctx: ErrorActionContext) =>
     textButton(className, requestFreshSession, link ? copy.errorStartNewChatLink : copy.errorStartNewSession),
   edit_message: ({ className, copy }) => <EditPreviousMessageAction className={className} label={copy.editMessage} />,
   open_hermes_folder: ({ className, copy, ownerProfile, remote }) =>
-    // The owner's Hermes home lives on the gateway's disk, not this one.
+    // The owner's Lancer home lives on the gateway's disk, not this one.
     remote || !window.hermesDesktop?.logsRoot
       ? null
       : textButton(

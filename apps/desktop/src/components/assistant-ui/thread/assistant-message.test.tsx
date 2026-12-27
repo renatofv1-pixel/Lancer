@@ -539,7 +539,7 @@ describe('disk-full error card folder action', () => {
     Reflect.deleteProperty(window, 'hermesDesktop')
   })
 
-  it('hides Open Hermes folder when the chat is owned by another machine', async () => {
+  it('hides Open Lancer folder when the chat is owned by another machine', async () => {
     $connectionsRegistry.set({
       connections: [{ id: 'homelab', kind: 'ssh', label: 'Homelab' }]
     } as unknown as DesktopConnectionsRegistry)
@@ -554,7 +554,7 @@ describe('disk-full error card folder action', () => {
     expect(openDir).not.toHaveBeenCalled()
   })
 
-  it('still opens the local Hermes home for a chat on this machine', async () => {
+  it('still opens the local Lancer home for a chat on this machine', async () => {
     render(<Harness assistant={diskFullMessage()} />)
 
     fireEvent.click(await screen.findByRole('button', { name: en.assistant.thread.errorOpenHermesFolder }))
@@ -975,7 +975,7 @@ describe('expired OAuth grant recovery', () => {
         <Harness
           assistant={failedMessage(
             { code: 'auth_permanent', layer: 'auth', retryable: false },
-            '⚠️ Hermes is not logged into Nous Portal.'
+            '⚠️ Lancer is not logged into Nous Portal.'
           )}
         />
       </MemoryRouter>

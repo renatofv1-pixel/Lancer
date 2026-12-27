@@ -87,7 +87,7 @@ describe('useWorkspaceStatusbarItem', () => {
     $projectTree.set([
       {
         id: 'proj-1',
-        label: 'Hermes Desktop',
+        label: 'Lancer Desktop',
         path: '/work/hermes-desktop',
         repos: [],
         sessionCount: 2
@@ -139,7 +139,7 @@ describe('useWorkspaceStatusbarItem', () => {
   it('offers Home from a folder chat and starts a detached Home session', async () => {
     render(<WorkspaceBarHarness currentCwd="/work/hermes-desktop" portal />)
 
-    const trigger = screen.getByRole('button', { name: 'Hermes Desktop' })
+    const trigger = screen.getByRole('button', { name: 'Lancer Desktop' })
     pressAndRelease(trigger)
 
     expect(await screen.findByRole('menuitem', { name: 'Copy path' })).toBeTruthy()
@@ -152,7 +152,7 @@ describe('useWorkspaceStatusbarItem', () => {
     $projectTree.set([
       {
         id: 'proj-1',
-        label: 'Hermes Desktop',
+        label: 'Lancer Desktop',
         path: '/work/hermes-desktop',
         repos: [
           {
@@ -175,13 +175,13 @@ describe('useWorkspaceStatusbarItem', () => {
       <WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/hermes-desktop-retry" portal />
     )
 
-    pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Hermes Desktop' }))
+    pressAndRelease(screen.getByRole('button', { name: 'Lancer Desktop' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Lancer Desktop' }))
     await waitFor(() => expect(changeSessionCwd).toHaveBeenCalledWith('/work/hermes-desktop', undefined))
 
     rerender(<WorkspaceBarHarness changeSessionCwd={changeSessionCwd} currentCwd="/work/hermes-desktop/" portal />)
-    pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Hermes Desktop' }))
+    pressAndRelease(screen.getByRole('button', { name: 'Lancer Desktop' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Lancer Desktop' }))
     expect(changeSessionCwd).toHaveBeenCalledTimes(1)
   })
 
@@ -241,7 +241,7 @@ describe('useWorkspaceStatusbarItem', () => {
       <WorkspaceBarHarness currentCwd="/work/hermes-desktop" focusedRuntimeId={null} portal primaryFocused={false} />
     )
 
-    pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
+    pressAndRelease(screen.getByRole('button', { name: 'Lancer Desktop' }))
     expect(await screen.findByRole('menuitem', { name: 'Home' })).toBeTruthy()
     expect(screen.queryByRole('menuitem', { name: 'Docs Site' })).toBeNull()
     expect(screen.queryByRole('menuitem', { name: 'Change working directory' })).toBeNull()
@@ -254,12 +254,12 @@ describe('useWorkspaceStatusbarItem', () => {
     'labels a folder by its name, not by a project that only has a chat filed from there, in %s (#164194)',
     async (_surface, portal) => {
       // Only the tree is loaded, as in the default sidebar at startup. A chat running in /home/me
-      // was filed into Hermes Desktop, so the tree lists /home/me as one of its lanes.
+      // was filed into Lancer Desktop, so the tree lists /home/me as one of its lanes.
       $projectTree.set([
         {
           folders: ['/work/hermes-desktop'],
           id: 'proj-1',
-          label: 'Hermes Desktop',
+          label: 'Lancer Desktop',
           path: '/work/hermes-desktop',
           repos: [
             { groups: [], id: '/home/me', label: 'me', path: '/home/me', sessionCount: 1 },
@@ -284,22 +284,22 @@ describe('useWorkspaceStatusbarItem', () => {
       ])
       // The check is a pixel icon in the portal shell and a Tabler icon in the classic one.
       const tickedProjects = () =>
-        ['Hermes Desktop', 'Docs Site'].filter(name =>
+        ['Lancer Desktop', 'Docs Site'].filter(name =>
           screen.getByRole('menuitem', { name }).querySelector('svg[data-pixel-icon="check"], svg.tabler-icon-check')
         )
 
       const { unmount } = render(<WorkspaceBarHarness currentCwd="/home/me" portal={portal} />)
 
       pressAndRelease(screen.getByRole('button', { name: 'me' }))
-      await screen.findByRole('menuitem', { name: 'Hermes Desktop' })
+      await screen.findByRole('menuitem', { name: 'Lancer Desktop' })
       expect(tickedProjects()).toEqual([])
 
       // Control: inside the project's own folder the label and the tick still follow the project.
       unmount()
       render(<WorkspaceBarHarness currentCwd="/work/hermes-desktop/src" portal={portal} />)
-      pressAndRelease(screen.getByRole('button', { name: 'Hermes Desktop' }))
+      pressAndRelease(screen.getByRole('button', { name: 'Lancer Desktop' }))
       await screen.findByRole('menuitem', { name: 'Docs Site' })
-      expect(tickedProjects()).toEqual(['Hermes Desktop'])
+      expect(tickedProjects()).toEqual(['Lancer Desktop'])
     }
   )
 })

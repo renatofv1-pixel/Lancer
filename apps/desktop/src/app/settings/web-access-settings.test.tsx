@@ -98,7 +98,7 @@ describe('Web Access (Portal shell)', () => {
     expect(await screen.findByRole('link', { name: /192\.168\.1\.50:9120/ })).toBeTruthy()
 
     const description = container.querySelector('[data-slot="page-description"]')
-    expect(description?.textContent).toContain('Open Hermes on this computer from your phone')
+    expect(description?.textContent).toContain('Open Lancer on this computer from your phone')
 
     expect(screen.getByText('Running')).toBeTruthy()
   })
