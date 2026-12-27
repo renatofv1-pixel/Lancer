@@ -111,7 +111,7 @@ export interface TrayCardData {
   /** Optional scannable QR code attached to the card (reusable across native and editorial cards). */
   qr?: TrayCardQr
   cta?: { label: string; run: () => void; emphasis?: TrayCtaEmphasis; external?: boolean }
-  /** Optional second action beside the primary CTA (e.g. Hermes Cloud transfer on mobile promo). */
+  /** Optional second action beside the primary CTA (e.g. Lancer Cloud transfer on mobile promo). */
   secondaryCta?: { label: string; run: () => void; emphasis?: TrayCtaEmphasis; external?: boolean }
   /** An item with its own way out (it answers a question, say) overrides the tray's clear. */
   dismiss?: { label: string; run: () => void }
@@ -703,7 +703,7 @@ const $mobileAppItem = computed($gatewayState, (state): null | TrayItemState =>
 )
 
 /** The mobile app's download page, and for a person on a paid Nous Portal plan a way to move their
- *  agents to Hermes Cloud, where they stay on for the app. The plan is read while the row shows,
+ *  agents to Lancer Cloud, where they stay on for the app. The plan is read while the row shows,
  *  again for each route or account the window moves to. The card brings news rather than demanding
  *  anything, so its action is the quiet one: the loud primary is for the update that needs doing. */
 function MobileAppCard({ close, unseen }: TrayCardProps) {

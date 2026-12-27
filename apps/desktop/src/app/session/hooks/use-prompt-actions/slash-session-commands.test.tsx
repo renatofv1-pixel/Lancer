@@ -361,7 +361,7 @@ function lostRewindReply(transcript = THREE_EXCHANGES) {
     if (loseReply) {
       loseReply = false
 
-      throw new Error('Hermes gateway connection lost')
+      throw new Error('Lancer gateway connection lost')
     }
 
     return receipt
@@ -448,7 +448,7 @@ describe('a repeat after a lost rewind reply on a canonical session', () => {
     )
 
     await handle!.submitText('/undo')
-    expect(renderedText(handle!)).toContain('Hermes gateway connection lost')
+    expect(renderedText(handle!)).toContain('Lancer gateway connection lost')
 
     await handle!.submitText('/undo')
 

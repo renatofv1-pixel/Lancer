@@ -363,7 +363,7 @@ describe('the notifications tray', () => {
         headline: 'A field guide to agents',
         id: 'guide',
         publishedAt: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
-        sourceLabel: 'Hermes blog',
+        sourceLabel: 'Lancer blog',
         summary: 'How to put an agent to work.',
         section: 'from-hermes'
       },
@@ -374,7 +374,7 @@ describe('the notifications tray', () => {
 
     const tray = screen.getByRole('dialog', { name: copy.tray.title })
     const guide = within(tray).getByText('A field guide to agents').closest('article')!
-    expect(within(guide).getByText('Hermes blog')).toBeTruthy()
+    expect(within(guide).getByText('Lancer blog')).toBeTruthy()
     expect(guide.querySelector('time')?.textContent).toBeTruthy()
 
     fireEvent.click(within(guide).getByRole('button', { name: /Read the guide/ }))

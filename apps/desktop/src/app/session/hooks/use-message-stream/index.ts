@@ -272,7 +272,7 @@ interface SettledTurnAnnouncement {
 
 /** What a settled turn tells the user outside the window. A failed turn gets
  *  its error alert — coalesced per backend for a full disk, since 24 failing
- *  subagents all describe one disk — and never a "Hermes finished". A healthy
+ *  subagents all describe one disk — and never a "Lancer finished". A healthy
  *  turn keeps the completion alert. A persistence / mid-turn disk-full failure
  *  lands here as a terminal frame, not a rejected prompt.submit, so its toast
  *  lives here too: a full disk never looks like a silent no-reply. */
@@ -1392,7 +1392,7 @@ export function useMessageStream({
       updateSessionState(sessionId, state => {
         const groupId = state.pendingBranchGroup ?? undefined
         const prev = state.messages
-        const error = errorMessage.trim() || 'Hermes reported an error'
+        const error = errorMessage.trim() || 'Lancer reported an error'
         // The `error` event carries no descriptor; the dispatcher may recover
         // one from the text (SESSION_NOT_OWNED, disk_full) so the card gates
         // its buttons like a classified turn.

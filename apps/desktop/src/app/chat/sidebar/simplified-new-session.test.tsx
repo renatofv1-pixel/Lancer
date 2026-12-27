@@ -299,7 +299,7 @@ it('starts in the viewed session’s agent without moving the ambient profile', 
       sessions={[makeSessionInfo({ id: 'viewed-default', connection_id: 'alpha', profile: 'default' })]}
     />
   )
-  expect(screen.getByRole('combobox').getAttribute('aria-label')).toContain('Hermes')
+  expect(screen.getByRole('combobox').getAttribute('aria-label')).toContain('Lancer')
   fireEvent.click(screen.getByRole('button', { name: 'New session' }))
   expect(profile.newSessionInAgent).toHaveBeenCalledWith({ connectionId: 'alpha', profile: 'default' })
   expect(profile.$activeGatewayProfile.get()).toBe('research')
@@ -355,7 +355,7 @@ it('targets the agent pinned for the draft on screen, not the ambient profile', 
   profile.$newChatRoute.set({ connectionId: 'alpha', profile: 'default' })
   render(<SimplifiedNewSession onFallback={vi.fn()} sessions={[]} />)
 
-  expect(screen.getByRole('combobox').getAttribute('aria-label')).toContain('Hermes')
+  expect(screen.getByRole('combobox').getAttribute('aria-label')).toContain('Lancer')
   fireEvent.click(screen.getByRole('button', { name: 'New session' }))
   expect(profile.newSessionInAgent).toHaveBeenCalledWith({ connectionId: 'alpha', profile: 'default' })
   profile.$newChatRoute.set(null)

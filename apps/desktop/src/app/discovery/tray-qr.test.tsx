@@ -36,7 +36,7 @@ describe('notification tray QR code', () => {
     expect(safeQrUrl('https://user:pass@hermesagent.com/mobile/download')).toBeNull()
   })
 
-  it('attaches the mobile download QR code to the Hermes Mobile tray card without duplicating it', async () => {
+  it('attaches the mobile download QR code to the Lancer Mobile tray card without duplicating it', async () => {
     const openExternal = vi.fn()
     vi.stubGlobal('hermesDesktop', { openExternal })
     $gatewayState.set('open')
@@ -91,7 +91,7 @@ describe('notification tray QR code', () => {
             label: 'Mobile QR code',
             url: MOBILE_APP_DOWNLOAD_URL
           },
-          summary: 'Use Hermes anywhere'
+          summary: 'Use Lancer anywhere'
         }}
         unseen={false}
       />

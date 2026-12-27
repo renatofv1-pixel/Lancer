@@ -40,7 +40,7 @@ it('re-enumerates a roster that timed out while the local gateway was still boot
 })
 
 it('re-enumerates a deferred cloud source the main process reports as ready, past the stale window', async () => {
-  // Cold start (#173562): the first pull deferred a Hermes Cloud row because its machine listing
+  // Cold start (#173562): the first pull deferred a Lancer Cloud row because its machine listing
   // had not settled, so only the default agent showed. Once that listing confirms the machine
   // awake, main pushes the invalidation; the pull must bypass the store's stale window or the
   // named bots stay missing until a window focus.
@@ -49,7 +49,7 @@ it('re-enumerates a deferred cloud source the main process reports as ready, pas
     sources: [
       {
         connectionId: 'hermes-cloud',
-        label: 'Hermes Cloud',
+        label: 'Lancer Cloud',
         kind: 'cloud',
         reachable: false,
         error: 'connect-on-demand'
@@ -61,19 +61,19 @@ it('re-enumerates a deferred cloud source the main process reports as ready, pas
       {
         connectionId: 'hermes-cloud',
         connectionKind: 'cloud',
-        connectionLabel: 'Hermes Cloud',
+        connectionLabel: 'Lancer Cloud',
         handle: 'default',
         profile: 'default'
       },
       {
         connectionId: 'hermes-cloud',
         connectionKind: 'cloud',
-        connectionLabel: 'Hermes Cloud',
+        connectionLabel: 'Lancer Cloud',
         handle: 'night-owl',
         profile: 'night-owl'
       }
     ],
-    sources: [{ connectionId: 'hermes-cloud', label: 'Hermes Cloud', kind: 'cloud', reachable: true }]
+    sources: [{ connectionId: 'hermes-cloud', label: 'Lancer Cloud', kind: 'cloud', reachable: true }]
   }
 
   let rosterChanged: () => void = () => undefined
@@ -108,7 +108,7 @@ it('queues one re-enumeration when the roster-ready push lands during the first 
     sources: [
       {
         connectionId: 'hermes-cloud',
-        label: 'Hermes Cloud',
+        label: 'Lancer Cloud',
         kind: 'cloud',
         reachable: false,
         error: 'connect-on-demand'
@@ -120,12 +120,12 @@ it('queues one re-enumeration when the roster-ready push lands during the first 
       {
         connectionId: 'hermes-cloud',
         connectionKind: 'cloud',
-        connectionLabel: 'Hermes Cloud',
+        connectionLabel: 'Lancer Cloud',
         handle: 'night-owl',
         profile: 'night-owl'
       }
     ],
-    sources: [{ connectionId: 'hermes-cloud', label: 'Hermes Cloud', kind: 'cloud', reachable: true }]
+    sources: [{ connectionId: 'hermes-cloud', label: 'Lancer Cloud', kind: 'cloud', reachable: true }]
   }
 
   const first = Promise.withResolvers<DesktopAgentRoster>()

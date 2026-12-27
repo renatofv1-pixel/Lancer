@@ -193,7 +193,7 @@ describe('the routine result in the notifications tray', () => {
   })
 })
 
-describe('the Hermes Mobile item in the notifications tray', () => {
+describe('the Lancer Mobile item in the notifications tray', () => {
   const subscription = (paid: boolean | null, loggedIn = true): SubscriptionStateResponse => ({
     can_change_plan: true,
     context: 'personal',
@@ -252,7 +252,7 @@ describe('the Hermes Mobile item in the notifications tray', () => {
       $connection.set({ ...local })
     })
 
-  it('offers a paid Nous Portal subscriber the app and a transfer to the Hermes Cloud their plan includes', async () => {
+  it('offers a paid Nous Portal subscriber the app and a transfer to the Lancer Cloud their plan includes', async () => {
     const openExternal = renderWithPlan(paid)
 
     expect(bell().getAttribute('aria-description')).toBe(copy.tray.unseen)
@@ -265,7 +265,7 @@ describe('the Hermes Mobile item in the notifications tray', () => {
 
     fireEvent.click(bell())
     fireEvent.click(within(row()).getByRole('button', { name: copy.mobileApp.cloudAction }))
-    // Lands on Settings ▸ Backup & Transfer at its Transfer to Hermes Cloud section.
+    // Lands on Settings ▸ Backup & Transfer at its Transfer to Lancer Cloud section.
     expect(screen.getByText('Settings page ?tab=backup&section=transfer')).toBeTruthy()
   })
 
@@ -280,7 +280,7 @@ describe('the Hermes Mobile item in the notifications tray', () => {
     ['on Free', free, null, 1],
     ['not signed in to Nous Portal', paid, signedOut, 0],
     ['on the free-tier route', paid, freeTierRoute, 0],
-    ['whose agent already runs on Hermes Cloud', paid, cloud, 0],
+    ['whose agent already runs on Lancer Cloud', paid, cloud, 0],
     ['when the read is refused', refused, null, 2],
     ['when the Portal lookup failed', outage, null, 2],
     ['whose plan the Portal cannot identify', unidentified, null, 2]
