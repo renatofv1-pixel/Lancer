@@ -192,14 +192,36 @@ def apply_hidden(out: Path) -> None:
         swap(out / "apps/desktop/src" / rel, old, new)
 
 
+def apply_skills(out: Path) -> None:
+    """Copia skills próprias do Lancer para skills/web/."""
+    src = HERE / "skills"
+    if not src.is_dir():
+        return
+    for skill_dir in sorted(src.iterdir()):
+        if skill_dir.is_dir() and (skill_dir / "SKILL.md").is_file():
+            dst = out / "skills" / "web" / skill_dir.name
+            if dst.exists():
+                shutil.rmtree(dst)
+            shutil.copytree(skill_dir, dst)
+
+
 def apply_docker(out: Path, brand: dict) -> None:
-    """Imagem: comando com o nome do produto e métricas para a Nous desligadas e travadas."""
+    """Imagem: comando com o nome do produto, agent-browser e métricas para a Nous desligadas e travadas."""
     shutil.copy(HERE / "managed-config.yaml", out / "docker/lancer-managed-config.yaml")
     append(out / "Dockerfile", r"^ENTRYPOINT ", f"""\
 # ---------- {brand["name"]} ----------
 RUN printf '#!/bin/sh\\nexec /opt/hermes/bin/hermes "$@"\\n' > /opt/hermes/bin/{brand["command"]} && \\
     chmod 0755 /opt/hermes/bin/{brand["command"]}
 COPY --chmod=0755 docker/cont-init.d/03-browser-locks /etc/cont-init.d/03-browser-locks
+# agent-browser (Vercel Labs) em /opt/agent-browser (fora do store do pm e do volume /opt/data),
+# reaproveitando o Chromium já presente em /etc/hermes/chromium-executable-path.
+RUN mkdir -p /opt/agent-browser && \\
+    npm install --prefix /opt/agent-browser --no-audit --no-fund --fetch-retries=5 agent-browser && \\
+    npm cache clean --force && \\
+    chmod -R a+rX /opt/agent-browser && \\
+    printf '#!/bin/sh\\nif [ -z "${{AGENT_BROWSER_EXECUTABLE_PATH:-}}" ] && [ -r /etc/hermes/chromium-executable-path ]; then\\n  AGENT_BROWSER_EXECUTABLE_PATH="$(cat /etc/hermes/chromium-executable-path)"\\n  export AGENT_BROWSER_EXECUTABLE_PATH\\nfi\\nexec /opt/agent-browser/node_modules/.bin/agent-browser "$@"\\n' > /opt/hermes/bin/agent-browser && \\
+    chmod 0755 /opt/hermes/bin/agent-browser && \\
+    /opt/hermes/bin/agent-browser --version
 COPY --chmod=0444 docker/lancer-managed-config.yaml /etc/hermes/config.yaml""")
 
 
@@ -310,6 +332,7 @@ def build(out: Path) -> None:
     marker.touch()
     apply_images(out, brand["colors"])
     apply_soul(out)
+    apply_skills(out)
     apply_terminal(out, brand, braille())
     apply_login(out, brand)
     apply_look(out, brand)
