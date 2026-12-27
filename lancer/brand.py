@@ -132,6 +132,16 @@ def apply_terminal(out: Path, brand: dict, hero: list[str]) -> None:
                              config.read_text(encoding="utf-8")), encoding="utf-8")
 
 
+def apply_login(out: Path, brand: dict) -> None:
+    """Tela de login: assinatura e cores do produto."""
+    page = out / "hermes_cli/dashboard_auth/login_page.py"
+    swap(page, r'Nous<span class="dot"></span>Research', brand["name"])
+    text = page.read_text(encoding="utf-8")
+    for old, new in (("#ffac02", brand["colors"]["primary"]), ("#170d02", brand["colors"]["background"])):
+        text = text.replace(old, new)
+    page.write_text(text, encoding="utf-8")
+
+
 def apply_hidden(out: Path) -> None:
     """Some com funções que ligam o cliente à Nous em vez de disfarçá-las com o nome do produto."""
     # Oferta de enviar métricas: tratada como já respondida (não), em todas as interfaces.
@@ -256,6 +266,7 @@ def build(out: Path) -> None:
     apply_images(out)
     apply_soul(out)
     apply_terminal(out, brand, braille())
+    apply_login(out, brand)
     apply_hidden(out)
     apply_docker(out, brand)
     print(f"{brand['name']} montado em {out} ({changed} arquivos com texto trocado)")

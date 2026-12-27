@@ -12,3 +12,4 @@ docs_url = ""               # site de ajuda do Lancer. Vazio = links de document
 primary = "#4F8CFF"
 accent = "#8FB8FF"
 border = "#2F5FC4"
+background = "#0B1220"     # fundo da tela de login

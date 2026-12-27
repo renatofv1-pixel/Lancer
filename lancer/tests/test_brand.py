@@ -46,6 +46,20 @@ class Rebrand(unittest.TestCase):
         self.assertFalse("LICENSE".startswith(brand.DROP))
 
 
+class Login(unittest.TestCase):
+    def test_sign_in_page_shows_only_our_brand(self):
+        rel = "hermes_cli/dashboard_auth/login_page.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp, rel)
+            page.parent.mkdir(parents=True)
+            source = Path(brand.__file__).resolve().parents[1] / rel
+            page.write_text(rebrand(source.read_text(encoding="utf-8"), rel), encoding="utf-8")
+            brand.apply_login(Path(tmp), BRAND)
+            html = page.read_text(encoding="utf-8").split('_LOGIN_HTML_TEMPLATE = """', 1)[1].split('"""', 1)[0]
+        self.assertIn('<div class="brand">Lancer</div>', html)
+        self.assertNotRegex(html, r"\bHermes\b|\bNous\b|#ffac02")
+
+
 class Sync(unittest.TestCase):
     def test_upstream_edits_to_branded_files_merge_cleanly(self):
         """O motivo da arquitetura: o upstream mexe na alma e no logo, e o merge não conflita."""
