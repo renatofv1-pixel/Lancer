@@ -4,6 +4,7 @@
     python3 lancer/brand.py build [--out DIR]   cópia do repositório com a marca aplicada
     python3 lancer/brand.py audit [DIR]         o que ainda cita a origem nas telas do usuário
     python3 lancer/brand.py purity REF          arquivos fora de lancer/ que divergem de REF
+    python3 lancer/brand.py language [DIR]      o que falta traduzir para o português do Brasil
 
 Os arquivos do upstream nunca mudam no git, então `git merge` do upstream não conflita com a marca.
 Cada ponto de troca que não é texto simples usa uma âncora: se o upstream mover a âncora, o build
@@ -20,6 +21,9 @@ import sys
 import tomllib
 from collections import defaultdict
 from pathlib import Path
+
+from language import apply_language, missing
+from look import add_css, apply_look
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -132,10 +136,19 @@ def apply_terminal(out: Path, brand: dict, hero: list[str]) -> None:
                              config.read_text(encoding="utf-8")), encoding="utf-8")
 
 
+def mark_path() -> str:
+    path = re.search(r'\bd="([^"]+)"', (HERE / "assets/mark-white.svg").read_text(encoding="utf-8"))
+    if path is None:
+        raise SystemExit("assets/mark-white.svg precisa de um <path d=...>")
+    return path[1]
+
+
 def apply_login(out: Path, brand: dict) -> None:
     """Tela de login: assinatura e cores do produto."""
     page = out / "hermes_cli/dashboard_auth/login_page.py"
-    swap(page, r'Nous<span class="dot"></span>Research', brand["name"])
+    swap(page, r'Nous<span class="dot"></span>Research',
+         f'<svg viewBox="943 943 3600 3600" width="30" height="30" fill="currentColor" aria-hidden="true">'
+         f'<path d="{mark_path()}"/></svg>{brand["name"]}')
     text = page.read_text(encoding="utf-8")
     for old, new in (("#ffac02", brand["colors"]["primary"]), ("#170d02", brand["colors"]["background"])):
         text = text.replace(old, new)
@@ -154,6 +167,26 @@ def apply_hidden(out: Path) -> None:
          "REDESIGN_SETTINGS_SECTIONS = [")
     swap(settings / "redesign-navigation.ts", r"Record<RedesignSettingsSection, string> \{\n  return \{\n    billing:",
          "Record<RedesignSettingsSection | 'billing', string> {\n  return {\n    billing:")
+    swap(settings / "index.tsx", r"\(simplified \? 'billing' : 'config:model'\)", "(simplified ? 'usage' : 'config:model')")
+    # Provedor da Nous: só aparece para quem já entrou com ele. Os outros vêm todos à mostra.
+    for rel, old, new in (
+        ("app/settings/providers-settings.tsx", r"const ordered = useMemo\(\(\) => sortProviders\(providers\), \[providers\]\)",
+         "const ordered = useMemo(\n    () => sortProviders(providers.filter(p => p.id !== FEATURED_ID || providerSignedIn(p))),\n    [providers]\n  )"),
+        ("app/settings/providers-settings.tsx", r"\[showAll, setShowAll\] = useState\(false\)", "[showAll, setShowAll] = useState(true)"),
+        ("components/onboarding/index.tsx", r"\(providers \? sortProviders\(providers\) : \[\]\)",
+         "(providers ? sortProviders(providers.filter(p => p.id !== FEATURED_ID)) : [])"),
+        ("components/onboarding/index.tsx", r"const nous = localEndpoint \? null : \(providers\.find\(p => p\.id === FEATURED_ID\) \?\? NOUS_FALLBACK\)",
+         "const nous = !localEndpoint && NOUS_FALLBACK.status?.logged_in ? NOUS_FALLBACK : null\n  void providers"),
+        ("app/command-palette/settings-destinations.ts", r"  \{\n(?:    [^\n]*\n){1,4}    key: 'billing',\n(?:    [^\n]*\n){1,3}  \},\n", ""),
+        ("app/command-palette/settings-destinations.ts", r"  billing: 'billing',\n", ""),
+        # Nuvem da Nous: nem como tipo de computador, nem como destino do backup.
+        ("app/settings/gateway-mode-section.tsx", r"readonly GatewayMode\[\] = \['local', 'cloud', ", "readonly GatewayMode[] = ['local', "),
+        ("app/settings/gateway-mode-section.tsx", r"readonly GatewayMode\[\] = \['cloud', ", "readonly GatewayMode[] = ["),
+        ("lib/hermes-cloud-agents.ts", r"\(\): boolean => !servedByHermesCloud\(\)", "(): boolean => false && !servedByHermesCloud()"),
+        # Aviso de GPU feito para o app instalado; no navegador só confunde.
+        ("lib/browser-bridge-stubs.ts", r"getRemoteDisplayReason: async \(\) => '[^']+'", "getRemoteDisplayReason: async () => null"),
+    ):
+        swap(out / "apps/desktop/src" / rel, old, new)
 
 
 def apply_docker(out: Path, brand: dict) -> None:
@@ -192,11 +225,15 @@ def braille(columns: int = 30, rows: int = 15) -> list[str]:
                     for x in range(columns)) for y in range(rows)]
 
 
-def apply_images(out: Path) -> None:
+def apply_images(out: Path, colors: dict) -> None:
     from PIL import Image
 
     for color in ("black", "white"):
         shutil.copy(HERE / f"assets/mark-{color}.svg", out / f"assets/nous-girl-{color}.svg")
+    # Ladrilho do ícone: verde no tema claro, preto-esverdeado no escuro.
+    for tile, old, new in (("light", "#ffffff", colors["primary"]), ("dark", "#0d1117", colors["background"])):
+        for shape in ("squircle", "squircle-mac"):
+            swap(out / f"assets/backgrounds/{shape}-{tile}.svg", f'fill="{old}"', f'fill="{new}"')
     # O gerador do próprio upstream refaz todos os ícones a partir do símbolo novo.
     subprocess.run([sys.executable, "scripts/generate_icons.py", "--source", ".", "--out", "."], cwd=out, check=True,
                    stdout=subprocess.DEVNULL, timeout=600)
@@ -205,8 +242,6 @@ def apply_images(out: Path) -> None:
         "apps/desktop/public/hermes.png": "black", "apps/desktop/public/hermes-sprite.png": "black",
         "apps/desktop/src/assets/wing-engraved.png": "black",
         **{f"apps/desktop/public/hermes-frames/hermes-frame-{i}.png": "black" for i in range(8)},
-        **{f"apps/desktop/src/assets/artwork-{n}.avif": "white"
-           for n in ("wing", "wing-thumb", "wing-ghost", "wing-ghost-thumb")},
     }
     for rel, color in targets.items():
         path = out / rel
@@ -216,20 +251,26 @@ def apply_images(out: Path) -> None:
             size, mode = old.size, old.mode
         image = render_mark(color, *size)
         if mode == "RGB":
-            image = Image.alpha_composite(Image.new("RGBA", size, "#0d1117"), image).convert("RGB")
+            image = Image.alpha_composite(Image.new("RGBA", size, colors["background"]), image).convert("RGB")
         image.save(path)
-    path = re.search(r'\bd="([^"]+)"', (HERE / "assets/mark-white.svg").read_text(encoding="utf-8"))
-    if path is None:
-        raise SystemExit("assets/mark-white.svg precisa de um <path d=...>")
-    mark = path[1]
-    # Mesma caixa do original (78.1×156.92): o CSS do upstream escala por ela. O comentário passa dos
-    # 4 KB em que o Vite embute o SVG como data: URI, que quebra no `url(...)` sem aspas do upstream.
+    # O comentário passa dos 4 KB em que o Vite embute o SVG como data: URI, que quebra no `url(...)`
+    # sem aspas do upstream.
     (out / "apps/desktop/src/assets/catalog-wing-retro.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="78.1" height="156.92" fill="none">'
-        # Símbolo na vertical, para preencher a caixa alta e estreita.
-        f'<path fill="#F2F2F2" transform="translate(39.05 78.46) rotate(-45) scale(0.031) translate(-2743.5 -2743.5)" d="{mark}"/></svg>\n'
-        f"<!--{' ' * 4096}-->\n",
-        encoding="utf-8")
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="943 943 3600 3600" fill="none">'
+        f'<path fill="#F2F2F2" d="{mark_path()}"/></svg>\n<!--' + " " * 4096 + "-->\n", encoding="utf-8")
+    add_css(out / "apps/desktop/src/app/redesign/portal-shell.css", """
+:root[data-shell='portal'] .portal-nav-wing-badge {
+  width: 1.75rem;
+}
+
+:root[data-shell='portal'] .portal-nav-wing-glyph {
+  inset: 0;
+  width: auto;
+  height: auto;
+  mask-position: center;
+  mask-size: 62% 62%;
+  transform: none;
+}""")
 
 
 # ─── Comandos ───────────────────────────────────────────────────────────────
@@ -263,10 +304,12 @@ def build(out: Path) -> None:
             target.open("w", encoding="utf-8", newline="").write(new)
             changed += 1
     marker.touch()
-    apply_images(out)
+    apply_images(out, brand["colors"])
     apply_soul(out)
     apply_terminal(out, brand, braille())
     apply_login(out, brand)
+    apply_look(out, brand)
+    apply_language(out, brand, rebrand_text)
     apply_hidden(out)
     apply_docker(out, brand)
     print(f"{brand['name']} montado em {out} ({changed} arquivos com texto trocado)")
@@ -319,10 +362,13 @@ def main() -> int:
     commands.add_parser("build").add_argument("--out", type=Path, default=DEFAULT_OUT)
     commands.add_parser("audit").add_argument("dir", type=Path, nargs="?", default=DEFAULT_OUT)
     commands.add_parser("purity").add_argument("ref")
+    commands.add_parser("language").add_argument("dir", type=Path, nargs="?", default=DEFAULT_OUT)
     args = parser.parse_args()
     if args.command == "build":
         build(args.out.resolve())
         return 0
+    if args.command == "language":
+        return missing(args.dir.resolve())
     return audit(args.dir.resolve()) if args.command == "audit" else purity(args.ref)
 
 

@@ -1,5 +1,6 @@
 """python3 -m unittest discover lancer/tests"""
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -8,6 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import brand
+import language
+import look
 
 BRAND = {**brand.load_brand(), "docs_url": ""}
 
@@ -55,9 +58,41 @@ class Login(unittest.TestCase):
             source = Path(brand.__file__).resolve().parents[1] / rel
             page.write_text(rebrand(source.read_text(encoding="utf-8"), rel), encoding="utf-8")
             brand.apply_login(Path(tmp), BRAND)
+            language.apply_login(Path(tmp))
             html = page.read_text(encoding="utf-8").split('_LOGIN_HTML_TEMPLATE = """', 1)[1].split('"""', 1)[0]
-        self.assertIn('<div class="brand">Lancer</div>', html)
+        self.assertRegex(html, r'<div class="brand"><svg [^>]+><path [^>]+></svg>Lancer</div>')
+        self.assertIn("<h1>Entrar</h1>", html)
         self.assertNotRegex(html, r"\bHermes\b|\bNous\b|#ffac02")
+
+
+class Language(unittest.TestCase):
+    def test_every_catalog_parses_and_carries_no_european_portuguese(self):
+        for surface in language.SURFACES:
+            with self.subTest(surface):
+                texts = language.parse_catalog(language.read_surface(surface))
+                self.assertGreater(len(texts), 900)
+                self.assertNotRegex("\n".join(texts.values()), r"\b([Ff]icheiros?|[Uu]tilizador(es)?|ecrã|telemóvel)\b")
+
+    def test_catalogs_never_name_the_origin_after_the_brand_is_applied(self):
+        for surface in language.SURFACES:
+            text = "\n".join(language.parse_catalog(language.read_surface(surface)).values())
+            left = re.findall(r"\bHermes(?! (?:Cloud|Portal|Labs|\d))\b", rebrand(text, "locales/pt-br.yaml"))
+            self.assertEqual(left, [], surface)
+
+    def test_dashboard_turns_brazilian_without_touching_keys(self):
+        self.assertEqual(language.brazilian('guardar: "Guardar ficheiro",'), 'guardar: "Salvar arquivo",')
+
+
+class Look(unittest.TestCase):
+    def test_blue_becomes_green_with_the_same_contrast(self):
+        for blue in ((0, 0, 242), (45, 110, 255), (20, 40, 120)):
+            new = look.green(*blue)
+            self.assertGreater(new[1], max(new[0], new[2]))
+            self.assertAlmostEqual(look._luminance([c / 255 for c in new]), look._luminance([c / 255 for c in blue]), delta=0.01)
+
+    def test_other_colors_stay(self):
+        for color in ((255, 255, 255), (170, 21, 21), (0, 122, 61), (128, 128, 128)):
+            self.assertEqual(look.green(*color), color)
 
 
 class Sync(unittest.TestCase):

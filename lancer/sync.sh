@@ -18,4 +18,5 @@ git merge --no-edit "$theirs"
 "$python" lancer/brand.py purity "$theirs" || true
 "$python" lancer/brand.py build
 "$python" lancer/brand.py audit
+"$python" lancer/brand.py language || true
 echo "Pronto. Revise, gere a imagem de teste e só então publique para os clientes."

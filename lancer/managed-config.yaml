@@ -5,3 +5,9 @@ telemetry:
     send: false
 updates:
   check: false
+nous:
+  guest: false             # sem conta de visitante criada sozinha na Nous
+browser:
+  headed: true             # navega na tela do agente, para a pessoa poder assumir (login, código, captcha)
+bot_desktop:
+  auto_start: true

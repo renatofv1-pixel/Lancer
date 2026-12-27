@@ -8,8 +8,10 @@ data_dir = "/opt/data"      # pasta de dados no container, mostrada no lugar de 
 docs_url = ""               # site de ajuda do Lancer. Vazio = links de documentação não são trocados
 
 [colors]
-# Marca provisória: troque junto com assets/mark-*.svg quando a identidade final existir.
-primary = "#4F8CFF"
-accent = "#8FB8FF"
-border = "#2F5FC4"
-background = "#0B1220"     # fundo da tela de login
+# Verde da família MaxxiChat sobre preto-esverdeado. O verde é claro: texto em cima dele é sempre `ink`.
+primary = "#22C55E"
+accent = "#7CF0A8"         # verde claro: títulos e links no escuro
+border = "#15803D"
+background = "#0A120E"     # fundo da tela de login e das artes
+ink = "#06140C"            # texto e símbolo sobre o verde
+deep = "#0B6B37"           # verde legível sobre fundo claro

@@ -13,10 +13,14 @@ upstream (Hermes) ──merge──▶ este repositório ──brand.py build─
 |---|---|
 | `brand.toml` | nome, empresa, comando, imagem, site de ajuda |
 | `SOUL.md` | a alma: quem o agente é, como fala, o que não faz |
-| `assets/mark-black.svg`, `mark-white.svg` | símbolo para fundo claro e escuro (**provisório**); gera todos os ícones |
+| `assets/mark-black.svg`, `mark-white.svg` | símbolo para fundo claro e escuro; gera todos os ícones |
+| `assets/fonts/`, `icons.toml` | letra Archivo (licença OFL) e a troca dos ícones pixelados por Tabler |
+| `assets/art/` | ilustrações em verde, geradas por `art.py` (só rode de novo para mudar o desenho) |
+| `look.py` | aplica cores, letra, ícones e ilustrações |
+| `locales/`, `language.py` | português do Brasil: textos, idioma padrão e telas que o upstream só tem em inglês |
 | `assets/logo.txt` | nome em letras de terminal |
 | `managed-config.yaml` | configuração travada na imagem |
-| `brand.py` / `sync.sh` | montagem, conferência e atualização |
+| `brand.py` / `english.mjs` / `sync.sh` | montagem, conferência e atualização |
 
 O símbolo precisa ter um único `<path>` com comandos absolutos `M L C z` e `viewBox="0 0 5487.0615 5487.0615"`,
 exigência do gerador de ícones do upstream.
@@ -27,8 +31,10 @@ exigência do gerador de ícones do upstream.
 pip install -r lancer/requirements.txt
 python3 lancer/brand.py build      # cria .build/lancer
 python3 lancer/brand.py audit      # o que ainda cita a origem
-docker build -t lancer .build/lancer
+docker build --build-arg HERMES_BOT_DESKTOP=1 -t lancer .build/lancer
 ```
+
+`HERMES_BOT_DESKTOP=1` leva a tela do agente (cerca de 1 GB a mais).
 
 Sempre construa a imagem a partir de `.build/lancer`. O `Dockerfile` da raiz gera o Hermes original.
 
@@ -39,6 +45,24 @@ lancer/sync.sh                     # ou lancer/sync.sh <tag-de-release>
 ```
 
 Se o upstream mover algo que trocamos, o build para com `âncora mudou no upstream`: corrija o ponto em `brand.py`.
+
+## Idioma
+
+O app abre em português do Brasil; os outros idiomas continuam no seletor. Os textos ficam em `locales/pt-br*.yaml`, uma
+linha por texto, e `pt-br.app.toml` troca os que o upstream escreve direto no código. Depois de sincronizar:
+
+```bash
+(cd .build/lancer && pnpm install --frozen-lockfile --ignore-scripts)   # o app web só é conferido com isto
+python3 lancer/brand.py language                                        # o que falta traduzir
+```
+
+O que faltar aparece em inglês; nada quebra.
+
+## Login, código e captcha
+
+O Lancer não resolve nem contorna captcha. Ele para com a página aberta e chama a pessoa, que abre a tela do agente
+(Agentes → Abrir tela), assume o controle, resolve e devolve. O navegador é o mesmo, então o acesso continua valendo.
+Precisa da imagem com `HERMES_BOT_DESKTOP=1` e de uns 4 GB de memória; o resto está em `managed-config.yaml`.
 
 ## Regras
 
@@ -58,4 +82,4 @@ Se o upstream mover algo que trocamos, o build para com `âncora mudou no upstre
   do webapp (porta 9120); use-o só internamente.
 - Lancer Market: lista e autoria vêm do catálogo do upstream.
 - App instalável (Electron) e instaladores: ícones trocados, identidade do pacote não.
-- O webapp não tem tradução para português no upstream.
+- Nomes e descrições de plugins e habilidades vêm do catálogo do upstream, em inglês.

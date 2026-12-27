@@ -1,0 +1,191 @@
+# Textos que o app do upstream escreve direto no código, fora dos catálogos. Cada seção é um arquivo de
+# apps/desktop/src; cada linha, o trecho na cópia já com a marca e o que entra no lugar. Se o upstream
+# mudar o trecho, a montagem para e diz qual foi.
+
+["lib/machine-label.ts"]
+"LOCAL_MACHINE_LABEL = 'This device'" = "LOCAL_MACHINE_LABEL = 'Este dispositivo'"
+"    lowered === 'this computer' ||" = "    lowered === 'this device' ||\n    lowered === 'this computer' ||"
+
+["plugins/hermes-bots/labels.ts"]
+"    lowered === 'this device' ||" = "    lowered === 'este dispositivo' ||\n    lowered === 'this device' ||"
+
+["lib/chat-runtime.ts"]
+"NEW_SESSION_TITLE = 'New session'" = "NEW_SESSION_TITLE = 'Nova conversa'"
+
+["lib/reasoning-effort.ts"]
+"none: 'Off'" = "none: 'Desligado'"
+"minimal: 'Min'" = "minimal: 'Mínimo'"
+"low: 'Low'" = "low: 'Baixo'"
+"medium: 'Med'" = "medium: 'Médio'"
+"high: 'High'" = "high: 'Alto'"
+"xhigh: 'XHigh'" = "xhigh: 'Muito alto'"
+"max: 'Max'" = "max: 'Máximo'"
+"persistent: 'Persistent'" = "persistent: 'Persistente'"
+
+["app/agent-settings/directory.tsx"]
+'title="Your agents"' = 'title="Seus agentes"'
+'title="All agents"' = 'title="Todos os agentes"'
+"AI accounts &amp; keys" = "Contas e chaves de IA"
+"Shared by all your agents. Managed in Settings." = "Valem para todos os seus agentes. Ficam em Configurações."
+"Open in Settings" = "Abrir em Configurações"
+
+["app/redesign/overview-pane.tsx"]
+'aria-label="Overview"' = 'aria-label="Visão geral"'
+">Needs you<" = ">Precisa de você<"
+"Files from this chat show up here" = "Os arquivos desta conversa aparecem aqui"
+
+["plugins/hermes-bots/canonical-group-overview.tsx"]
+'aria-label="Overview"' = 'aria-label="Visão geral"'
+">Needs you<" = ">Precisa de você<"
+"Files from this chat show up here" = "Os arquivos desta conversa aparecem aqui"
+
+["plugins/hermes-bots/pet.tsx"]
+"No pets match." = "Nenhum mascote encontrado."
+
+["plugins/hermes-bots/create-dialog.tsx"]
+'placeholder="Inbox Triage"' = 'placeholder="Triagem de e-mails"'
+
+["app/redesign/portal-tab-overflow.tsx"]
+"Open in this panel" = "Abrir neste painel"
+"More panel actions" = "Mais ações do painel"
+"Close tool tabs" = "Fechar abas de ferramentas"
+
+["app/discovery/make-it-yours.tsx"]
+"No background" = "Sem plano de fundo"
+"Scroll backgrounds left" = "Rolar planos de fundo para a esquerda"
+"Scroll backgrounds right" = "Rolar planos de fundo para a direita"
+
+["app/chat/right-rail/preview-browser-bar.tsx"]
+'aria-label="More actions"' = 'aria-label="Mais ações"'
+">Developer<" = ">Desenvolvedor<"
+
+["app/chat/sidebar/session-actions-menu.tsx"]
+"Remove from project" = "Remover do projeto"
+"New project…" = "Novo projeto…"
+"Removed from project." = "Removida do projeto."
+
+["app/chat/sidebar/portal/portal-bot-agent-items.tsx"]
+"Open in new tab" = "Abrir em nova aba"
+"Open recent session" = "Abrir conversa recente"
+
+["app/settings/profile-scope.tsx"]
+"No matching agents" = "Nenhum agente encontrado"
+
+["app/settings/model-settings-unified.tsx"]
+"Specialized models for background tasks, delegation, and synthesis." = "Modelos especializados para tarefas em segundo plano, delegação e síntese."
+"More model settings" = "Mais configurações de modelos"
+"Vision, compression, web extraction, and background tasks" = "Visão, compressão, extração da web e tarefas em segundo plano"
+"Model, provider, and routing rules for delegated subagents" = "Modelo, provedor e regras de encaminhamento dos subagentes"
+"Combine multiple reference models and an aggregator preset" = "Combine vários modelos de referência e um agregador"
+"Additional workspace-wide tools and plugin configuration." = "Outras ferramentas e configurações de plugins que valem para tudo."
+"More settings" = "Mais configurações"
+"Back up or transfer your Lancer setup and agents" = "Faça backup ou transfira sua configuração e seus agentes"
+"Tool credentials, provider keys, and custom environment variables" = "Credenciais de ferramentas, chaves de provedores e variáveis próprias"
+"Configure installed desktop and agent plugins" = "Configure os plugins instalados"
+
+["app/settings/memory/provider-config-panel.tsx"]
+"Loading memory provider settings..." = "Carregando as configurações de memória…"
+
+["app/messaging/telegram-qr-setup.tsx"]
+"Telegram setup QR code" = "QR code para configurar o Telegram"
+
+["app/starmap/node-context-menu.tsx"]
+"This memory is removed permanently." = "Esta memória será removida para sempre."
+
+["components/assistant-ui/thread/message-reactions.tsx"]
+'placeholder="Search…"' = 'placeholder="Buscar…"'
+"More emoji" = "Mais emojis"
+"Reacted by Lancer" = "Reação do Lancer"
+
+["components/assistant-ui/thread/timeline.tsx"]
+"Conversation timeline" = "Linha do tempo da conversa"
+
+["components/assistant-ui/embeds/mermaid-embed.tsx"]
+"Open diagram" = "Abrir diagrama"
+
+["components/ui/split-button.tsx"]
+"More actions" = "Mais ações"
+
+["components/ui/zoomable.tsx"]
+'label="Zoom out"' = 'label="Diminuir"'
+'label="Reset"' = 'label="Tamanho original"'
+'label="Zoom in"' = 'label="Aumentar"'
+'label="Close"' = 'label="Fechar"'
+
+["components/ui/pane-tab.tsx"]
+"Scroll tabs left" = "Rolar abas para a esquerda"
+"Scroll tabs right" = "Rolar abas para a direita"
+
+["components/find-bar.tsx"]
+'aria-label="Right sidebar"' = 'aria-label="Barra lateral direita"'
+
+["components/chat/generated-image-result.tsx"]
+'alt="Generated image"' = 'alt="Imagem gerada"'
+
+["app/contrib/controller.tsx"]
+"'Toggle layout edit mode'" = "'Editar a disposição da tela'"
+"'Reload desktop plugins'" = "'Recarregar plugins do app'"
+"'Reset layout'" = "'Restaurar a disposição da tela'"
+"'Toggle status bar'" = "'Mostrar ou ocultar a barra de status'"
+"'Toggle profile rail'" = "'Mostrar ou ocultar a barra de perfis'"
+"'Keyboard shortcuts'" = "'Atalhos de teclado'"
+"'Export profile…'" = "'Exportar perfil…'"
+"'Import profile…'" = "'Importar perfil…'"
+
+["app/right-sidebar/terminal/reveal-focus.ts"]
+"'Toggle terminal'" = "'Mostrar ou ocultar o terminal'"
+
+["app/chat/use-chat-bar-state.ts"]
+"'Add context'" = "'Adicionar contexto'"
+
+["app/settings/memory/provider-config-modal.tsx"]
+"${config.label} saved" = "${config.label} salvo"
+"Memory provider configuration updated." = "Configuração de memória atualizada."
+
+["store/onboarding.ts"]
+"'Choose another model'" = "'Escolher outro modelo'"
+"'Local model unavailable'" = "'Modelo local indisponível'"
+"'Lancer is ready'" = "'O Lancer está pronto'"
+"${provider} connected." = "${provider} conectado."
+"'Enter a value first.'" = "'Preencha o campo primeiro.'"
+"'Enter the endpoint URL first.'" = "'Digite o endereço primeiro.'"
+
+["plugins/hermes-bots/plugin.tsx"]
+"Bot Mode — a one-chat-per-agent roster with avatars, routines, group chats, and bot-to-bot messaging. Ships with the app; disable here if unwanted." = "Lista de agentes com avatar, rotinas, conversas em grupo e mensagens entre agentes. Já vem com o app."
+
+["plugins/kanban/plugin.tsx"]
+"Multi-agent task board — board page, sidebar entry, and a live in-flight count in the status bar." = "Quadro de tarefas para vários agentes, com página própria e contagem do que está em andamento."
+
+["app/capabilities/catalog/catalog-data.ts"]
+"  value.includes('.') ? value : value.replace(/[-_]+/g, ' ')" = "  catalogWord(value) ?? (value.includes('.') || /[^ -~]/.test(value) ? value : value.replace(/[-_]+/g, ' ')"
+"replace(/\\b\\w/g, c => c.toUpperCase())\n\n/** The author line" = "replace(/\\b\\w/g, c => c.toUpperCase()))\n\n/** The author line"
+
+["app/capabilities/catalog/catalog-card.tsx"]
+"aria-label={entry.name}" = "aria-label={catalogName(entry.name)}"
+"variant === 'default' ? entry.name : catalogLabel(entry.name)" = "variant === 'default' ? catalogName(entry.name) : catalogLabel(catalogName(entry.name))"
+
+["app/capabilities/catalog/catalog-detail.tsx"]
+">{entry.name}<" = ">{catalogName(entry.name)}<"
+
+["app/capabilities/catalog/catalog-list-row.tsx"]
+"aria-label={entry.name}" = "aria-label={catalogName(entry.name)}"
+">{entry.name}<" = ">{catalogName(entry.name)}<"
+
+["app/capabilities/catalog/skills-category-groups.ts"]
+"  const key = categoryKey(value)\n\n  if (LABEL_OVERRIDES[key]) {" = "  const key = categoryKey(value)\n  const translated = catalogWord(value)\n\n  if (translated) {\n    return translated\n  }\n\n  if (LABEL_OVERRIDES[key]) {"
+
+["plugins/radio/plugin.js"]
+"Free live radio with pinned stations, search, and an audio-reactive waveform." = "Rádio ao vivo grátis, com estações fixadas e busca."
+
+["../../shared/src/catalog-browse.ts"]
+"label: 'Platforms'" = "label: 'Plataformas'"
+"label: 'Web & Browser'" = "label: 'Web e navegador'"
+"'Panes, tabs and views for Lancer Desktop'" = "'Painéis, abas e telas do aplicativo'"
+"'Memory providers and context engines'" = "'Formas de guardar memória e contexto'"
+"'Messaging and channel adapters'" = "'Canais de mensagem'"
+"'Search backends, extraction and browser control'" = "'Busca, leitura de páginas e controle do navegador'"
+"'New tools the agent can call'" = "'Ferramentas novas para o agente'"
+"'Speech, TTS and realtime audio'" = "'Fala, leitura em voz alta e áudio ao vivo'"
+"'Hooks, wake triggers and session automation'" = "'Gatilhos e automações das conversas'"
+"'Model and inference providers'" = "'Provedores de modelos de IA'"
+"'Plugins that span several areas'" = "'Plugins que servem para várias coisas'"

@@ -1,0 +1,12 @@
+{
+ "ai": "IA", "ai agents": "Agentes de IA", "apple": "Apple", "automation": "Automação", "autonomous ai agents": "Agentes autônomos",
+ "blockchain": "Blockchain", "built in": "Do Lancer", "bundled": "Do Lancer", "communication": "Comunicação", "creative": "Criação", "data science": "Ciência de dados",
+ "desktop": "Aplicativo", "developer tools": "Ferramentas de programação", "devops": "Infraestrutura", "dogfood": "Testes internos",
+ "email": "E-mail", "entertainment": "Entretenimento", "finance": "Finanças", "food and dining": "Comida e restaurantes", "gaming": "Jogos", "general": "Geral",
+ "government": "Governo", "health": "Saúde", "health and fitness": "Saúde e bem-estar", "jobs and learning": "Trabalho e estudo", "linux": "Linux",
+ "local": "Local", "mcp": "MCP", "media": "Mídia", "memory": "Memória", "mlops": "MLOps", "models": "Modelos", "money and business": "Dinheiro e negócios",
+ "note taking": "Anotações", "official": "Oficial", "optional": "Opcional", "other": "Outros", "payments": "Pagamentos", "platform": "Plataformas",
+ "productivity": "Produtividade", "research": "Pesquisa", "science": "Ciência", "science and research": "Ciência e pesquisa", "security": "Segurança",
+ "shopping": "Compras", "smart home": "Casa inteligente", "social media": "Redes sociais", "software development": "Programação",
+ "tools": "Ferramentas", "travel and places": "Viagens e lugares", "voice": "Voz", "web": "Web", "web development": "Desenvolvimento web"
+}
