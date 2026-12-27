@@ -24,7 +24,7 @@ export const arPromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `${tokens} رمزًا كُتبت بسبب إخفاقات غير متوقعة (حسب المزوّد)`,
   missRecached: (tokens) =>
-    `~${tokens} رمزًا لم تُقرأ من الذاكرة المؤقتة (تقدير Hermes)`,
+    `~${tokens} رمزًا لم تُقرأ من الذاكرة المؤقتة (تقدير Lancer)`,
   scopeMain: "النطاق: هذه المحادثة. لا تُحتسب طلبات الإبقاء.",
   scopeChild: "النطاق: هذا الوكيل الفرعي. لا تُحتسب طلبات الإبقاء.",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const arPromptCache: PromptCacheCopy = {
     expired: "انتهت صلاحية الذاكرة المؤقتة",
     upstream_changed: "خدمه مزوّد علوي آخر",
     scope_changed: "تغيّر نطاق الذاكرة المؤقتة",
-    unexplained: "لم يُعثر على تغيير من جهة Hermes",
+    unexplained: "لم يُعثر على تغيير من جهة Lancer",
   },
   missConfidence: {
     expected: "متوقع",

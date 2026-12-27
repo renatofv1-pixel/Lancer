@@ -99,17 +99,17 @@ describe('DesktopInstallOverlay first-run setup', () => {
     Object.assign(desktop, { remoteOnlyBackend: true })
     render(<DesktopInstallOverlay />)
 
-    const other = await screen.findByRole('button', { name: 'Other ways to use Hermes', expanded: false })
+    const other = await screen.findByRole('button', { name: 'Other ways to use Lancer', expanded: false })
     expect(screen.getByRole('button', { name: 'Sign in with Nous Portal' })).toBeTruthy()
     expect(screen.queryByText('Connect to a self-hosted agent')).toBeNull()
     fireEvent.click(other)
     fireEvent.click(screen.getByRole('button', { name: 'Connect to a self-hosted agent' }))
-    expect(screen.getByLabelText('Hermes gateway URL')).toBeTruthy()
+    expect(screen.getByLabelText('Lancer gateway URL')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Connect' }).hasAttribute('disabled')).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: /back/i }))
-    expect(screen.getByRole('button', { name: 'Other ways to use Hermes', expanded: true })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Other ways to use Lancer', expanded: true })).toBeTruthy()
     expect(screen.queryByText(/install Hermes locally|Will install to|\/lab\/unused/i)).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Run Hermes on this computer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Run Lancer on this computer' }))
     expect(desktop.openExternal).toHaveBeenCalledWith('https://hermesagent.com/desktop')
     expect(desktop.continueBootstrapLocal).not.toHaveBeenCalled()
   })
@@ -247,7 +247,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
   it('keeps the team until Portal confirms a switch and never offers the current personal account again', async () => {
     const { cloud } = lightSetup()
     cloud.status.mockResolvedValue({ signedIn: true })
-    cloud.discover.mockResolvedValueOnce({ agents: [], org: { id: 'org', name: 'Hermes CLI Org', isPersonal: false } })
+    cloud.discover.mockResolvedValueOnce({ agents: [], org: { id: 'org', name: 'Lancer CLI Org', isPersonal: false } })
     fireEvent.click(await screen.findByText('Sign in with Nous Portal'))
     const open = async () => {
       fireEvent.keyDown(await screen.findByRole('button', { name: 'Switch account' }), { key: 'Enter' })
@@ -256,7 +256,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     cloud.login.mockResolvedValueOnce({ ok: false, cancelled: true, signedIn: true })
     fireEvent.click(await open())
-    await screen.findByText('Hermes CLI Org')
+    await screen.findByText('Lancer CLI Org')
     expect(screen.queryByRole('menu')).toBeNull()
     expect(cloud.discover).toHaveBeenCalledOnce()
 
@@ -267,7 +267,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     await screen.findByText('Choose your personal account in the browser.')
     await act(async () => login.resolve({ ok: true, signedIn: true }))
     await screen.findByText('Personal account')
-    expect(screen.queryByText('Hermes CLI Org')).toBeNull()
+    expect(screen.queryByText('Lancer CLI Org')).toBeNull()
     fireEvent.keyDown(screen.getByRole('button', { name: 'Switch account' }), { key: 'ArrowDown' })
     await screen.findByRole('menuitem', { name: 'Sign in to another account' })
     expect(screen.queryByRole('menuitem', { name: 'Personal account' })).toBeNull()
@@ -327,7 +327,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     fireEvent.click(screen.getByText('Open portal'))
     expect(desktop.openExternal).toHaveBeenCalledWith('https://portal.nousresearch.com/agents')
     fireEvent.click(screen.getByRole('button', { name: 'Back' }))
-    expect(screen.getByText('Other ways to use Hermes')).toBeTruthy()
+    expect(screen.getByText('Other ways to use Lancer')).toBeTruthy()
     expect(desktop.applyConnectionConfig).not.toHaveBeenCalled()
     expect(desktop.continueBootstrapLocal).not.toHaveBeenCalled()
   })
@@ -346,15 +346,15 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    expect(await screen.findByText('Set up Hermes Desktop')).toBeTruthy()
-    expect(screen.getByText('Connect to existing Hermes')).toBeTruthy()
-    expect(screen.getByText('Install Hermes locally')).toBeTruthy()
+    expect(await screen.findByText('Set up Lancer Desktop')).toBeTruthy()
+    expect(screen.getByText('Connect to existing Lancer')).toBeTruthy()
+    expect(screen.getByText('Install Lancer locally')).toBeTruthy()
     expect(screen.getByText(/Will install to/i)).toBeTruthy()
     expect(screen.queryByText(/steps complete/i)).toBeNull()
     expect(screen.queryByText(/Fetching installer manifest/i)).toBeNull()
   })
 
-  it('continues local bootstrap only when Install Hermes locally is selected', async () => {
+  it('continues local bootstrap only when Install Lancer locally is selected', async () => {
     const desktop = installDesktopMock(
       bootstrapState({
         setupChoice: {
@@ -368,16 +368,16 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Install Hermes locally'))
+    fireEvent.click(await screen.findByText('Install Lancer locally'))
 
     expect(desktop.continueBootstrapLocal).toHaveBeenCalledTimes(1)
-    expect(screen.getByText('Set up Hermes Desktop')).toBeTruthy()
+    expect(screen.getByText('Set up Lancer Desktop')).toBeTruthy()
 
     act(() => {
       desktop.emitBootstrapEvent({ type: 'manifest', protocolVersion: 1, stages: [] })
     })
 
-    await waitFor(() => expect(screen.queryByText('Set up Hermes Desktop')).toBeNull())
+    await waitFor(() => expect(screen.queryByText('Set up Lancer Desktop')).toBeNull())
     expect(screen.getByText(/Fetching installer manifest/i)).toBeTruthy()
   })
 
@@ -396,11 +396,11 @@ describe('DesktopInstallOverlay first-run setup', () => {
     desktop.continueBootstrapLocal = undefined as never
     render(<DesktopInstallOverlay />)
 
-    const install = (await screen.findByText('Install Hermes locally')).closest('button') as HTMLButtonElement
+    const install = (await screen.findByText('Install Lancer locally')).closest('button') as HTMLButtonElement
     fireEvent.click(install)
 
     expect(
-      await screen.findByText('Local installation could not start. Restart Hermes Desktop and try again.')
+      await screen.findByText('Local installation could not start. Restart Lancer Desktop and try again.')
     ).toBeTruthy()
     expect(install.disabled).toBe(false)
   })
@@ -423,14 +423,14 @@ describe('DesktopInstallOverlay first-run setup', () => {
     // Click the instant the choice paints, before React drains the passive
     // effect that reacts to the first snapshot. A loaded runner hits this
     // window by accident; observing the DOM directly hits it every time.
-    const install = (await whenPresent('Install Hermes locally')).closest('button') as HTMLButtonElement
+    const install = (await whenPresent('Install Lancer locally')).closest('button') as HTMLButtonElement
     fireEvent.click(install)
 
     await act(async () => {
       await Promise.resolve()
     })
 
-    expect(screen.queryByText('Local installation could not start. Restart Hermes Desktop and try again.')).toBeTruthy()
+    expect(screen.queryByText('Local installation could not start. Restart Lancer Desktop and try again.')).toBeTruthy()
   })
 
   it('clears a stale local-start error when a repair presents a different root', async () => {
@@ -448,9 +448,9 @@ describe('DesktopInstallOverlay first-run setup', () => {
     desktop.continueBootstrapLocal = undefined as never
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click((await screen.findByText('Install Hermes locally')).closest('button') as HTMLButtonElement)
+    fireEvent.click((await screen.findByText('Install Lancer locally')).closest('button') as HTMLButtonElement)
     expect(
-      await screen.findByText('Local installation could not start. Restart Hermes Desktop and try again.')
+      await screen.findByText('Local installation could not start. Restart Lancer Desktop and try again.')
     ).toBeTruthy()
 
     act(() => {
@@ -462,7 +462,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     })
 
-    expect(screen.queryByText('Local installation could not start. Restart Hermes Desktop and try again.')).toBeNull()
+    expect(screen.queryByText('Local installation could not start. Restart Lancer Desktop and try again.')).toBeNull()
   })
 
   it('returns from the remote connection form to the first-run choice', async () => {
@@ -474,12 +474,12 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Hermes'))
+    fireEvent.click(await screen.findByText('Connect to existing Lancer'))
 
     fireEvent.click(await screen.findByRole('button', { name: 'Back' }))
 
-    expect(await screen.findByText('Set up Hermes Desktop')).toBeTruthy()
-    expect(screen.getByText('Install Hermes locally')).toBeTruthy()
+    expect(await screen.findByText('Set up Lancer Desktop')).toBeTruthy()
+    expect(screen.getByText('Install Lancer locally')).toBeTruthy()
   })
 
   it('requires a successful token connection test before applying remote config', async () => {
@@ -510,7 +510,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Hermes'))
+    fireEvent.click(await screen.findByText('Connect to existing Lancer'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
       target: { value: 'https://gateway.example.com/hermes' }
     })
@@ -576,7 +576,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Hermes'))
+    fireEvent.click(await screen.findByText('Connect to existing Lancer'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
       target: { value: 'https://gateway.example.com/hermes' }
     })
@@ -627,7 +627,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Hermes'))
+    fireEvent.click(await screen.findByText('Connect to existing Lancer'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
       target: { value: 'https://gateway.example.com/hermes' }
     })
@@ -693,7 +693,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     )
     render(<DesktopInstallOverlay />)
-    fireEvent.click(await screen.findByText('Connect to existing Hermes'))
+    fireEvent.click(await screen.findByText('Connect to existing Lancer'))
     const url = screen.getByPlaceholderText('https://gateway.example.com/hermes')
     fireEvent.change(url, { target: { value: 'https://a.example' } })
     fireEvent.click(await screen.findByRole('button', { name: /Sign in with/ }))
@@ -706,7 +706,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     expect(saveConnectionConfig).not.toHaveBeenCalled()
     expect(desktop.applyConnectionConfig).not.toHaveBeenCalled()
     fireEvent.click(screen.getByText('Back'))
-    fireEvent.click(await screen.findByText('Install Hermes locally'))
+    fireEvent.click(await screen.findByText('Install Lancer locally'))
     expect(desktop.continueBootstrapLocal).toHaveBeenCalledTimes(1)
     expect(saveConnectionConfig).not.toHaveBeenCalled()
   })
@@ -725,7 +725,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    expect(await screen.findByText('Hermes needs a one-time install')).toBeTruthy()
+    expect(await screen.findByText('Lancer needs a one-time install')).toBeTruthy()
 
     fireEvent.click(screen.getByText('Connect existing'))
 
@@ -764,7 +764,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     fireEvent.click(screen.getByText('Apply and reconnect'))
 
     await waitFor(() => expect(screen.queryByText('Gateway URL')).toBeNull())
-    expect(screen.queryByText('Hermes needs a one-time install')).toBeNull()
+    expect(screen.queryByText('Lancer needs a one-time install')).toBeNull()
   })
 
   it('dismisses a cancelled/failed install via the footer Close button, without reloading or resetting bootstrap', async () => {
@@ -797,9 +797,9 @@ describe('DesktopInstallOverlay first-run setup', () => {
 })
 
 it.each([
-  ['installed', false, 'Use Hermes on this computer', /already installed here/i, false],
-  ['bundled', true, 'Use Hermes on this computer', /included with this app/i, false],
-  [undefined, false, 'Install Hermes locally', /Will install to/i, true]
+  ['installed', false, 'Use Lancer on this computer', /already installed here/i, false],
+  ['bundled', true, 'Use Lancer on this computer', /included with this app/i, false],
+  [undefined, false, 'Install Lancer locally', /Will install to/i, true]
 ] as const)(
   'local presentation for %s (including old backends)',
   async (
@@ -824,7 +824,7 @@ it.each([
     expect(screen.queryByText(/Will install to/i) !== null).toBe(footer)
 
     if (!footer) {
-      expect(screen.queryByText('Install Hermes locally')).toBeNull()
+      expect(screen.queryByText('Install Lancer locally')).toBeNull()
     }
   }
 )
