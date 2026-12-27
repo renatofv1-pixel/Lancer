@@ -24,7 +24,7 @@ export const jaPromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `想定外のミスで ${tokens} トークンを書き込み（プロバイダー報告）`,
   missRecached: (tokens) =>
-    `約 ${tokens} トークンがキャッシュから読まれず（Hermes の推定）`,
+    `約 ${tokens} トークンがキャッシュから読まれず（Lancer の推定）`,
   scopeMain: "範囲：このチャット。キープアライブは数えません。",
   scopeChild: "範囲：このサブエージェント。キープアライブは数えません。",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const jaPromptCache: PromptCacheCopy = {
     expired: "キャッシュの期限切れ",
     upstream_changed: "別のアップストリームが応答",
     scope_changed: "キャッシュのスコープが変更された",
-    unexplained: "Hermes 側の変更は見つかりません",
+    unexplained: "Lancer 側の変更は見つかりません",
   },
   missConfidence: {
     expected: "想定内",
