@@ -7,9 +7,9 @@
 
 /** Input transcript deltas arrive while the user talks: one this recent means they still are. */
 export const USER_FRAGMENT_ACTIVE_MS = 800
-/** Quiet after the voice's own speech before Hermes' reply may start. */
+/** Quiet after the voice's own speech before Lancer' reply may start. */
 export const RESULT_QUIET_AFTER_MOUTH_MS = 600
-/** Quiet after the user's speech before Hermes' reply may start: longer, so the voice's own answer
+/** Quiet after the user's speech before Lancer' reply may start: longer, so the voice's own answer
  *  to what they just said (which starts ~1 s later) is not talked over. */
 export const RESULT_QUIET_AFTER_USER_MS = 1_500
 /** A delegation this long with nobody speaking gets one spoken progress line... */

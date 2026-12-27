@@ -596,7 +596,7 @@ export class RealtimeSocketLiveSession implements VoiceLiveTransport {
     this.ask(progressInstruction(note), 'progress')
   }
 
-  /** The close of a long answer, in the voice's words but restating Hermes' answer. */
+  /** The close of a long answer, in the voice's words but restating Lancer' answer. */
   wrapUp(_delegationId: null | string, fullAnswer: string, remainingItems: number): void {
     this.ask(wrapUpInstruction(fullAnswer, remainingItems), 'close')
   }

@@ -92,7 +92,7 @@ async function smallTalkThenRequest(call: Awaited<ReturnType<typeof connected>>)
 }
 
 describe('GPT-Live: a promised hand-off it never opens', () => {
-  it('hands the request to Hermes once, and its result is spoken as the session’s own', async () => {
+  it('hands the request to Lancer once, and its result is spoken as the session’s own', async () => {
     vi.useFakeTimers()
     const call = await connected()
 
@@ -159,7 +159,7 @@ describe('GPT-Live: a promised hand-off it never opens', () => {
     expect(call.delegations[0].prompt).toContain('right now?')
   })
 
-  it('user words before the late hand-off still make one Hermes turn', async () => {
+  it('user words before the late hand-off still make one Lancer turn', async () => {
     vi.useFakeTimers()
     const call = await connected()
 
@@ -176,7 +176,7 @@ describe('GPT-Live: a promised hand-off it never opens', () => {
     ])
   })
 
-  it('a new request after the recovery is its own Hermes turn', async () => {
+  it('a new request after the recovery is its own Lancer turn', async () => {
     vi.useFakeTimers()
     const call = await connected()
 
@@ -211,7 +211,7 @@ describe('GPT-Live: a promised hand-off it never opens', () => {
     expect(said).toMatchObject({ delegation_id: 'item_later' })
   })
 
-  it('a call hung up before the recovery is due hands nothing to Hermes', async () => {
+  it('a call hung up before the recovery is due hands nothing to Lancer', async () => {
     vi.useFakeTimers()
     const call = await connected()
 
@@ -224,7 +224,7 @@ describe('GPT-Live: a promised hand-off it never opens', () => {
     expect(call.delegations).toEqual([])
   })
 
-  it('a question the voice answers itself is never handed to Hermes', async () => {
+  it('a question the voice answers itself is never handed to Lancer', async () => {
     vi.useFakeTimers()
     const call = await connected()
 
@@ -362,7 +362,7 @@ const REVIEW_ANSWERS = [
 const UNRECOGNISED = ['Claro, lo reviso ahora.', 'Je vais vérifier ça.', 'Okay, ich schaue nach.']
 
 describe('promisesWork', () => {
-  it.each([...REVIEW_ANSWERS, ...UNRECOGNISED])('reads %j as not waiting on Hermes', reply => {
+  it.each([...REVIEW_ANSWERS, ...UNRECOGNISED])('reads %j as not waiting on Lancer', reply => {
     expect(promisesWork(reply)).toBe(false)
   })
 

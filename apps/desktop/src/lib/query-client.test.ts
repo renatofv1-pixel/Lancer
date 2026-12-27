@@ -149,7 +149,7 @@ describe('shouldRetryQuery', () => {
   })
 
   it('stops immediately on a timeout or abort', () => {
-    const timedOut = new Error('Timed out waiting for Hermes backend after 30000ms')
+    const timedOut = new Error('Timed out waiting for Lancer backend after 30000ms')
     const etimedout = Object.assign(new Error('connect ETIMEDOUT'), { code: 'ETIMEDOUT' })
     const aborted = Object.assign(new Error('The operation was aborted'), { name: 'AbortError' })
     const diskTimeout = Object.assign(new Error('write timed out'), { code: 'ETIMEDOUT' })

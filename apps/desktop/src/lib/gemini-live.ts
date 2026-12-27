@@ -141,7 +141,7 @@ interface CloseClassification {
 
 const STALE_RESULT_NOTE =
   "Stop reading that result: it was produced before the user's latest change and does not include it. " +
-  'Never say it was updated. The updated result follows when Hermes finishes.'
+  'Never say it was updated. The updated result follows when Lancer finishes.'
 
 function classifyClose(code?: number, rawReason?: string): CloseClassification {
   const reason = (rawReason ?? '').trim()
@@ -248,7 +248,7 @@ export class GeminiLiveSession implements VoiceLiveTransport {
 
   // Transcript & tool cancellations
   private transcript: LiveTranscriptFragment[] = []
-  /** The model turn in progress answers a relayed notice: it reads out Hermes' text. */
+  /** The model turn in progress answers a relayed notice: it reads out Lancer' text. */
   private relaying = false
   /** The relayed reply's turn is complete but its scheduled audio is still playing. */
   private relayPlaying = false
@@ -1424,7 +1424,7 @@ export class GeminiLiveSession implements VoiceLiveTransport {
     }
   }
 
-  /** The close of a long answer, in Gemini's words but restating Hermes' answer. */
+  /** The close of a long answer, in Gemini's words but restating Lancer' answer. */
   wrapUp(_delegationId: null | string, fullAnswer: string, remainingItems: number): void {
     const text = wrapUpInstruction(fullAnswer, remainingItems).replace(/\s+/g, ' ').trim().slice(0, APPEND_CHAR_LIMIT)
 

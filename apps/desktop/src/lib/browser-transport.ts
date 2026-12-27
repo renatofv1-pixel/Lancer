@@ -37,7 +37,7 @@ export class BrowserApiError extends Error {
 }
 
 /**
- * The serving gateway's relay refused a Hermes Cloud machine because this Hermes's Nous login
+ * The serving gateway's relay refused a Lancer Cloud machine because this Lancer's Nous login
  * cannot open it (409 `cloud_signin_required`): only a new Nous sign-in helps. Still an HTTP error
  * (callers that read a 409 keep reading it), worded for its cause instead of the raw body.
  */
@@ -269,11 +269,11 @@ export function endpointUrl(path: string, basePath: string, profile?: null | str
   const url = new URL(`${normalizedBase}${suffix}`, window.location.origin)
 
   if (url.origin !== window.location.origin) {
-    throw new Error('Hermes API paths must remain on the Webapp origin')
+    throw new Error('Lancer API paths must remain on the Webapp origin')
   }
 
   if (normalizedBase && url.pathname !== normalizedBase && !url.pathname.startsWith(`${normalizedBase}/`)) {
-    throw new Error('Hermes API paths must remain inside the configured base path')
+    throw new Error('Lancer API paths must remain inside the configured base path')
   }
 
   if (profile && !url.searchParams.has('profile')) {
@@ -505,7 +505,7 @@ export class CloudMachineAsleepError extends Error {
     readonly connectionId: string,
     label: string
   ) {
-    super(`The Hermes Cloud machine "${label}" is asleep; open it to wake it.`)
+    super(`The Lancer Cloud machine "${label}" is asleep; open it to wake it.`)
     this.name = 'CloudMachineAsleepError'
   }
 }
@@ -599,7 +599,7 @@ export async function browserApi<T>(
   }
 
   if (/^\s*<(?:!doctype|html)/i.test(text)) {
-    throw new Error(`Hermes API returned HTML for ${request.path}`)
+    throw new Error(`Lancer API returned HTML for ${request.path}`)
   }
 
   return JSON.parse(text) as T
@@ -645,7 +645,7 @@ export async function fileEndpointUrl(
     const ticket = String(result?.ticket || '')
 
     if (!ticket) {
-      throw new Error('Hermes did not return a file ticket')
+      throw new Error('Lancer did not return a file ticket')
     }
     url.searchParams.set('ticket', ticket)
   }
@@ -701,7 +701,7 @@ export async function ticketedWebsocketUrl(
   const ticket = String(result?.ticket || '').trim()
 
   if (!ticket) {
-    throw new Error(`Hermes did not return a ticket for ${path}`)
+    throw new Error(`Lancer did not return a ticket for ${path}`)
   }
 
   if (!gateway) {

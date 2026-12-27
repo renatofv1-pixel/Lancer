@@ -21,7 +21,7 @@ afterEach(() => {
 })
 
 describe('servedByHermesCloud', () => {
-  it('is true for a Webapp served by a production or staging Hermes Cloud agent', () => {
+  it('is true for a Webapp served by a production or staging Lancer Cloud agent', () => {
     at('https://my-bot.agents.nousresearch.com')
     expect(servedByHermesCloud()).toBe(true)
     at('https://my-bot.agents.staging-nousresearch.com')

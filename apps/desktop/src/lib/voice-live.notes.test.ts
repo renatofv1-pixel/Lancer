@@ -279,7 +279,7 @@ describe('GPT-Live delegating at a pause mid-request', () => {
   })
 })
 
-describe('GPT-Live speech read out for Hermes', () => {
+describe('GPT-Live speech read out for Lancer', () => {
   // The call's clock runs 300 ms behind wall time in these tests (transcripts land a beat late).
   const CALL_START = 1_800_000_000_000
   const at = (callMs: number) => vi.setSystemTime(CALL_START + callMs + 300)
