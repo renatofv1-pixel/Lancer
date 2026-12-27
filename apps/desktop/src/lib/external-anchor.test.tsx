@@ -111,7 +111,7 @@ describe('DocsLink and external anchor click routing', () => {
             item={{
               id: 'docs-menu',
               label: 'Help',
-              menuItems: [{ href: url, id: 'open-docs', label: 'Hermes Docs', onSelect }],
+              menuItems: [{ href: url, id: 'open-docs', label: 'Lancer Docs', onSelect }],
               variant: 'menu'
             }}
             navigate={vi.fn()}
@@ -121,13 +121,13 @@ describe('DocsLink and external anchor click routing', () => {
     )
 
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Help' }), { button: 0, ctrlKey: false })
-    const link = screen.getByRole('link', { name: 'Hermes Docs' })
+    const link = screen.getByRole('link', { name: 'Lancer Docs' })
     fireEvent.click(link)
 
     expect(openExternal).toHaveBeenCalledTimes(1)
     expect(openExternal).toHaveBeenCalledWith(url)
     expect(onSelect).toHaveBeenCalledTimes(1)
-    expect(screen.queryByRole('link', { name: 'Hermes Docs' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Lancer Docs' })).toBeNull()
   })
 })
 

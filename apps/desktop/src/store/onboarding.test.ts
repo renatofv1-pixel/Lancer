@@ -25,7 +25,7 @@ import {
 markOnboardingDecided()
 
 const NOT_CONNECTED =
-  'Hermes is not connected to any AI provider yet. Run `hermes model` to pick one, or `hermes auth add <provider>`.'
+  'Lancer is not connected to any AI provider yet. Run `hermes model` to pick one, or `hermes auth add <provider>`.'
 
 function baseState(overrides: Partial<DesktopOnboardingState> = {}): DesktopOnboardingState {
   return {
@@ -783,7 +783,7 @@ describe('a CLI provider whose CLI is not installed', () => {
 
       return { ok: true } as never
     }
-    const sentence = "Claude Code (subscription) needs the `claude` command, and Hermes can't find it. Install it."
+    const sentence = "Claude Code (subscription) needs the `claude` command, and Lancer can't find it. Install it."
     const claude: OAuthProvider = {
       ...makeOAuthProvider('claude-cli', 'Claude Code (subscription)'),
       cli_command: 'claude auth login',
@@ -807,7 +807,7 @@ describe('a CLI provider whose CLI is not installed', () => {
 
   it('Try again after "not installed" reads the card again, so an install the user just did is seen', async () => {
     const { retryFailedSignIn } = await import('./onboarding')
-    const sentence = "Claude Code (subscription) needs the `claude` command, and Hermes can't find it. Install it."
+    const sentence = "Claude Code (subscription) needs the `claude` command, and Lancer can't find it. Install it."
     const base: OAuthProvider = {
       ...makeOAuthProvider('claude-cli', 'Claude Code (subscription)'),
       cli_command: 'claude auth login',

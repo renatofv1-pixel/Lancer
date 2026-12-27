@@ -43,7 +43,7 @@ const inChat = (ui: ReactElement, owner: Owner) => (
 
 const render = (ui: ReactElement, owner = TILE) => renderBare(inChat(ui, owner))
 
-describe('Undo on a job Hermes saved without a card', () => {
+describe('Undo on a job Lancer saved without a card', () => {
   afterEach(() => {
     cleanup()
     deleteCronJob.mockClear()
@@ -252,7 +252,7 @@ describe('Undo on a job Hermes saved without a card', () => {
   it('sits on the reply itself, for a direct or bridged create, so a folded tool row never hides it', () => {
     const saved = (id: string, name: string) =>
       JSON.stringify({ success: true, name, saved_without_card: { job_id: id } })
-    const label = { app: 'Hermes', text: 'Schedule a job', name: 'cronjob_manage' }
+    const label = { app: 'Lancer', text: 'Schedule a job', name: 'cronjob_manage' }
 
     render(
       <CronUndoOnReply

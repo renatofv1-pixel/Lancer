@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // A live engine's own spoken words (its "On it" around a task, small talk it answers itself) go to
-// the chat's captions only; Hermes' answer it reads out (the transport marks that speech `relayed`)
+// the chat's captions only; Lancer' answer it reads out (the transport marks that speech `relayed`)
 // is already in the chat and is not repeated, and none of it is ever submitted, steered or given
 // to a model.
 import { act, cleanup, renderHook } from '@testing-library/react'
@@ -270,7 +270,7 @@ describe('live voice spoken lines', () => {
     expect(show.mock.calls).toEqual([['Still on it, looking through the project now.']])
   })
 
-  it("the voice's reworded reading of Hermes' answer is never a caption next to that answer", async () => {
+  it("the voice's reworded reading of Lancer' answer is never a caption next to that answer", async () => {
     const show = vi.fn()
     const { handlers, hook, session, turn, wait } = await liveCall(() => show)
     const answer = 'It is done. Sunday looks better: sunny and about 55 degrees.'

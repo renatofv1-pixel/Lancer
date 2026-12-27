@@ -255,7 +255,7 @@ function ComposeCard({ dialogs, fields }: { dialogs: ReactNode; fields: ReactNod
 
 /**
  * The connections registry section of Settings → Gateways: manage the named
- * agent sources (local runtime + any number of remote gateways / Hermes Cloud
+ * agent sources (local runtime + any number of remote gateways / Lancer Cloud
  * machines / SSH hosts). Storage-level management — the active/primary
  * switchover UX is the connection-mode controls above this section.
  */

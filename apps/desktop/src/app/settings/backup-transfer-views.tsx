@@ -216,7 +216,7 @@ export function OrgPicker({
   )
 }
 
-/** Why move to Hermes Cloud: shown above the transfer, whatever step it is on. */
+/** Why move to Lancer Cloud: shown above the transfer, whatever step it is on. */
 export function PitchCard({ copy }: { copy: Copy }) {
   const redesign = usePortalShell()
 

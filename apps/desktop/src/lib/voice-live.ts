@@ -413,7 +413,7 @@ export function wrapUpLine(remainingItems: number): string {
 /** What a model-voiced engine is told to close a long answer whose start it already said. */
 export function wrapUpInstruction(fullAnswer: string, remainingItems: number): string {
   return (
-    "You have just said the start of Hermes' answer; the whole answer is shown in the chat. In at most " +
+    "You have just said the start of Lancer' answer; the whole answer is shown in the chat. In at most " +
     'two short sentences, without repeating what was said, tell the user what else it covers' +
     (remainingItems > 0 ? ` (${remainingItems} more items)` : '') +
     ' and that the full answer is in the chat. Keep every number exact. Do not call a tool. ' +
@@ -961,7 +961,7 @@ export class VoiceLiveSession implements VoiceLiveTransport {
     }
   }
 
-  /** Quiet task state for the live model ("Hermes is running the tests…"). Held, not sent: live,
+  /** Quiet task state for the live model ("Lancer is running the tests…"). Held, not sent: live,
    *  GPT-Live answers every thinking append it gets while idle with an unprompted line, although
    *  the vendor documents it as "not spoken on append" and offers no flag to suppress a reply. The
    *  newest note goes out when the user starts talking, the one moment it may be asked for. */

@@ -199,7 +199,7 @@ describe('resolveScreenWsUrl', () => {
 describe('isManagedBackend', () => {
   const servedByCloud = (value: boolean) => vi.mocked(host.servedByHermesCloud).mockReturnValue(value)
 
-  it('a relayed Hermes Cloud connection is managed wherever it is viewed from', () => {
+  it('a relayed Lancer Cloud connection is managed wherever it is viewed from', () => {
     const cloud = { name: 'ops', connectionId: 'cloud-a', connectionKind: 'cloud' } as RosterRow
 
     servedByCloud(false)
@@ -208,7 +208,7 @@ describe('isManagedBackend', () => {
     expect(isManagedBackend(cloud)).toBe(true)
   })
 
-  it("the Webapp's own bots are managed when a Hermes Cloud agent serves the tab", () => {
+  it("the Webapp's own bots are managed when a Lancer Cloud agent serves the tab", () => {
     servedByCloud(true)
 
     expect(isManagedBackend({ name: 'ops', connectionId: 'local', connectionKind: 'local' } as RosterRow)).toBe(true)
@@ -223,7 +223,7 @@ describe('isManagedBackend', () => {
     expect(isManagedBackend({ name: 'ops', connectionId: 'host-a' } as RosterRow)).toBe(false)
   })
 
-  it('local bots are self-managed off Hermes Cloud (native Desktop, self-hosted Webapp)', () => {
+  it('local bots are self-managed off Lancer Cloud (native Desktop, self-hosted Webapp)', () => {
     servedByCloud(false)
 
     expect(isManagedBackend({ name: 'ops', connectionId: 'local', connectionKind: 'local' } as RosterRow)).toBe(false)

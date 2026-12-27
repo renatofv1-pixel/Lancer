@@ -312,7 +312,7 @@ export function useVoiceLiveConversation({
   // continuation snapshots it when it starts and acts only if it is unchanged (delegationGenRef
   // means a newer request superseded one, a different thing).
   const cancelEpochRef = useRef(0)
-  // This call has handed Hermes a task: a status question is about it.
+  // This call has handed Lancer a task: a status question is about it.
   const taskInCallRef = useRef(false)
   // The last user words a delegation took (`delegationPrompt`'s `delegatedThrough`): a later request
   // must not repeat them. A new call's fragments are new objects, so it starts clean.
@@ -1141,7 +1141,7 @@ export function useVoiceLiveConversation({
 
                 if (stillOwns(session, entry)) {
                   leave()
-                  session.speak(delegationId, 'Sorry, I could not reach Hermes for that request.')
+                  session.speak(delegationId, 'Sorry, I could not reach Lancer for that request.')
                 }
               }
             )
@@ -1194,7 +1194,7 @@ export function useVoiceLiveConversation({
             notifyError(error, voiceCopy.liveDelegationFailed)
 
             if (stillOwns(session, own)) {
-              session.speak(delegationId, 'Sorry, I could not reach Hermes for that request.')
+              session.speak(delegationId, 'Sorry, I could not reach Lancer for that request.')
               setDelegation(null)
               refreshStatus()
             }

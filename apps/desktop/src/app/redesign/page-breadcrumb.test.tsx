@@ -12,7 +12,7 @@ it('renders parent steps as links and the current page as plain text, separated 
     <PageBreadcrumb
       items={[
         { label: 'Agents', onClick: openAgents },
-        { label: 'Hermes', onClick: openAgent },
+        { label: 'Lancer', onClick: openAgent },
         { label: 'Providers' }
       ]}
       label="Agents"
@@ -22,7 +22,7 @@ it('renders parent steps as links and the current page as plain text, separated 
   const breadcrumb = screen.getByRole('navigation', { name: 'Agents' })
 
   fireEvent.click(screen.getByRole('button', { name: 'Agents' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Hermes' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Lancer' }))
   expect(openAgents).toHaveBeenCalledOnce()
   expect(openAgent).toHaveBeenCalledOnce()
 

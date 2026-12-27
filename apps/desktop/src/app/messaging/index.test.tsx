@@ -875,7 +875,7 @@ describe('MessagingView catalog platforms', () => {
 
   it('shows restart advice instead of requesting credentials when no card registered', async () => {
     $settingsScopeOverride.set(null)
-    const message = 'Restart Hermes to load qqbot.'
+    const message = 'Restart Lancer to load qqbot.'
     getMessagingPlatforms.mockResolvedValue({ available: [qqbot], platforms: [platform()] })
     installMessagingCatalogPlatform.mockResolvedValue({
       ok: true,

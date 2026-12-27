@@ -53,7 +53,7 @@ it('keeps plugin pages reachable and respects visibility, preferences, and unloa
         </RootTooltipProvider>
       </MemoryRouter>
     )
-    const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+    const capabilities = screen.getByRole('button', { name: 'Lancer Market' })
     expect(capabilities.hasAttribute('aria-current')).toBe(false)
     expect(screen.queryByRole('button', { name: 'Advanced page' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Hidden page' })).toBeNull()
@@ -158,7 +158,7 @@ it('applies nav preferences to the rail’s core destinations as classic does to
       en.simplifiedAgents.library,
       // Connections and Hermes Market both host setup surfaces; Hermes Market is never hidden.
       'Connections',
-      'Hermes Market',
+      'Lancer Market',
       en.commandCenter.settings
     ])
     act(dispose)
@@ -166,7 +166,7 @@ it('applies nav preferences to the rail’s core destinations as classic does to
       en.simplifiedAgents.chats,
       en.profiles.title,
       'Connections',
-      'Hermes Market',
+      'Lancer Market',
       en.simplifiedAgents.library,
       en.cron.title,
       en.commandCenter.settings

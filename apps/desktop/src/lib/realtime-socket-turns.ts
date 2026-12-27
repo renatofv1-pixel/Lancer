@@ -27,7 +27,7 @@ export interface ResponseTurnsIO {
 
 /**
  * Who may speak next on a Realtime socket. The server runs one response at a time (xAI refuses a
- * second), the user's own answer goes first, and the rest (Hermes' sentences, progress lines, a
+ * second), the user's own answer goes first, and the rest (Lancer' sentences, progress lines, a
  * hand-off's restatement) waits its turn here.
  */
 export class ResponseTurns {
@@ -40,7 +40,7 @@ export class ResponseTurns {
   private activeResponseId = ''
   private ackTimer: number | undefined = undefined
   private readonly speechQueue: Array<{ relayed: boolean; text: string }> = []
-  /** The response being asked for reads out text Hermes handed over, and the responses that did. */
+  /** The response being asked for reads out text Lancer handed over, and the responses that did. */
   private requestingRelayed = false
   private readonly relayedResponses = new Set<string>()
   /** Turns started one at a time, in order, once the slot is free and the user is not talking. */

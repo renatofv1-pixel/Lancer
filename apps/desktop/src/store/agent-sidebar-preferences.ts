@@ -67,7 +67,7 @@ export const $portalPinnedSectionHeight = persistentAtom<null | number>(
   Codecs.json(sanitizePinnedHeight)
 )
 
-/** Redesign-only: whether Pinned rows show their agent and machine (`Hermes · Max`) beside the
+/** Redesign-only: whether Pinned rows show their agent and machine (`Lancer · Max`) beside the
  *  age. On by default; only an explicit 'false' hides them, so a stray stored value never does,
  *  and the default encodes as removal. */
 export const $portalPinnedShowDetails = persistentAtom<boolean>(

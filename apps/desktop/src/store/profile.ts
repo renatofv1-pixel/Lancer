@@ -70,7 +70,7 @@ export function normalizeProfileKey(name: string | null | undefined): string {
 export const DEFAULT_AGENT_DISPLAY_NAME = DEFAULT_AGENT_NAME
 
 /** Presentation-only name for an agent/profile: the default profile reads as the machine's real
- *  name when it has one (e.g. "Spark"), else as `Hermes`. Every other name is returned untouched
+ *  name when it has one (e.g. "Spark"), else as `Lancer`. Every other name is returned untouched
  *  (including whitespace — callers that care trim first). Never use the result as an identity. */
 export function defaultAgentDisplayName(name: string, machineName?: null | string): string {
   return agentDisplayName(name, machineName)
@@ -78,7 +78,7 @@ export function defaultAgentDisplayName(name: string, machineName?: null | strin
 
 // Presentation-only label: the display_name from profile.yaml when set (e.g. a
 // renamed default profile), else the canonical name — with the untouched
-// default profile reading as the machine's real name, or "Hermes" on a
+// default profile reading as the machine's real name, or "Lancer" on a
 // generic one (`"This device"`, an address). *machineName* is the label of the
 // gateway serving that profile. Never used for comparison or routing — canonical
 // `name` remains the identity everywhere.

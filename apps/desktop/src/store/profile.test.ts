@@ -93,10 +93,10 @@ afterEach(() => {
   $connection.set(null)
 })
 
-it('names an untouched default after its machine, or Hermes on a generic one', () => {
+it('names an untouched default after its machine, or Lancer on a generic one', () => {
   expect(profileLabel({ name: 'default' }, 'Spark')).toBe('Spark')
-  expect(profileLabel({ name: 'default' }, 'This device')).toBe('Hermes')
-  expect(profileLabel({ name: 'default' }, '10.0.0.5:9119')).toBe('Hermes')
+  expect(profileLabel({ name: 'default' }, 'This device')).toBe('Lancer')
+  expect(profileLabel({ name: 'default' }, '10.0.0.5:9119')).toBe('Lancer')
   // An explicit display name still wins over the machine name.
   expect(profileLabel({ display_name: 'Home', name: 'default' }, 'Spark')).toBe('Home')
 })

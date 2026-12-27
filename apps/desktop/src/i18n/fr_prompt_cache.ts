@@ -24,7 +24,7 @@ export const frPromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `${tokens} jetons écrits par des échecs inattendus (selon le fournisseur)`,
   missRecached: (tokens) =>
-    `~${tokens} jetons non lus depuis le cache (estimation de Hermes)`,
+    `~${tokens} jetons non lus depuis le cache (estimation de Lancer)`,
   scopeMain: "Portée : ce chat. Les keep-alives ne sont pas comptés.",
   scopeChild: "Portée : ce sous-agent. Les keep-alives ne sont pas comptés.",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const frPromptCache: PromptCacheCopy = {
     expired: "le cache avait expiré",
     upstream_changed: "un autre upstream l'a servi",
     scope_changed: "portée du cache modifiée",
-    unexplained: "aucun changement trouvé côté Hermes",
+    unexplained: "aucun changement trouvé côté Lancer",
   },
   missConfidence: {
     expected: "attendu",

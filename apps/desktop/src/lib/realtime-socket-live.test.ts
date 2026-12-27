@@ -382,7 +382,7 @@ describe('RealtimeSocketLiveSession (Grok Voice)', () => {
     session.close()
   })
 
-  it("a 'Respond now' nudge waiting behind the voice still runs when Hermes' answer arrives", async () => {
+  it("a 'Respond now' nudge waiting behind the voice still runs when Lancer' answer arrives", async () => {
     installApi('')
     const { session, socket } = await connect()
     const creates = () => socket.sent.filter(event => event.type === 'response.create').length
@@ -635,7 +635,7 @@ describe('RealtimeSocketLiveSession (Grok Voice)', () => {
     }
   })
 
-  it("marks what the voice reads for Hermes as relayed, never its own words", async () => {
+  it("marks what the voice reads for Lancer as relayed, never its own words", async () => {
     installApi('')
     const h = { ...handlers(), onTranscript: vi.fn<NonNullable<VoiceLiveHandlers['onTranscript']>>() }
     const { session, socket } = await connect(h)

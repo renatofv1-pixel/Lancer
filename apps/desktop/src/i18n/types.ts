@@ -1982,7 +1982,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
         disabledTitle: string
         disabledMessage: string
         failedSave: string
-        /** Shown, with the switch off, when the machine running Hermes has no default Chromium. */
+        /** Shown, with the switch off, when the machine running Lancer has no default Chromium. */
         unavailable: string
         /** Shown instead when that machine's default Chromium has never been launched (no profile yet). */
         unavailableNoProfile: string
@@ -3836,7 +3836,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     // First-launch set-up failure notice: the free tier could not be created at boot.
     // One sentence per backend code (`hermes_cli/anon_auth.py::ANON_*`); the copy never says
-    // the free MODEL is off — what is unavailable is using Hermes without signing in.
+    // the free MODEL is off — what is unavailable is using Lancer without signing in.
     setupFailed: {
       gateClosed: string
       paused: string
@@ -3968,7 +3968,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       messagingPlatforms: string
       machineStatus: (machine: string, status: string) => string
       address: string
-      /** The machine name's tooltip on a Hermes Cloud machine. */
+      /** The machine name's tooltip on a Lancer Cloud machine. */
       cloudMachine: string
       deviceActions: (device: string) => string
       expandAgentsFor: (device: string) => string

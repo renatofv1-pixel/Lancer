@@ -66,7 +66,7 @@ interface ConnectionActions {
 }
 
 interface ConnectionRowProps extends ConnectionActions {
-  /** The Hermes Cloud account and machine behind a connection Hermes saved automatically. */
+  /** The Lancer Cloud account and machine behind a connection Hermes saved automatically. */
   cloudOrigin?: CloudConnectionOrigin
   isCurrent: boolean
   kindMeta: ConnectionKindMeta
@@ -229,7 +229,7 @@ const REACHABILITY_TONE: Record<ConnectionStatus, ConnectionTone> = {
 type ConnectionTone = 'destructive' | 'muted' | 'success' | 'warn'
 
 /** The one status a saved row shows (HADESK-627): a dot and its label, right-aligned before the
- *  row menu. A Hermes Cloud row speaks its machine's lifecycle (Running, Sleeping, …), which is
+ *  row menu. A Lancer Cloud row speaks its machine's lifecycle (Running, Sleeping, …), which is
  *  what the sidebar and the machine's own page read; every other saved row speaks reachability. */
 function ConnectionStatusIndicator({
   cloudOrigin,

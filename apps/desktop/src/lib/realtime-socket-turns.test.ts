@@ -12,7 +12,7 @@ describe('ResponseTurns', () => {
     vi.useRealTimers()
   })
 
-  it("a progress line still waiting when Hermes' answer arrives is never said after it", () => {
+  it("a progress line still waiting when Lancer' answer arrives is never said after it", () => {
     const io = { create: vi.fn(), say: vi.fn() }
     const turns = new ResponseTurns(io)
 

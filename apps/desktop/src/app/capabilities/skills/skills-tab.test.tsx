@@ -188,8 +188,8 @@ afterEach(() => {
   queryClient.clear()
 })
 
-describe('HADESK-420: Hermes Market skill detail lock toggle and Edit visibility', { timeout: 60_000 }, () => {
-  it('offers a real lock/unlock toggle in Hermes Market without an inert header lock glyph', async () => {
+describe('HADESK-420: Lancer Market skill detail lock toggle and Edit visibility', { timeout: 60_000 }, () => {
+  it('offers a real lock/unlock toggle in Lancer Market without an inert header lock glyph', async () => {
     await renderMarketSkills()
 
     const card = (await screen.findByRole('button', { name: 'path-simulation' })).closest('article')!
@@ -226,7 +226,7 @@ describe('HADESK-420: Hermes Market skill detail lock toggle and Edit visibility
     await waitFor(() => expect(card.querySelector('[data-slot="skill-locked-indicator"]')).toBeNull())
   })
 
-  it('offers the working lock toggle for bundled skills on Hermes Market too', async () => {
+  it('offers the working lock toggle for bundled skills on Lancer Market too', async () => {
     await renderMarketSkills()
 
     fireEvent.click(await screen.findByRole('button', { name: 'arxiv' }))
@@ -419,7 +419,7 @@ describe('HADESK-420: Hermes Market skill detail lock toggle and Edit visibility
     expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'SKILL.md editor' }).value).toBe(unsaved)
   })
 
-  it('leaves a collapsed Classic DetailPane height intact when editing inline inside Hermes Market', async () => {
+  it('leaves a collapsed Classic DetailPane height intact when editing inline inside Lancer Market', async () => {
     setPaneHeightOverride('skill-editor', 0)
     await renderMarketSkills()
 

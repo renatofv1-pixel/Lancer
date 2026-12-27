@@ -82,7 +82,7 @@ test('structured storage_* error codes route to Maintenance', () => {
   expect($routeRequest.get()?.path).toBe('/command-center?section=maintenance')
 })
 
-test('405 method-not-allowed toasts a restart in plain words with a Restart Hermes action', () => {
+test('405 method-not-allowed toasts a restart in plain words with a Restart Lancer action', () => {
   const before = $backendRestartRequest.get()
   notifyError(new Error('405 Method Not Allowed'), 'Request failed')
 
@@ -372,7 +372,7 @@ test('a launch-credentials refusal says the key changed and offers a new chat', 
 const sshTimeout = 'SSH operation to user@ssh.example.test timed out. It will be re-established on the next attempt.'
 
 const sshAuthFailed =
-  'SSH authentication to user@ssh.example.test failed. Hermes runs ssh non-interactively (BatchMode), so a key ' +
+  'SSH authentication to user@ssh.example.test failed. Lancer runs ssh non-interactively (BatchMode), so a key ' +
   'requiring a passphrase or 2FA must be loaded into ssh-agent first. Original error: Permission denied (publickey).'
 
 const objectDetail = (message: string, kind: string) => `502: ${JSON.stringify({ detail: { message, kind } })}`
@@ -409,10 +409,10 @@ test('a proxy’s HTML error page toasts as one sentence with no markup detail; 
 test.each([
   ['request timed out after 30s: session.resume', en.notifications.errors.gatewayNoReply],
   ["Error invoking remote method 'hermes:rpc': Error: request timed out after 30s: session.create", en.notifications.errors.gatewayNoReply],
-  ['Hermes gateway connection closed', en.notifications.errors.gatewayDisconnected],
-  ['Hermes gateway connection changed; reopen the session', en.notifications.errors.gatewayConnectionChanged],
-  ['Hermes gateway is not connected', en.notifications.errors.gatewayNotConnected],
-  ['Could not connect to Hermes gateway (no WebSocket open within 15000 ms)', en.notifications.errors.gatewayUnreachable]
+  ['Lancer gateway connection closed', en.notifications.errors.gatewayDisconnected],
+  ['Lancer gateway connection changed; reopen the session', en.notifications.errors.gatewayConnectionChanged],
+  ['Lancer gateway is not connected', en.notifications.errors.gatewayNotConnected],
+  ['Could not connect to Lancer gateway (no WebSocket open within 15000 ms)', en.notifications.errors.gatewayUnreachable]
 ])('a gateway transport failure (%s) toasts plain words and keeps the wire text in Details', (wire, sentence) => {
   notifyError(new Error(wire), 'Resume failed')
 

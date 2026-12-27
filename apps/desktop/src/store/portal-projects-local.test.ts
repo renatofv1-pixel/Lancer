@@ -584,7 +584,7 @@ describe('a local-only project after a reload', () => {
       connectionId: null,
       id: 'default',
       key: '[null,"default"]',
-      label: 'Hermes',
+      label: 'Lancer',
       profile: 'default'
     } as Parameters<typeof useSyncPortalBackendProjects>[1][number]
 
@@ -675,7 +675,7 @@ describe('a local-only project after a reload', () => {
       connectionId: null,
       id: 'default',
       key: '[null,"default"]',
-      label: 'Hermes',
+      label: 'Lancer',
       profile: 'default'
     } as Parameters<typeof useSyncPortalBackendProjects>[1][number]
 

@@ -63,7 +63,7 @@ vi.mock('@/i18n', () => ({
             disabledTitle: 'Real-profile browsing off',
             disabledMessage: 'Snapshot will be deleted.',
             failedSave: 'Could not save the real-profile setting',
-            unavailable: 'Not available: no default Chromium where Hermes runs.',
+            unavailable: 'Not available: no default Chromium where Lancer runs.',
             unavailableNoProfile: 'Not available yet: open that browser once to create its profile.',
             importingSignins: 'Importing sign-ins…',
             picker: pickerCopy
@@ -165,13 +165,13 @@ describe('BrowserRealProfilePanel', () => {
     mocks.blocker = undefined
   })
 
-  it('is off, with the reason, where Hermes runs with no default Chromium (a cloud agent)', () => {
+  it('is off, with the reason, where Lancer runs with no default Chromium (a cloud agent)', () => {
     mocks.available = false
     mocks.candidates.mockRejectedValue(new Error('older backend'))
     renderPanel(<BrowserRealProfilePanel />)
 
     expect(screen.getByRole('switch', { name: 'Use My Real Browser Profile' })).toHaveProperty('disabled', true)
-    expect(screen.getByText('Not available: no default Chromium where Hermes runs.')).toBeTruthy()
+    expect(screen.getByText('Not available: no default Chromium where Lancer runs.')).toBeTruthy()
   })
 
   it('says to open the browser once when it is installed but has no profile yet', () => {
@@ -392,7 +392,7 @@ describe('BrowserRealProfilePanel', () => {
     renderPanel(<BrowserRealProfilePanel />)
 
     await waitFor(() => expect(mocks.candidates).toHaveBeenCalled())
-    expect(screen.getByText('Not available: no default Chromium where Hermes runs.')).toBeTruthy()
+    expect(screen.getByText('Not available: no default Chromium where Lancer runs.')).toBeTruthy()
     expect(screen.queryByText(pickerCopy.browserLabel)).toBeNull()
   })
 

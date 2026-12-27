@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // A full disk is ONE problem behind N failing sessions and subagents. These
 // specs pin the two halves of that: the toast and the OS notification collapse
-// per backend, and a failed turn is never announced as "Hermes finished".
+// per backend, and a failed turn is never announced as "Lancer finished".
 import { act, cleanup } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

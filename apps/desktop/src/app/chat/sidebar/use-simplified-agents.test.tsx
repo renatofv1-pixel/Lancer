@@ -56,11 +56,11 @@ it('keeps a roster label that names the machine rather than its address', () => 
   expect(result.current.agents[0].label).toBe('Studio Mac')
 })
 
-it('shows the untouched default agent as Hermes without changing its id', () => {
+it('shows the untouched default agent as Lancer without changing its id', () => {
   const { result } = renderHook(() => useSimplifiedAgents([]))
 
   expect(result.current.agents[0].profile).toBe('default')
-  expect(result.current.agents[0].label).toBe('Hermes')
+  expect(result.current.agents[0].label).toBe('Lancer')
 })
 
 it('keeps a custom display_name for the default agent', () => {
@@ -89,7 +89,7 @@ it('names a default agent after the real machine it lives on', () => {
   expect(result.current.agents.find(agent => agent.connectionId === 'remote-1')?.label).toBe('Spark')
 })
 
-it('keeps Hermes for a default agent on a generic or address machine label', () => {
+it('keeps Lancer for a default agent on a generic or address machine label', () => {
   $fleetRoster.set({
     ...roster([
       { connectionId: 'local', label: 'This device' },
@@ -108,11 +108,11 @@ it('keeps Hermes for a default agent on a generic or address machine label', () 
 
   const { result } = renderHook(() => useSimplifiedAgents([]))
 
-  expect(result.current.agents.find(agent => agent.connectionId === 'local')?.label).toBe('Hermes')
-  expect(result.current.agents.find(agent => agent.connectionId === 'remote-1')?.label).toBe('Hermes')
+  expect(result.current.agents.find(agent => agent.connectionId === 'local')?.label).toBe('Lancer')
+  expect(result.current.agents.find(agent => agent.connectionId === 'remote-1')?.label).toBe('Lancer')
 })
 
-it('labels a session-only default agent as Hermes before the profile list loads', () => {
+it('labels a session-only default agent as Lancer before the profile list loads', () => {
   $profiles.set([])
 
   const { result } = renderHook(() =>
@@ -120,7 +120,7 @@ it('labels a session-only default agent as Hermes before the profile list loads'
   )
 
   expect(result.current.agents[0].profile).toBe('default')
-  expect(result.current.agents[0].label).toBe('Hermes')
+  expect(result.current.agents[0].label).toBe('Lancer')
 })
 
 it('renders machines in the persisted custom order', () => {

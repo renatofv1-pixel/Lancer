@@ -74,19 +74,19 @@ describe('sanitizing a delivery', () => {
     expect(
       sanitizeEditorialNotice({
         category: 'intro',
-        headline: '  Meet Hermes  ',
+        headline: '  Meet Lancer  ',
         id: 'intro-1',
         publishedAt: '2026-12-01T09:00:00Z',
-        sourceLabel: '  Hermes blog ',
+        sourceLabel: '  Lancer blog ',
         summary: 'A short line'
       })
     ).toEqual({
       category: 'intro',
-      headline: 'Meet Hermes',
+      headline: 'Meet Lancer',
       id: 'intro-1',
       publishedAt: '2026-12-01T09:00:00.000Z',
       section: 'from-hermes',
-      sourceLabel: 'Hermes blog',
+      sourceLabel: 'Lancer blog',
       summary: 'A short line'
     })
   })

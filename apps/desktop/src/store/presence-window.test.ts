@@ -361,8 +361,8 @@ describe('the report goes where a submit for the session in view goes', () => {
     window.dispatchEvent(new Event('blur'))
     await settle()
 
-    expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: 'rt-1', title: 'Hermes finished' })).toBe(true)
-    expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hermes finished — Fix presence' }))
+    expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: 'rt-1', title: 'Lancer finished' })).toBe(true)
+    expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Lancer finished — Fix presence' }))
   })
 
   it('secondary profile riding the shared primary socket reports connection-level activity with sessions: []', async () => {
@@ -416,8 +416,8 @@ describe('the report goes where a submit for the session in view goes', () => {
 
       expect(reports(socket).at(-1)).toEqual(expect.objectContaining({ can_alert: true, sessions: [] }))
       expect(reports(socket).every(report => Array.isArray(report.sessions) && report.sessions.length === 0)).toBe(true)
-      expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: 'rt-work-1', title: 'Hermes finished' })).toBe(true)
-      expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hermes finished — Work chat' }))
+      expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: 'rt-work-1', title: 'Lancer finished' })).toBe(true)
+      expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Lancer finished — Work chat' }))
     } finally {
       notePrimaryRider({ connectionId: null, gateway }, riderScope, false)
     }

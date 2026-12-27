@@ -74,7 +74,7 @@ describe('quickComposerReducer', () => {
     const sending = run([connect, { type: 'window', window: capture }, { draft: 'total?', type: 'edit' }, { submitId: 1, type: 'submit' }])
 
     for (const result of [
-      { code: 'not-connected', message: 'Hermes is not connected.', ok: false },
+      { code: 'not-connected', message: 'Lancer is not connected.', ok: false },
       { code: 'timeout', message: 'Not confirmed yet.', ok: false }
     ]) {
       const failed = quickComposerReducer(sending.state, quickEntryResultEvent(result, 1)).state
@@ -466,7 +466,7 @@ describe('quickComposerReducer', () => {
     const timeoutEvent = quickEntryResultEvent(timeout, 7)
 
     expect(timeoutEvent).toEqual({
-      message: 'Hermes has not confirmed the prompt yet — it may still be delivered.',
+      message: 'Lancer has not confirmed the prompt yet — it may still be delivered.',
       submitId: 7,
       type: 'submit-unknown'
     })

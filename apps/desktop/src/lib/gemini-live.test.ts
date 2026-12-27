@@ -477,7 +477,7 @@ describe('GeminiLiveSession', () => {
     const { session, ws } = await startLiveSession()
 
     ws.receive({ serverContent: { inputTranscription: { text: 'hello' } } })
-    session.speak('call-1', 'Hermes reply ready.')
+    session.speak('call-1', 'Lancer reply ready.')
 
     await vi.advanceTimersByTimeAsync(1_000)
     expect(ws.parsedSent().filter(frame => 'realtimeInput' in frame)).toHaveLength(0)
@@ -486,7 +486,7 @@ describe('GeminiLiveSession', () => {
     await vi.advanceTimersByTimeAsync(1_600)
     const sent = ws.parsedSent().filter(frame => 'realtimeInput' in frame)
     expect(sent).toHaveLength(1)
-    expect((sent[0].realtimeInput as { text: string }).text).toContain('Hermes reply ready.')
+    expect((sent[0].realtimeInput as { text: string }).text).toContain('Lancer reply ready.')
 
     session.close()
   })

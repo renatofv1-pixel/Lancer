@@ -36,7 +36,7 @@ export interface FleetGroup {
 export const DEFAULT_PROFILE = 'default'
 
 /** The agent's name on its machine: an untitled default reads as a real machine name ("Spark"),
- *  else "Hermes", and named profiles keep their profile id. */
+ *  else "Lancer", and named profiles keep their profile id. */
 export function fleetAgentName(agent: FleetAgent): string {
   return agentDisplayName(agent.profile, agent.connectionLabel)
 }

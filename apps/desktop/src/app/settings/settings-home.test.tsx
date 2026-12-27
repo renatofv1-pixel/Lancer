@@ -155,7 +155,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
     expect(params.get('panel')).toBe('settings')
   })
 
-  it('names Backup & Transfer as Backup on a Hermes Cloud-served Webapp, and opens its tab', () => {
+  it('names Backup & Transfer as Backup on a Lancer Cloud-served Webapp, and opens its tab', () => {
     servedByCloud.mockReturnValue(true)
     renderSettings('/settings')
 

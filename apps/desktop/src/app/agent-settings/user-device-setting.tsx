@@ -183,7 +183,7 @@ export function UserDeviceSwitch({
 
 /**
  * Agent settings ▸ Safety ▸ This computer: whether THIS agent, running on another machine (remote, SSH,
- * Hermes Cloud), may act on this computer. Desktop asks on first use; Light requires an explicit opt-in
+ * Lancer Cloud), may act on this computer. Desktop asks on first use; Light requires an explicit opt-in
  * here. Once On, the agent's own command approvals still apply. Electron only, and only for an
  * agent on another machine: one on this computer already acts here, and the Webapp has no bridge.
  */

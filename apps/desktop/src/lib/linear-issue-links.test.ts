@@ -24,7 +24,7 @@ const PREVIEW = {
   stateName: 'In Progress',
   stateType: 'started',
   teamKey: 'HADESK',
-  teamName: 'Hermes Desktop',
+  teamName: 'Lancer Desktop',
   title: 'Linear issue link previews',
   updatedAt: '2026-12-05T08:00:44Z',
   url: 'https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews',
@@ -119,7 +119,7 @@ describe('loadLinearIssuePreview', () => {
     api.mockReturnValueOnce(answer.promise)
 
     const a = loadLinearIssuePreview(ref)
-    const b = loadLinearIssuePreview({ identifier: 'hadesk-455', workspace: 'Hermes' })
+    const b = loadLinearIssuePreview({ identifier: 'hadesk-455', workspace: 'Lancer' })
 
     answer.resolve(PREVIEW)
     expect(await a).toEqual({ data: PREVIEW, status: 'ready' })

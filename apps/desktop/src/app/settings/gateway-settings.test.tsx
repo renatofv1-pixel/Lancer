@@ -492,7 +492,7 @@ describe('GatewaySettings', () => {
     })
 
     it.each([false, true])(
-      'renders the Connection mode cards and the Hermes Cloud view, with no URL form (embedded: %s)',
+      'renders the Connection mode cards and the Lancer Cloud view, with no URL form (embedded: %s)',
       async embedded => {
         const fetchMock = installWebapp('gated')
         const toLogin = vi.fn((event: Event) => event.preventDefault())

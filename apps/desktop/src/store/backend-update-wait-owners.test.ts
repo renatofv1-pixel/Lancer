@@ -358,7 +358,7 @@ describe('backend update wait multi-owner & dialog scoping (HADESK-425)', () => 
     }
   })
 
-  it('Update Everything awaits an in-flight remote backend update even after focusing a Hermes Cloud connection', async () => {
+  it('Update Everything awaits an in-flight remote backend update even after focusing a Lancer Cloud connection', async () => {
     const updateAll = vi.fn().mockResolvedValue({ results: [] })
     const prevDesktop = window.hermesDesktop
     const prevRegistry = $connectionsRegistry.get()

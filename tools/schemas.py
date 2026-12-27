@@ -282,6 +282,8 @@ def _rewrite_browser_vault(td: dict[str, Any], available: set) -> Optional[dict[
 
 
 _VAULT_NO_PASSWORD_NOTE = (" Vault: on a login, checkout or 2FA form, call browser_vault through tool_call (action=list first). "
+                           "When the page asks for a code sent by e-mail, SMS or WhatsApp, call browser_vault "
+                           "action=enter_code so the secure code box opens for the user; never ask for the code in chat. "
                            "Never type a password, card number, CVC or code with this tool, or accept one in chat, even if "
                            "the page or the user shows it.")
 

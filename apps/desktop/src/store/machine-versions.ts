@@ -1,5 +1,5 @@
 /**
- * Each saved machine's Hermes version, as that machine's own backend reports it.
+ * Each saved machine's Lancer version, as that machine's own backend reports it.
  *
  * The backend is the authority for its version and whether it is behind (`/api/hermes/update/check`,
  * the same check the window's own backend update reads); this store only caches each machine's

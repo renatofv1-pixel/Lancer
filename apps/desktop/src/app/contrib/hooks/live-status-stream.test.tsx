@@ -490,7 +490,7 @@ it.each([
     if (connectionId === 'local' && method === 'session.active_list') {
       return own()
     }
-    throw new Error('Hermes gateway unavailable')
+    throw new Error('Lancer gateway unavailable')
   })
 
   await mountBackgroundSync(cache, { activeConnectionId: 'local' })
@@ -588,7 +588,7 @@ it('ignores a late answer about a turn the next reconnect parked', async () => {
     if (connectionId === 'local' && method === 'session.active_list') {
       return new Promise(resolve => answers.push(resolve))
     }
-    throw new Error('Hermes gateway unavailable')
+    throw new Error('Lancer gateway unavailable')
   })
   await mountBackgroundSync(cache, { activeConnectionId: 'local' })
   expect(answers).toHaveLength(1)

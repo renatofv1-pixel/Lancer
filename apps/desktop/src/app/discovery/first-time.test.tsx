@@ -129,7 +129,7 @@ afterEach(() => {
 })
 
 describe('the first-time splash in the shell', () => {
-  it('appears over an inert chat for a new install, and not for someone who used Hermes before', () => {
+  it('appears over an inert chat for a new install, and not for someone who used Lancer before', () => {
     renderShell()
     expect(splash()).toBeNull()
 
@@ -462,7 +462,7 @@ describe('the first-time splash in the shell', () => {
 })
 
 describe('the tray for a first-timer', () => {
-  it('carries sign up with the bell’s dot while it is required, then Meet Hermes once the splash was seen', () => {
+  it('carries sign up with the bell’s dot while it is required, then Meet Lancer once the splash was seen', () => {
     $visitorAccess.set(SIGN_UP)
     renderShell()
     const bell = screen.getByRole('button', { name: tray.title })
@@ -485,7 +485,7 @@ describe('the tray for a first-timer', () => {
     expect($firstTimeSplash.get()).toBe('reopened')
   })
 
-  it('keeps a way back to Meet Hermes after its row is cleared', () => {
+  it('keeps a way back to Meet Lancer after its row is cleared', () => {
     renderShell()
     settle([])
     fireEvent.keyDown(window, { key: 'Escape' })
@@ -525,7 +525,7 @@ describe('a newcomer’s landing as they settle in (Onboarding 03)', () => {
     $guidanceLedger.set({ renameSplash: 'not_applicable' })
     renderLanding()
 
-    expect(heading()).toBe('Welcome to Hermes Agent')
+    expect(heading()).toBe('Welcome to Lancer')
     expect(screen.getByText('What would you like your agent to work on?')).toBeTruthy()
   })
 
@@ -534,7 +534,7 @@ describe('a newcomer’s landing as they settle in (Onboarding 03)', () => {
     $guidanceLedger.set({ renameSplash: 'not_applicable' })
     renderLanding()
 
-    expect(heading()).toBe('Welcome to Hermes Portal')
+    expect(heading()).toBe('Welcome to Lancer Portal')
     expect(screen.getByText(copy.landing.subtitleRetired)).toBeTruthy()
   })
 
@@ -752,7 +752,7 @@ describe('the composer while sign up is required', () => {
 })
 
 describe('a message held until sign up', () => {
-  it('shows the message and Hermes’ local answer, with sign up', () => {
+  it('shows the message and Lancer’ local answer, with sign up', () => {
     $visitorAccess.set(SIGN_UP)
     holdPrompt('Compare the top 5 standing desks')
     const assign = vi.fn()

@@ -19,7 +19,7 @@ export const zhHantPromptCache: PromptCacheCopy = {
     `讀取 ${read} · 寫入 ${written} 個權杖（供應商回報）`,
   missWriteUnknown: "未回報",
   missWritten: (tokens) => `意外未命中寫入了 ${tokens} 個權杖（供應商回報）`,
-  missRecached: (tokens) => `約 ${tokens} 個權杖未從快取讀取（Hermes 估計）`,
+  missRecached: (tokens) => `約 ${tokens} 個權杖未從快取讀取（Lancer 估計）`,
   scopeMain: "範圍：此對話。不計入保活請求。",
   scopeChild: "範圍：此子代理。不計入保活請求。",
   missChildren: (expected, surprises) =>
@@ -36,7 +36,7 @@ export const zhHantPromptCache: PromptCacheCopy = {
     expired: "快取已過期",
     upstream_changed: "由另一個上游提供",
     scope_changed: "快取範圍已變更",
-    unexplained: "未發現 Hermes 一側有任何變化",
+    unexplained: "未發現 Lancer 一側有任何變化",
   },
   missConfidence: {
     expected: "預期內",

@@ -124,13 +124,13 @@ describe('dispatchNativeNotification focus gating', () => {
       noteDesktopChatSession(bgSession)
       setWindowState({ focused: false, hidden: false })
 
-      expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: bgSession, title: 'Hermes finished' })).toBe(true)
+      expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: bgSession, title: 'Lancer finished' })).toBe(true)
       expect(notify).toHaveBeenCalledWith(
         expect.objectContaining({
           focusSessionId: 'durable-bg',
           kind: 'turnDone',
           sessionId: bgSession,
-          title: 'Hermes finished — Refactor presence'
+          title: 'Lancer finished — Refactor presence'
         })
       )
 
@@ -157,8 +157,8 @@ describe('dispatchNativeNotification focus gating', () => {
       noteDesktopChatSession(active)
       setWindowState({ focused: false, hidden: false })
 
-      dispatchNativeNotification({ kind: 'turnDone', sessionId: active, title: 'Hermes finished' })
-      expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hermes finished' }))
+      dispatchNativeNotification({ kind: 'turnDone', sessionId: active, title: 'Lancer finished' })
+      expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Lancer finished' }))
     } finally {
       dropSessionState(active)
     }
@@ -356,7 +356,7 @@ describe('sendTestNativeNotification', () => {
   it('fires regardless of focus or active session', () => {
     setWindowState({ focused: true, hidden: false })
     setActiveSessionId('on-screen')
-    void sendTestNativeNotification('Hermes', 'works')
+    void sendTestNativeNotification('Lancer', 'works')
     expect(notify).toHaveBeenCalledTimes(1)
   })
 })

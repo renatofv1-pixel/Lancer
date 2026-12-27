@@ -49,7 +49,7 @@ import {
 // /api/profiles runs list_profiles(), which does a recursive skill-tree walk
 // per profile — so the 15s default (DEFAULT_FETCH_TIMEOUT_MS in hardening.ts)
 // times out a backend that is alive-but-busy, surfacing as a spurious
-// "Timed out connecting to Hermes backend" that hangs the UI (#48504).
+// "Timed out connecting to Lancer backend" that hangs the UI (#48504).
 //
 // Give the boot burst a generous per-call timeout instead of raising the
 // global default: interactive/runtime calls and the liveness poll (/api/status)
@@ -667,7 +667,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
 
       if (generation === this.connectionGeneration) {
         const detail = error instanceof Error ? `: ${errorKind(error)}` : ''
-        this.invalidate('Hermes gateway protocol negotiation failed', `protocol negotiation failed${detail}`)
+        this.invalidate('Lancer gateway protocol negotiation failed', `protocol negotiation failed${detail}`)
       }
 
       throw error
@@ -1147,7 +1147,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
 
   private requireConnectionGeneration(generation: number): void {
     if (generation !== this.connectionGeneration) {
-      throw new GatewayTransportError('connection_changed', 'Hermes gateway connection changed; reopen the session')
+      throw new GatewayTransportError('connection_changed', 'Lancer gateway connection changed; reopen the session')
     }
   }
 
@@ -1293,8 +1293,8 @@ export class HermesGateway extends JsonRpcGatewayClient {
     super({
       ...options,
       replySurface: 'desktop',
-      closedErrorMessage: 'Hermes gateway connection closed',
-      connectErrorMessage: 'Could not connect to Hermes gateway',
+      closedErrorMessage: 'Lancer gateway connection closed',
+      connectErrorMessage: 'Could not connect to Lancer gateway',
       createRequestId: nextId => nextId,
       notConnectedErrorMessage: GATEWAY_NOT_CONNECTED_MESSAGE,
       // The channel already answered -32603; surface the crash in devtools like the dial-failure sink.
@@ -1313,7 +1313,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
         console.error(`[gateway] error frame with no request id (code ${error.code ?? 'none'}): ${error.message}`),
       // The channel already answered -32601; note the missing registry in devtools.
       onUnhandledRequest: request =>
-        console.warn(`[gateway] Hermes Desktop has no server-request registry for ${request.method} (${request.id})`),
+        console.warn(`[gateway] Lancer Desktop has no server-request registry for ${request.method} (${request.id})`),
       requestTimeoutMs: DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
       socketFactory: openGatewaySocket
     })
@@ -1441,7 +1441,7 @@ export function resolveOwnerNow(owner?: OwnerScope): ResolvedOwner {
  *  priority `profileScoped` gives explicit profiles (voice is user-driven). */
 const inFlightGetsByTransport = new WeakMap<object, Map<string, Promise<unknown>>>()
 
-/** Hermes Cloud machines whose socket is open now, as the gateway store reports them: one that is
+/** Lancer Cloud machines whose socket is open now, as the gateway store reports them: one that is
  *  answering is not woken by a request. */
 const answeringCloudMachines = new Set<string>()
 

@@ -35,7 +35,7 @@ export function useFleetRoster(enabled: boolean): void {
     window.addEventListener('focus', onFocus)
     document.addEventListener('visibilitychange', onVisibility)
     const offRegistry = window.hermesDesktop?.connections?.onChanged?.(() => void refreshFleetRoster({ force: true }))
-    // A source the last pull had to defer became enumerable (a cold-start Hermes Cloud listing
+    // A source the last pull had to defer became enumerable (a cold-start Lancer Cloud listing
     // confirmed its machine awake after the per-source wait). Force past the stale window: the
     // answer this event invalidates is the incomplete roster the store would otherwise keep.
     const offRosterChanged = window.hermesDesktop?.onAgentRosterChanged?.(

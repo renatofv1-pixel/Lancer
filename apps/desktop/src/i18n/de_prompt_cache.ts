@@ -24,7 +24,7 @@ export const dePromptCache: PromptCacheCopy = {
   missWritten: (tokens) =>
     `${tokens} Tokens durch unerwartete Fehltreffer geschrieben (laut Anbieter)`,
   missRecached: (tokens) =>
-    `~${tokens} Tokens nicht aus dem Cache gelesen (Schätzung von Hermes)`,
+    `~${tokens} Tokens nicht aus dem Cache gelesen (Schätzung von Lancer)`,
   scopeMain: "Bereich: dieser Chat. Keep-alives werden nicht gezählt.",
   scopeChild: "Bereich: dieser Subagent. Keep-alives werden nicht gezählt.",
   missChildren: (expected, surprises) =>
@@ -41,7 +41,7 @@ export const dePromptCache: PromptCacheCopy = {
     expired: "Cache war abgelaufen",
     upstream_changed: "ein anderer Upstream hat geantwortet",
     scope_changed: "Cache-Bereich geändert",
-    unexplained: "keine Änderung auf Hermes' Seite gefunden",
+    unexplained: "keine Änderung auf Lancer' Seite gefunden",
   },
   missConfidence: {
     expected: "erwartet",

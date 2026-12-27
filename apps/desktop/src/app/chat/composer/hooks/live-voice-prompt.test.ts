@@ -150,7 +150,7 @@ describe('delegationPrompt: request boundaries', () => {
     }
   })
 
-  it("consecutive hand-offs each carry only their own question, with Hermes' spoken answers between", () => {
+  it("consecutive hand-offs each carry only their own question, with Lancer' spoken answers between", () => {
     const QUESTIONS = [
       "Hey, quick question. What's the tallest mountain in Japan",
       'Nice. How tall is it in feet',
