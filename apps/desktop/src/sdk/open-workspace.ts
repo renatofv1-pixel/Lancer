@@ -1,6 +1,9 @@
 import { createElement } from 'react'
 
+import { findGroupOfPane } from '@/components/pane-shell/tree/model'
 import {
+  $layoutTree,
+  isNarrowViewport,
   registerPaneCloser,
   removeTreePane,
   revealTreePane,
@@ -16,8 +19,26 @@ import {
   unregisterToolPanelPane
 } from '@/store/tool-panel-panes'
 
-/** Open (or re-front) a plugin-rendered workspace tile, or dock it into the redesign's right-hand
- *  tool panel when `surface === 'tool-panel'` (HADESK-194). */
+/** Classic has no tool panel: a companion pane splits off the chat's right edge, so both stay on
+ *  screen. A compact window has no room for two columns and keeps the tab. */
+function classicCompanionDock(paneId: string): NonNullable<PluginWorkspaceOptions['dock']> {
+  if (isNarrowViewport()) {
+    return { pane: 'workspace', pos: 'center' }
+  }
+
+  // The saved tree keeps a pane that was open at the last quit, and adoption skips panes it already
+  // has: one saved as a tab over the chat would come back there instead of beside it.
+  const tree = $layoutTree.get()
+
+  if (tree && findGroupOfPane(tree, paneId)?.panes.includes('workspace')) {
+    removeTreePane(paneId)
+  }
+
+  return { pane: 'workspace', pos: 'right' }
+}
+
+/** Open (or re-front) a plugin-rendered workspace tile. `surface === 'tool-panel'` keeps it beside the
+ *  chat: in the redesign's right-hand tool panel (HADESK-194), in a split of its own in Classic. */
 export function openPluginWorkspace(id: string, options: PluginWorkspaceOptions): () => void {
   const key = (id ?? '').trim()
 
@@ -26,7 +47,8 @@ export function openPluginWorkspace(id: string, options: PluginWorkspaceOptions)
   }
 
   const paneId = `plugin-workspace:${key}`
-  const inToolPanel = options.surface === 'tool-panel' && $portalShell.get()
+  const companion = options.surface === 'tool-panel'
+  const inToolPanel = companion && $portalShell.get()
 
   if (inToolPanel) {
     registerToolPanelPane(paneId)
@@ -38,7 +60,11 @@ export function openPluginWorkspace(id: string, options: PluginWorkspaceOptions)
       approvalScope: options.approvalScope,
       dock:
         options.dock ??
-        (inToolPanel ? { pane: OVERVIEW_PANE_ID, pos: 'center' } : { pane: 'workspace', pos: 'center' }),
+        (inToolPanel
+          ? { pane: OVERVIEW_PANE_ID, pos: 'center' }
+          : companion
+            ? classicCompanionDock(paneId)
+            : { pane: 'workspace', pos: 'center' }),
       headerVeto: options.headerVeto,
       minWidth: options.minWidth ?? '22rem',
       placement: inToolPanel ? 'right' : 'main',

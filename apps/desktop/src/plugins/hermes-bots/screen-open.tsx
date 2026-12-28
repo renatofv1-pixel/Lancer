@@ -1,6 +1,6 @@
 /**
- * Open a bot's Screen as a main-window workspace tab (host.openWorkspace),
- * one tab per bot; a second open refocuses the existing tab.
+ * Open a bot's Screen beside the chat (host.openWorkspace, `tool-panel`), so you can
+ * message the bot while watching it; one per bot, a second open refocuses it.
  */
 
 import { Codicon, host } from '@hermes/plugin-sdk'

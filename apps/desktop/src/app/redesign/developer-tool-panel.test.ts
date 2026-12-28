@@ -335,7 +335,7 @@ it('defaults to Overview when no Browser is open in Advanced mode', () => {
   expect(isPaneVisible('portal-overview')).toBe(true)
   stop()
 })
-it('docks tool-panel plugin panes (e.g. Bot Screen) into the right-hand tool panel in Portal and main workspace in Classic', async () => {
+it('docks tool-panel plugin panes (e.g. Bot Screen) into the right-hand tool panel in Portal and beside the chat in Classic', async () => {
   const { openPluginWorkspace } = await import('@/sdk/open-workspace')
   $shellChoice.set(true)
   const stopOverview = registry.register({
@@ -358,6 +358,9 @@ it('docks tool-panel plugin panes (e.g. Bot Screen) into the right-hand tool pan
   closePortal()
 
   $shellChoice.set(false)
+  const screenPane = 'plugin-workspace:hermes-bots:screen:ops'
+  // The tree a previous version saved: the Screen stacked as a tab over the chat.
+  $layoutTree.set(split('row', [group(['sessions']), group(['workspace', screenPane], { active: screenPane })]))
   const closeClassic = openPluginWorkspace('hermes-bots:screen:ops', {
     render: () => null,
     surface: 'tool-panel',
@@ -366,6 +369,8 @@ it('docks tool-panel plugin panes (e.g. Bot Screen) into the right-hand tool pan
   const registeredClassic = registry.getArea('panes').find(p => p.id === 'plugin-workspace:hermes-bots:screen:ops')
   expect((registeredClassic?.data as { placement?: string })?.placement).toBe('main')
   expect((registeredClassic?.data as { dock?: { pane: string } })?.dock?.pane).toBe('workspace')
+  expect(findGroupOfPane($layoutTree.get()!, 'workspace')?.active).toBe('workspace')
+  expect(findGroupOfPane($layoutTree.get()!, screenPane)?.panes).toEqual([screenPane])
   closeClassic()
   stopOverview()
 })
