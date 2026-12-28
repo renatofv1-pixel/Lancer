@@ -1,0 +1,103 @@
+name: Lancer CI
+
+# The inherited CI (ci.yaml) runs on Blacksmith runners that only the upstream
+# organization has, so in this fork its jobs wait in the queue forever. This one
+# runs the same commands on GitHub's own runners, free for a public repository,
+# and covers the areas the fork changes.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lancer-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Checks
+    if: github.repository != 'NousResearch/hermes-agent'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pm
+        with:
+          prune-python-cache: true
+      # A pull request is checked out as its merge commit: HEAD^1 is the base branch tip.
+      - name: Lint and code health
+        run: just check --changed --base HEAD^1
+
+  python:
+    name: Python tests (${{ matrix.slice }}/8)
+    if: github.repository != 'NousResearch/hermes-agent'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up locked Python and test dependencies
+        uses: ./.github/actions/setup-pm
+        with:
+          packages: pnpm,ripgrep
+          extras: '["all", "anthropic", "bedrock", "mistral", "fal", "modal", "daytona", "vercel", "parallel-web", "keychain"]'
+          test-environment: 'true'
+          prune-python-cache: true
+      - name: Run tests
+        env:
+          HERMES_TEST_SLICE: ${{ matrix.slice }}/${{ strategy.job-total }}
+          HERMES_TEST_FORKSERVER: "1"
+          HERMES_TEST_POOLED: "1"
+          HERMES_TEST_FILE_TIMEOUT: 600
+        run: >-
+          just test tests/agent tests/bots tests/browser tests/ci tests/computer_use
+          tests/skills tests/tools tests/tui_gateway tests/hermes_cli/test_config*.py
+          tests/hermes_cli/test_home_init_soul_symlink.py
+
+  desktop:
+    name: Desktop and JS (${{ matrix.shard }}/4)
+    if: github.repository != 'NousResearch/hermes-agent'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # HEAD^1 lets the diff-scoped lint compare against the base.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Set up the locked JS build toolchain
+        uses: ./.github/actions/setup-pm
+        with:
+          toolchain: all
+          extras: '[]'
+          test-environment: 'true'
+      - name: Install zsh and a virtual display for Electron
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y zsh xvfb \
+            libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 \
+            xdg-utils libatspi2.0-0 libdrm2 libgbm1 libasound2t64
+      - uses: ./.github/actions/retry
+        with:
+          command: just js-install
+      - name: Prepare locked Electron runtime
+        run: just electron-runtime
+      - name: Run workspace checks
+        run: just check-js-ci --shard "${{ matrix.shard }}/${{ strategy.job-total }}"
