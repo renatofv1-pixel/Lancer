@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it } from 'vitest'
 
+import { cloudRealFailureReason, isCloudColdStart } from '@/lib/cloud-cold-start'
 import { $cloudDialFailures, noteCloudRowDialOutcome } from '@/store/cloud-dial-failure'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 
@@ -32,4 +33,12 @@ it("records a Cloud row's real failure from any dial, never a cold start or a no
     false
   )
   expect($cloudDialFailures.get()['night-owl']).toBeUndefined()
+})
+
+// Electron main still words these "Hermes …"; the renderer's own copy says "Lancer …".
+it.each(['Hermes', 'Lancer'])('reads a Cloud machine failure and a cold start worded for %s', name => {
+  const stopped = `This ${name} Cloud machine is stopped. Start it in ${name} Cloud, then try again.`
+
+  expect(cloudRealFailureReason(new Error(stopped))).toBe(stopped)
+  expect(isCloudColdStart(new Error(`Timed out connecting to ${name} backend after 8000ms`))).toBe(true)
 })

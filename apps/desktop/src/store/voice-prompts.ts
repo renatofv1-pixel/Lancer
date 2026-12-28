@@ -115,8 +115,8 @@ const NO_RE =
 const YES_WORDS =
   "yes|yeah|yep|yup|sure|ok|okay|alright|all right|approve|approved|approve it|allow|allowed|allow it|confirm|confirmed|go ahead|go for it|do it|run it|proceed|please do|fine|absolutely|definitely|of course|sounds good|correct"
 
-const LEAD_WORDS = 'hermes|um|uh|well|oh'
-const TAIL_WORDS = 'please|thanks|thank you|hermes'
+const LEAD_WORDS = 'lancer|hermes|um|uh|well|oh'
+const TAIL_WORDS = 'please|thanks|thank you|lancer|hermes'
 const YES_ONLY_RE = new RegExp(
   `^(?:(?:${LEAD_WORDS}) )*(?:${YES_WORDS})(?: (?:and )?(?:${YES_WORDS}))*(?: (?:${TAIL_WORDS}))*$`
 )

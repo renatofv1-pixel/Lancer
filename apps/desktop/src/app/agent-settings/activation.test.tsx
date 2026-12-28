@@ -237,7 +237,7 @@ it("names another machine's agent and its machine before it is opened", () => {
   const state = screen.getByRole('button', { name: 'Open agent' }).closest('[data-slot="empty-state"]')
   const title = state?.querySelector('[data-slot="empty-state-title"]')
 
-  expect(title?.textContent).toBe('HermesRemote')
+  expect(title?.textContent).toBe('LancerRemote')
   expect(title?.querySelector('.agent-management-machine')?.textContent).toBe('Remote')
 })
 

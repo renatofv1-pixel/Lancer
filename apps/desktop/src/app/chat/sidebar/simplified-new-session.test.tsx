@@ -273,7 +273,7 @@ it('starts in the current agent with multiple agents without opening the picker'
 it('opens a chat with the picked agent at once and leaves the button on its own agent', () => {
   render(<SimplifiedNewSession onFallback={vi.fn()} sessions={[]} />)
   openPicker()
-  fireEvent.click(screen.getByRole('option', { name: /^Hermes ·/ }))
+  fireEvent.click(screen.getByRole('option', { name: /^Lancer ·/ }))
   expect(profile.newSessionInAgent).toHaveBeenCalledExactlyOnceWith({ connectionId: 'alpha', profile: 'default' })
   expect(screen.queryByRole('listbox')).toBeNull()
   // The pick did not re-target the button or the shortcut: both still use the viewed chat's agent.
@@ -336,7 +336,7 @@ it('uses a hidden chat’s exact tile owner and preserves its remote profile map
     targetProfile: 'default'
   })
   openPicker()
-  fireEvent.click(screen.getByRole('option', { name: /^Hermes ·/ }))
+  fireEvent.click(screen.getByRole('option', { name: /^Lancer ·/ }))
   expect(profile.newSessionInAgent).toHaveBeenLastCalledWith({ connectionId: 'alpha', profile: 'default' })
 })
 
@@ -446,7 +446,7 @@ describe('New chat while main holds a chat (#166424)', () => {
     const onSplit = vi.fn()
     render(<SimplifiedNewSession onFallback={vi.fn()} onSplit={onSplit} sessions={[]} />)
     openPicker()
-    fireEvent.click(screen.getByRole('option', { name: /^Hermes ·/ }))
+    fireEvent.click(screen.getByRole('option', { name: /^Lancer ·/ }))
     expect(onSplit).toHaveBeenCalledExactlyOnceWith('center', {
       profile: 'default',
       route: { connectionId: 'alpha', profile: 'default' }
@@ -486,7 +486,7 @@ describe('New chat while main holds a chat (#166424)', () => {
     render(<SimplifiedNewSession onFallback={vi.fn()} onSplit={onSplit} sessions={[]} />)
     fireEvent.click(screen.getByRole('button', { name: 'New session' }))
     openPicker()
-    fireEvent.click(screen.getByRole('option', { name: /^Hermes ·/ }))
+    fireEvent.click(screen.getByRole('option', { name: /^Lancer ·/ }))
     expect(onSplit).not.toHaveBeenCalled()
     expect(profile.newSessionInAgent).toHaveBeenNthCalledWith(1, { connectionId: 'alpha', profile: 'research' })
     expect(profile.newSessionInAgent).toHaveBeenNthCalledWith(2, { connectionId: 'alpha', profile: 'default' })

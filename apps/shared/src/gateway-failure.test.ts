@@ -44,6 +44,8 @@ describe('gatewayFailureKind', () => {
   ]
 
   it.each(seen)('%s -> %s', (text, kind) => {
+    // Desktop's own copy says "Lancer" where the shared client and Electron main say "Hermes".
+    expect(gatewayFailureKind(new Error(text.replaceAll('Hermes', 'Lancer')))).toBe(kind)
     expect(gatewayFailureKind(new Error(text))).toBe(kind)
     expect(gatewayFailureKind(text)).toBe(kind)
   })

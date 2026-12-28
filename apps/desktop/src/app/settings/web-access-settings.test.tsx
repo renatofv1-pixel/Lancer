@@ -120,7 +120,7 @@ describe('WebAccessSettings', () => {
     renderPane({ ...SERVING, gateway: { ...SERVING.gateway, multi_account_sign_in: ['self-hosted'] } })
 
     expect(await screen.findByText(/Sign-in through self-hosted can let in more than one account/)).toBeTruthy()
-    const link = screen.getByRole('link', { name: /One owner per Hermes/ })
+    const link = screen.getByRole('link', { name: /One owner per Lancer/ })
     expect(link.getAttribute('href')).toContain('#one-owner-per-hermes')
   })
 

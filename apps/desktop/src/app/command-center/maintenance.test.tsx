@@ -181,7 +181,7 @@ describe('MaintenancePanel debug share', () => {
     await act(async () => void fireEvent.click(button('Debug share')))
     await act(async () => settleConfirm(true))
 
-    expect(await screen.findByText(/too old for private debug sharing\. Update Hermes/)).toBeTruthy()
+    expect(await screen.findByText(/too old for private debug sharing\. Update Lancer/)).toBeTruthy()
     expect(screen.queryByText(/requires explicit consent/)).toBeNull()
   })
 

@@ -327,7 +327,7 @@ describe('Transfer to Lancer Cloud', () => {
     renderPage()
     fireEvent.click(await screen.findByRole('button', { name: /Agent One/ }))
 
-    expect(await screen.findByText(/needs a Hermes update to receive agents side by side/)).toBeTruthy()
+    expect(await screen.findByText(/needs a Lancer update to receive agents side by side/)).toBeTruthy()
     expect(mocks.transferAgents).not.toHaveBeenCalled()
   })
 
