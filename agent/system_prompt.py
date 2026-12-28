@@ -658,6 +658,21 @@ def _identity_parts(agent: Any, ctx_len: Optional[int]) -> tuple[list[str], bool
     return ([_soul_content], True) if _soul_content else ([DEFAULT_AGENT_IDENTITY], False)
 
 
+# Someone is watching the turn live: without this, a long run of tool calls reads as a frozen agent. The text rides in
+# the same response as the calls, so it adds no round-trip and never trips the "describes without acting" guards.
+PROGRESS_UPDATES_GUIDANCE = (
+    "# Progress updates\n"
+    "The user is watching live. When a request needs tools, open with one short sentence in the user's language saying "
+    "what you are about to do, in the same response as the first tool call. On longer work add another only when "
+    "something changes for the user: a stage finished, an attempt failed and you are switching approach, or a step will "
+    "be slow. Say what you are doing in plain words, not tool names. Never spend a response on an update alone, and "
+    "skip updates for a quick lookup.\n"
+    "Work in as few round-trips as you can: put steps whose outcome you can predict in one call or script, then check "
+    "the result once, instead of one action and one check per call."
+)
+_LIVE_VIEW_PLATFORMS = frozenset({"desktop", "tui", "cli"})
+
+
 def _guidance_parts(agent: Any) -> list[str]:
     """Universal + tool-aware + model-gated guidance blocks, each gated by its config.yaml key."""
     parts: list[str] = []
@@ -677,6 +692,9 @@ def _guidance_parts(agent: Any) -> list[str]:
     from agent.oneshot_footprint import agent_is_oneshot
     if getattr(agent, "platform", None) != "cron" and not agent_is_oneshot(agent):
         parts.append(STEER_CHANNEL_NOTE)
+        # Chat platforms are left out: there each update is a separate message and notification.
+        if getattr(agent, "platform", None) in _LIVE_VIEW_PLATFORMS:
+            parts.append(PROGRESS_UPDATES_GUIDANCE)
     # agent.tool_use_enforcement / agent.execution_guidance: "auto" (default)
     # matches the hardcoded model lists; true/false force; a list gives custom
     # model-name substrings.  Execution guidance is an independent gate so

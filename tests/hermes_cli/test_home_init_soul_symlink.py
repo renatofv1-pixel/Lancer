@@ -43,3 +43,15 @@ def test_soul_symlink_to_customized_file_is_left_alone(tmp_path):
 
     assert soul.is_symlink()
     assert soul.read_text(encoding="utf-8") == "custom identity\n"
+
+
+def test_unedited_soul_that_banned_narration_is_upgraded_and_an_edited_one_kept(tmp_path):
+    from hermes_cli.config import _ensure_default_soul_md
+    from hermes_cli.default_soul import _NO_NARRATION_SOUL, DEFAULT_SOUL_MD
+
+    assert "no narrating tool calls" in _NO_NARRATION_SOUL
+    soul = tmp_path / "SOUL.md"
+    for before, after in ((_NO_NARRATION_SOUL, DEFAULT_SOUL_MD), (_NO_NARRATION_SOUL + " Mine.", _NO_NARRATION_SOUL + " Mine.")):
+        soul.write_text(before, encoding="utf-8")
+        _ensure_default_soul_md(tmp_path)
+        assert soul.read_text(encoding="utf-8") == after
