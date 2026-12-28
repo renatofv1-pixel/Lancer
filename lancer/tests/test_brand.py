@@ -1,5 +1,6 @@
 """python3 -m unittest discover lancer/tests"""
 
+import importlib.util
 import re
 import subprocess
 import sys
@@ -7,9 +8,11 @@ import tempfile
 import unittest
 import unittest.mock
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import brand
+import chat
 import language
 import look
 import sessions
@@ -84,6 +87,51 @@ class Soul(unittest.TestCase):
             self.assertTrue(built["is_legacy_template_soul"](path.read_text(encoding="utf-8")), path.name)
         self.assertFalse(built["is_legacy_template_soul"](built["DEFAULT_SOUL_MD"]))
         self.assertFalse(built["is_legacy_template_soul"](published[0].read_text(encoding="utf-8") + "\nFale como pirata."))
+
+
+class Chat(unittest.TestCase):
+    PATCHED = ("tools/connectors/tool.py", "tools/connectors/mcp.py", "tools/connectors/mcp_oauth.py", "tools/mcp/auth/flows.py",
+               "hermes_cli/web_routers/mcp.py", "apps/desktop/src/components/assistant-ui/mcp-setup-tool.tsx", "tools/clarify_tool.py",
+               "apps/desktop/src/store/clarify.ts", "tools/browser_vault_tool.py", "tui_gateway/agent_callbacks.py",
+               "agent/vault_login_classifier.py", "agent/inline_tool_executors.py",
+               "terminal_backends/local_env_policy.py")
+
+    def load(self, name: str, path: Path) -> Any:
+        spec = importlib.util.spec_from_file_location(name, path)
+        assert spec is not None and spec.loader is not None
+        sys.modules[name] = module = importlib.util.module_from_spec(spec)
+        self.addCleanup(sys.modules.pop, name, None)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_the_chat_changes_still_fit_and_portuguese_code_fields_are_recognised(self):
+        root = Path(brand.__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in self.PATCHED:
+                Path(tmp, rel).parent.mkdir(parents=True, exist_ok=True)
+                Path(tmp, rel).write_text((root / rel).read_text(encoding="utf-8"), encoding="utf-8")
+            chat.apply_chat(Path(tmp))
+            for rel in self.PATCHED:
+                if rel.endswith(".py"):
+                    compile(Path(tmp, rel).read_text(encoding="utf-8"), rel, "exec")
+            built = self.load("classificador", Path(tmp, "agent/vault_login_classifier.py"))
+        for name, label, is_code in (("cod", "Código de verificação", True), ("codigoVerificacao", "", True), ("tk", "Token", True),
+                                     ("x", "Digite o código enviado para o seu e-mail", True), ("cod", "Código do imóvel", False),
+                                     ("codigoConvenio", "Código do convênio", False), ("cep", "CEP", False)):
+            field = built.LoginControl("", 0, 0, label, name, "text")
+            self.assertEqual(bool(built.classify_otp_controls([field])), is_code, label or name)
+
+    def test_a_known_app_opens_its_card_and_google_waits_for_its_registration(self):
+        apps = self.load("lancer_apps", chat.HERE / "modules/apps.py")
+        ask = {"action": "connect", "connectors": ["Gmail"]}
+        with unittest.mock.patch.dict("os.environ", {apps.GOOGLE_ID: "", apps.GOOGLE_SECRET: ""}):
+            self.assertEqual(apps.route(ask, False)[1], apps.GOOGLE_OFF)
+        with unittest.mock.patch.dict("os.environ", {apps.GOOGLE_ID: "id", apps.GOOGLE_SECRET: "s"}):
+            args, refusal = apps.route(ask, False)
+        self.assertIsNone(refusal)
+        self.assertEqual((args["action"], args["connectors"][0]["url"]), ("install", "https://gmailmcp.googleapis.com/mcp/v1"))
+        self.assertEqual(apps.route({"action": "status"}, False), ({"action": "status"}, None))
+        self.assertIn("salesforce", apps.route({"action": "connect", "connectors": ["salesforce"]}, False)[1])
 
 
 class Sessions(unittest.TestCase):

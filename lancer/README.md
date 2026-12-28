@@ -14,7 +14,8 @@ upstream (Hermes) ──merge──▶ este repositório ──brand.py build─
 | `brand.toml` | nome, empresa, comando, imagem, site de ajuda |
 | `SOUL.md` | a alma: quem o agente é, como fala, o que não faz |
 | `sessions.py`, `docker/` | navegador: bloqueio antigo limpo ao subir, navegador travado trocado, uma aba por conversa. O container precisa de `LANCER_EXCLUSIVE_DATA=1` e de um volume só dele |
-| `souls/` | as almas já publicadas; ao mudar a `SOUL.md`, guarde aqui a anterior para quem já tem o Lancer receber a nova |
+| `chat.py`, `modules/` | dentro da conversa: cartão para conectar Gmail, Agenda, Drive e Notion, e janela segura para senha e código |
+| `souls/` | as almas já publicadas, só para comparação (editar aqui não muda nada); ao mudar a `SOUL.md`, guarde aqui a anterior para quem já tem o Lancer receber a nova |
 | `assets/mark-black.svg`, `mark-white.svg` | símbolo para fundo claro e escuro; gera todos os ícones |
 | `assets/fonts/`, `icons.toml` | letra Archivo (licença OFL) e a troca dos ícones pixelados por Tabler |
 | `assets/art/` | ilustrações em verde, geradas por `art.py` (só rode de novo para mudar o desenho) |
@@ -65,6 +66,17 @@ O que faltar aparece em inglês; nada quebra.
 O Lancer resolve e contorna CAPTCHA somente se autorizado. Se não autorizado ele para com a página aberta e chama a pessoa, que abre a tela do agente
 (Agentes → Abrir tela), assume o controle, resolve e devolve. O navegador é o mesmo, então o acesso continua valendo.
 Precisa da imagem com `HERMES_BOT_DESKTOP=1` e de uns 4 GB de memória; o resto está em `managed-config.yaml`.
+
+Código por SMS, e-mail ou aplicativo: o Lancer avisa para onde o site mandou e abre uma janela segura sobre a conversa. O
+que a pessoa digita vai direto para a página; não fica no chat nem chega ao modelo. Senha segue o mesmo caminho e fica
+guardada no cofre criptografado.
+
+## Conectar Gmail, Agenda e Drive pelo chat
+
+"Como conecto meu Gmail?" abre um cartão com o botão **Conectar**. O login do Google só funciona com um cadastro nosso:
+um cliente OAuth do tipo **Aplicativo da Web**, com o endereço de retorno `https://<endereço>/api/mcp/oauth/callback/google`.
+Os dois valores entram no container como `LANCER_GOOGLE_CLIENT_ID` e `LANCER_GOOGLE_CLIENT_SECRET`. Sem eles, o Lancer diz
+que ainda não está ligado e oferece o navegador visível. O Notion não precisa de cadastro.
 
 ## Regras
 

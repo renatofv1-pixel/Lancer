@@ -188,6 +188,32 @@ def apply_dashboard(out: Path) -> None:
     replace(out / "apps/desktop/index.html", ('<html lang="en"', '<html lang="pt-BR"'))
 
 
+CALLBACK = (
+    ('"You can close this tab and return to Lancer."', '"Pode fechar esta aba e voltar ao Lancer."'),
+    ('"You can close this tab and try again from Lancer."', '"Pode fechar esta aba e tentar de novo no Lancer."'),
+    ('"Return to Lancer for details and try again."', '"Volte ao Lancer para ver os detalhes e tentar de novo."'),
+    ('"Return to Lancer to confirm sign-in completed. You can close this tab."', '"Volte ao Lancer para ver se a conexão terminou. Pode fechar esta aba."'),
+    ('"Return to Lancer and start sign-in again."', '"Volte ao Lancer e comece a conexão de novo."'),
+    ('"This callback was invalid or already used."', '"Este link não vale mais ou já foi usado."'),
+    ('"Return to Lancer for details."', '"Volte ao Lancer para ver os detalhes."'),
+    ('"Sign-in canceled."', '"Conexão cancelada."'),
+    ('"Sign-in did not complete."', '"A conexão não terminou."'),
+    ('"Authorization received."', '"Autorização recebida."'),
+    ('"Authorization failed."', '"A autorização falhou."'),
+    ('"Sign-in link expired."', '"O link de conexão expirou."'),
+    ('"Sign-in link rejected."', '"O link de conexão foi recusado."'),
+    ('<html lang="en">', '<html lang="pt-BR">'),
+)
+
+
+def apply_callback_page(out: Path) -> None:
+    """A volta do login de um app; o que não couber aqui continua legível em inglês."""
+    for rel in ("hermes_cli/oauth_callback_page.py", "hermes_cli/web_routers/mcp.py"):
+        page = out / rel
+        text = page.read_text(encoding="utf-8")
+        replace(page, *(pair for pair in CALLBACK if pair[0] in text))
+
+
 def apply_login(out: Path) -> None:
     replace(out / "hermes_cli/dashboard_auth/login_page.py", *LOGIN)
 
@@ -198,6 +224,7 @@ def apply_language(out: Path, brand: dict, rebrand) -> None:
     apply_app(out, brand)
     apply_dashboard(out)
     apply_login(out)
+    apply_callback_page(out)
 
 
 def missing(out: Path) -> int:

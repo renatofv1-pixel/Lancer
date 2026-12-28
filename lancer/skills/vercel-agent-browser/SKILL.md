@@ -17,7 +17,7 @@ Use o CLI `agent-browser` pelo terminal. Ele tem dois modos:
 - **Visível (padrão):** navega na tela do agente. A pessoa acompanha ao vivo, pode assumir o controle, e os logins ficam salvos. A tela liga sozinha.
 - **Invisível:** acrescente `--invisible` em **todos** os comandos da tarefa. Roda por trás, sem tela e sem os logins salvos.
 
-Se a pessoa ainda não escolheu o modo, pergunte antes. **Não** execute `agent-browser install`, nem use `--cdp`, `--headed` ou `--executable-path`: o comando já cuida do navegador. Cada conversa tem a própria aba.
+Use sempre o visível, sem perguntar; o invisível só se a pessoa pedir. **Não** execute `agent-browser install`, nem use `--cdp`, `--headed` ou `--executable-path`: o comando já cuida do navegador. Cada conversa tem a própria aba.
 
 Se a resposta for `human_has_control`, a pessoa está usando a tela: pare e espere ela devolver o controle.
 
@@ -63,6 +63,21 @@ Se a resposta for `human_has_control`, a pessoa está usando a tela: pare e espe
   agent-browser get text @e1
   agent-browser screenshot "$TMPDIR/pagina.png"
   ```
+
+## Senha e código: sempre pela janela segura
+
+Com a página aberta no modo visível, use a ferramenta `browser_vault` (ela age na aba desta conversa):
+
+- `list` e `fill`: login já salvo. `save_login`: a pessoa digita usuário e senha uma vez, numa janela protegida.
+- `enter_code`: código de SMS, e-mail ou aplicativo. A pessoa digita na janela, e ele vai direto para a página.
+
+Não peça senha nem código na conversa. Se vier `no_code_field` e o campo existir, marque-o e chame `enter_code` de novo:
+
+```bash
+agent-browser click @e5 && agent-browser eval "document.activeElement.autocomplete='one-time-code'"
+```
+
+Depois tire um novo `snapshot -i` e confirme.
 
 ## Login, código e CAPTCHA
 

@@ -130,10 +130,15 @@ def main() -> int:
         return 4
     base = [REAL, "--cdp", str(port), "--session", session]
     runtime.touch_activity()
+    if command != "close":
+        # O cofre (senha e código) usa isto para achar a página desta conversa.
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        conversation = os.environ.get("HERMES_SESSION_ID") or "default"
+        (mark.parent / f"last-{hashlib.sha256(conversation.encode()).hexdigest()[:24]}").write_text(
+            f"{session}\n{os.environ.get('HOME', '')}\n{os.environ.get('XDG_RUNTIME_DIR', '')}")
     if command != "close" and known is None:
         # Primeira vez desta conversa neste navegador: aba própria, para não mexer na página de outra.
         subprocess.run([*base, "tab", "new"], capture_output=True, timeout=60, check=False)
-        mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(f"{port} {browser_id}")
     if command == "close" and mark.is_file():
         subprocess.run([*base, "tab", "close"], capture_output=True, timeout=60, check=False)

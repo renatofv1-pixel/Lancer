@@ -85,6 +85,7 @@ def apply_sessions(out: Path) -> None:
 def apply_visible(out: Path) -> None:
     """O agent-browser navega na tela do agente, e ela abre sozinha (a pessoa pode desligar no menu do agente)."""
     shutil.copy(HERE / "docker/agent-browser", out / "docker/agent-browser")
+    replace(out / "browser/desktop_profile.py", ('("--test-type", ', '("--test-type", "--accept-lang=pt-BR,pt", '))
     bots = out / "apps/desktop/src/plugins/hermes-bots"
     replace(bots / "screen-autoraise.ts",
             ("!botRosterMeta(bot, meta)?.screenAutoOpen ||", "botRosterMeta(bot, meta)?.screenAutoOpen === false ||"),

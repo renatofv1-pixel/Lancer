@@ -123,6 +123,9 @@
 'alt="Generated image"' = 'alt="Imagem gerada"'
 
 ["app/contrib/controller.tsx"]
+"title: 'Overview'" = "title: 'Visão geral'"
+"tabTitle: () => 'Overview'" = "tabTitle: () => 'Visão geral'"
+"tabTitleText: () => 'Overview'" = "tabTitleText: () => 'Visão geral'"
 "'Toggle layout edit mode'" = "'Editar a disposição da tela'"
 "'Reload desktop plugins'" = "'Recarregar plugins do app'"
 "'Reset layout'" = "'Restaurar a disposição da tela'"

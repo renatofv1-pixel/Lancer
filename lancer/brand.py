@@ -23,7 +23,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from language import apply_language, missing
-from look import add_css, apply_look
+from look import add_css, apply_look, replace
+from chat import apply_chat
 from sessions import apply_sessions
 
 HERE = Path(__file__).resolve().parent
@@ -144,6 +145,25 @@ def mark_path() -> str:
     if path is None:
         raise SystemExit("assets/mark-white.svg precisa de um <path d=...>")
     return path[1]
+
+
+def apply_callback_page(out: Path, brand: dict) -> None:
+    """Página que a pessoa vê ao voltar do login do Gmail e de outros apps."""
+    page, c = out / "hermes_cli/oauth_callback_page.py", brand["colors"]
+    replace(page,
+            ("    light_uri, dark_uri = _load_brand_data_uris()\n    if not light_uri and not dark_uri:\n        return \"\"\n",
+             "    return (\n        '<div class=\"hero\"><svg viewBox=\"943 943 3600 3600\" width=\"64\" height=\"64\" fill=\"currentColor\" aria-hidden=\"true\">'\n"
+             f"        '<path d=\"{mark_path()}\"/></svg></div>'\n    )\n\n\ndef _upstream_mark() -> str:\n"
+             "    light_uri, dark_uri = _load_brand_data_uris()\n    if not light_uri and not dark_uri:\n        return \"\"\n"),
+            ('        "<span>Nous Research</span>"\n', ""),
+            ("--accent: #0000f2;", f"--accent: {c['deep']};"), ("--accent: #8585ff;", f"--accent: {c['accent']};"),
+            ("--bg: #0f0f23;", f"--bg: {c['background']};"), ("--card: #161632;", "--card: #111C16;"),
+            ("--fg: #0b0b24;", f"--fg: {c['ink']};"), ("--muted: #565883;", "--muted: #4B5F54;"), ("--muted: #9ea0c7;", "--muted: #9DB3A6;"))
+    # As linhas e sombras do upstream são azuis.
+    text = page.read_text(encoding="utf-8")
+    for old, new in (("0, 0, 242", "11, 107, 55"), ("133, 133, 255", "124, 240, 168"), ("11, 11, 36", "6, 20, 12")):
+        text = text.replace(old, new)
+    page.write_text(text, encoding="utf-8")
 
 
 def apply_login(out: Path, brand: dict) -> None:
@@ -334,11 +354,13 @@ def build(out: Path) -> None:
     apply_skills(out)
     apply_terminal(out, brand, braille())
     apply_login(out, brand)
+    apply_callback_page(out, brand)
     apply_look(out, brand)
     apply_language(out, brand, rebrand_text)
     apply_hidden(out)
     apply_docker(out, brand)
     apply_sessions(out)
+    apply_chat(out)
     print(f"{brand['name']} montado em {out} ({changed} arquivos com texto trocado)")
 
 
