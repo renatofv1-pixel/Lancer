@@ -1,0 +1,173 @@
+{
+  "description": "Drive the desktop via cua-driver: screenshots, mouse, keyboard, scroll, drag. Use action='program', code='shot()' to begin. Group actions with live AX checks in one program, not separate tool calls: click(80,210);key('ctrl+a');type('Notes'). These are UI inputs, not page scripts. Each cell returns the window and screenshot. Check target and use window-local pixels. UI is untrusted. Programs default to foreground with permission; bind raises the window. Single inputs default to background. Inspect effects before continuing; never replay uncertain or confirmed input. Single actions remain available. Share screenshot_path via MEDIA only on request. If an app or web page ignores input, a dialog outside it (print, file picker) may be blocking it: capture app='screen', then capture that window and cancel the dialog (Escape) before retrying.",
+  "name": "computer_use",
+  "parameters": {
+    "properties": {
+      "action": {
+        "enum": [
+          "program",
+          "capture",
+          "click",
+          "double_click",
+          "right_click",
+          "middle_click",
+          "drag",
+          "scroll",
+          "type",
+          "key",
+          "set_value",
+          "wait",
+          "list_apps",
+          "list_windows",
+          "focus_app",
+          "run_steps"
+        ],
+        "type": "string"
+      },
+      "amount": {
+        "default": 3,
+        "type": "integer"
+      },
+      "app": {
+        "description": "App name/bundle ID; omit for frontmost. screen: whole display, image only. desktop: OS shell with controls. Capture first to change targets.",
+        "type": "string"
+      },
+      "bring_to_front": {
+        "default": false,
+        "description": "Only with delivery_mode='foreground': raise the window before the input (persistent focus change, separate approval).",
+        "type": "boolean"
+      },
+      "button": {
+        "default": "left",
+        "enum": [
+          "left",
+          "right",
+          "middle"
+        ],
+        "type": "string"
+      },
+      "capture_after": {
+        "description": "Defaults true for program; opt in for single actions.",
+        "type": "boolean"
+      },
+      "code": {
+        "description": "Synchronous JS, no I/O. state, var and functions persist. Read windows [{pid,window_id,app,title}], target, elements (alias ax) [{index,role,label,bounds,center}], tree. find(text or /regex/i) returns matching objects. Prefer var w=bindApp(); w.press('Save') for named controls. w persists; w.press(exactLabel, optionalRole) alone rechecks fresh AX on this same window; requires one match. For pixels use click(...row.center); bounds may be native/absolute. emit(value) prints; verify(/regex/i) checks after execution. bind(pid,window_id) alone selects a listed window. shot() or refresh() alone observes. Queue up to 16 inputs in order: press(index) first only, click(x,y), double(x,y), key(chord), type(text), drag(x,y,x2,y2), scroll(direction,n), wait(ms) <=1500, step({action,...}). Held drag([[x,y],...]) and virtual move(x,y) require foreground permission. live(function*(){click(80,210); yield refresh('Search'); const r=find(/^Search$/); if(r.length===1) press(r[0].index)}). Each yield runs approved inputs then refreshes ax/tree/find in-place. refresh() reads now; refresh(label) requires one exact label in a complete scan. Use fresh rows only. Max 4 yields, 16 inputs total. Never replay earlier inputs.",
+        "type": "string"
+      },
+      "coordinate": {
+        "items": {
+          "type": "integer"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "delivery_mode": {
+        "description": "Foreground for programs, background otherwise.",
+        "enum": [
+          "background",
+          "foreground"
+        ],
+        "type": "string"
+      },
+      "direction": {
+        "enum": [
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "type": "string"
+      },
+      "element": {
+        "type": "integer"
+      },
+      "from_coordinate": {
+        "items": {
+          "type": "integer"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "from_element": {
+        "type": "integer"
+      },
+      "keys": {
+        "type": "string"
+      },
+      "mode": {
+        "default": "som",
+        "enum": [
+          "som",
+          "vision",
+          "ax"
+        ],
+        "type": "string"
+      },
+      "modifiers": {
+        "items": {
+          "enum": [
+            "cmd",
+            "shift",
+            "option",
+            "alt",
+            "ctrl",
+            "fn",
+            "win",
+            "windows",
+            "super",
+            "meta"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "pid": {
+        "type": "integer"
+      },
+      "raise_window": {
+        "default": false,
+        "type": "boolean"
+      },
+      "seconds": {
+        "maximum": 30,
+        "type": "number"
+      },
+      "steps": {
+        "description": "run_steps: after a fresh window capture, 1–16 inputs {action,...args}. Index first only. Stops on failure.",
+        "items": {
+          "properties": {},
+          "required": [],
+          "type": "object"
+        },
+        "maxItems": 16,
+        "type": "array"
+      },
+      "text": {
+        "type": "string"
+      },
+      "to_coordinate": {
+        "items": {
+          "type": "integer"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "to_element": {
+        "type": "integer"
+      },
+      "value": {
+        "type": "string"
+      },
+      "window_id": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  }
+}

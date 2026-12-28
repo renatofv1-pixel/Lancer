@@ -16,7 +16,7 @@ Drive desktop apps using screenshots and UI controls.
 |---|---|
 | Source | Bundled (installed by default) |
 | Path | `skills/autonomous-ai-agents/computer-use` |
-| Version | `2.2.0` |
+| Version | `2.3.0` |
 | Author | Francesco Bonacci (f-trycua), Hermes Agent |
 | License | MIT |
 | Platforms | macos, windows, linux |
@@ -72,6 +72,16 @@ Keep the window, not its indices: `var w=bindApp()` persists; `w.press('Save')` 
 For UI-only work that forbids scripts, use `capture` then `run_steps` if listed. This sends a list of ordinary controls, not code. Keep one window per group. Set `capture_after:true` on every `run_steps` and individual input that needs verification, including the final save. Inspect the returned image instead of issuing another capture. Only capture separately for a new window, missing evidence, or unfinished loading. Group a known shortcut, replacement text and save together when no intermediate decision is needed. For direct interaction with the visible window, request foreground delivery with permission. A background-only request must stay in the background.
 
 Use 1–16 steps. Include only actions you can plan from the current screen. An element index is valid only as the first step. To switch windows, capture the intended window by app or listed PID and window ID. For a permitted foreground transfer, set `bring_to_front:true` with `delivery_mode:"foreground"` on a single input, never on `run_steps`. `raise_window` applies to `focus_app`, not `capture`. Read partial progress and verify before continuing. Do not send multiple entries in one `tool_call`.
+
+### When a page or app stops responding
+
+Browser screenshots show only the page. A print dialog, file picker or other native window on top is invisible there and swallows every click. When input has no effect:
+
+1. `computer_use(action="capture", app="screen")` to see the whole display.
+2. If a dialog is covering the app, capture its window and cancel it: `computer_use(action="key", keys="Escape", capture_after=true)`. Cancel only print, save and file dialogs. Permission, password and payment prompts go to the user.
+3. Confirm the dialog is gone, then retry the original step once.
+
+Say a page is stuck only after looking at the whole screen. To get a PDF of a web page, export it from the browser tool (CDP `Page.printToPDF`) so no print dialog opens.
 
 ## Pitfalls
 
