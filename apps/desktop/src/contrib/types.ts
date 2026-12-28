@@ -61,7 +61,7 @@ export interface PluginWorkspaceOptions {
   onClose?: () => void
   render: () => ReactNode
   /** `'tool-panel'` docks into the redesign's consolidated right-hand side panel beside Overview,
-   *  Files, Terminal, and Browser (Classic keeps a main workspace tab). */
+   *  Files, Terminal, and Browser. Classic splits it off the chat's right edge (a tab when compact). */
   surface?: 'tool-panel' | 'workspace'
   /** A leading icon for the pane's tab in the redesign's side panel (e.g. a Codicon), matching the
    *  built-in tools — whose hover ✕ swaps over that icon instead of covering the label. */

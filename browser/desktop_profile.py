@@ -81,8 +81,9 @@ def dock_launch() -> Optional[tuple[str, str]]:
 # Flags the agent's launch and the dock's icon share on the persistent profile. --test-type hides the
 # "Chrome for Testing is only for automated testing" and unsupported-flag (--no-sandbox as root) infobars
 # that would sit over the human's takeover view; the persistent profile's HTTP cache is capped (uncapped it
-# grows for months toward a hosted instance's 6 GB).
-SHARED_PROFILE_ARGS = ("--test-type", f"--disk-cache-size={DISK_CACHE_BYTES}")
+# grows for months toward a hosted instance's 6 GB). --start-maximized fills the screen: the persistent
+# profile saves its window size, so a window once left small would otherwise reopen small forever.
+SHARED_PROFILE_ARGS = ("--test-type", "--start-maximized", f"--disk-cache-size={DISK_CACHE_BYTES}")
 
 
 def dock_argv(exe: str, user_data_dir: str, *, sandbox_bypass: Optional[bool] = None) -> list[str]:

@@ -149,6 +149,11 @@ Every agent's computer is one click away in three places of Hermes Desktop:
   sits under each agent's header, so an agent's screen is reachable from
   its conversations too.
 
+The Screen opens **beside the chat**, so you can message the agent while you
+watch it work: in the right-hand tool panel, or, in the classic layout, in its own
+column to the right of the conversation. Drag the divider to resize it. On a
+phone-width window it is a tab instead.
+
 1. Open the Screen with any of the entries above.
    The screen is **off by default** and nothing starts it for you: click
    **Start screen** in the pane, run `hermes computer-use screen start` on the
@@ -195,6 +200,8 @@ Click Browser during a takeover and you
 are in the agent's own windows and cookie jar; what you sign in to is what the agent
 uses afterwards and in every later session, until the site expires the login.
 Set `browser.headed: true` so the agent's own browsing is visible on the screen too.
+The browser starts maximized, so it fills the screen; one that was already
+running keeps its window size until it is restarted.
 
 The dock is seeded **once**, the first time the screen starts for an agent.
 The guard is the panel layout file
