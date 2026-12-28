@@ -30,7 +30,7 @@ describe('isVoiceStopCommand', () => {
   })
 
   it('matches stop commands addressed to Lancer', () => {
-    for (const phrase of ['hermes stop', 'hey hermes stop', 'hey hermes, stop', 'ok stop', 'okay stop']) {
+    for (const phrase of ['lancer stop', 'hey lancer, stop', 'hermes stop', 'hey hermes stop', 'hey hermes, stop', 'ok stop', 'okay stop']) {
       expect(isVoiceStopCommand(phrase, { mode: 'default' })).toBe(true)
     }
   })

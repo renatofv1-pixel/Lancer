@@ -152,7 +152,7 @@ describe('a membership write its machine dropped after the read', () => {
       }
     }
 
-    await expect(room.members.setGroupMembership(homelab, 'Core', false)).rejects.toThrow(/Homelab Hermes/)
+    await expect(room.members.setGroupMembership(homelab, 'Core', false)).rejects.toThrow(/Homelab Lancer/)
 
     expect(machine.groups).toEqual(['Core'])
     expect(seatedKeys(room)).toEqual(['homelab::default', 'local::programmer', 'local::reviewer'])
@@ -202,7 +202,7 @@ describe('overlapping edits of one bot', () => {
     expect(reads).toBe(1)
     held.fail?.(transportClosed())
 
-    await expect(joinA).rejects.toThrow(/Homelab Hermes/)
+    await expect(joinA).rejects.toThrow(/Homelab Lancer/)
     await expect(joinB).resolves.toBeUndefined()
 
     expect(machine.groups).toEqual(['B'])

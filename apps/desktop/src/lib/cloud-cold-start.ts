@@ -12,6 +12,7 @@ import { isTimeoutError } from '@/lib/with-timeout'
  */
 const COLD_START_MARKERS = [
   'Timed out connecting to Lancer backend',
+  'Timed out connecting to Hermes backend',
   'Timed out reconnecting to Lancer backend',
   'Timed out re-minting the gateway WebSocket URL',
   'the connection timed out or the host could not be resolved',
@@ -39,8 +40,8 @@ export function isCloudColdStart(error: unknown): boolean {
  * hiccup. An allowlist, so a new waiting state can never read as broken.
  */
 const REAL_FAILURES = [
-  /This Hermes Cloud machine is [a-z]+\. Start it in Hermes Cloud, then try again\./,
-  /You no longer have access to this Hermes Cloud agent\.[^\n]*/
+  /This (?:Hermes|Lancer) Cloud machine is [a-z]+\. Start it in (?:Hermes|Lancer) Cloud, then try again\./,
+  /You no longer have access to this (?:Hermes|Lancer) Cloud agent\.[^\n]*/
 ] as const
 
 export function cloudRealFailureReason(error: unknown): null | string {

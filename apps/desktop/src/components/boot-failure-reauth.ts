@@ -84,16 +84,16 @@ export function shouldApplyPostBootProgressError(error: string | null | undefine
 // relay's 4513/4514 close (which carries the host gateway's reason) or the mint failed. They name the
 // gateway, so no SSH reachability or generic SSH sentence may replace them.
 const GATEWAY_SOCKET_FAILURES = [
-  'hermes gateway protocol readiness',
-  'hermes gateway connection closed',
-  'hermes gateway is not connected',
-  'hermes gateway request timed out',
-  'could not connect to hermes gateway',
+  'lancer gateway protocol readiness',
+  'lancer gateway connection closed',
+  'lancer gateway is not connected',
+  'lancer gateway request timed out',
+  'could not connect to lancer gateway',
   'minting the gateway websocket url'
 ] as const
 
 function isGatewaySocketFailure(raw: string): boolean {
-  const text = raw.toLowerCase()
+  const text = raw.toLowerCase().replaceAll('hermes gateway', 'lancer gateway')
 
   return GATEWAY_SOCKET_FAILURES.some(phrase => text.includes(phrase))
 }

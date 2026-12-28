@@ -37,27 +37,28 @@ export class GatewayTransportError extends Error {
 /** The channel's reply-deadline text. */
 export const requestTimedOutText = (seconds: number, method: string) => `request timed out after ${seconds}s: ${method}`
 
+// Lancer Desktop words these "Lancer …"; the shared client, Electron main and older builds "Hermes …".
 // First match wins. A stalled socket's text quotes its probe's own timeout, so the dead-socket rows come
 // before the reply deadline; a dial that closed before readiness never opened, so it is `unreachable`.
 const TEXT_KINDS: ReadonlyArray<readonly [RegExp, GatewayFailureKind]> = [
   [/\bWebSocket heartbeat acknowledgement timed out\b/, 'disconnected'],
   [/\bWebSocket stalled: liveness probe failed\b/, 'disconnected'],
   [/\brequest timed out after \d+s: [\w./-]+/, 'no_reply'],
-  [/\bHermes gateway request timed out\b/, 'no_reply'],
-  [/\bHermes gateway connection changed; reopen the session\b/, 'connection_changed'],
+  [/\b(?:Hermes|Lancer) gateway request timed out\b/, 'no_reply'],
+  [/\b(?:Hermes|Lancer) gateway connection changed; reopen the session\b/, 'connection_changed'],
   [/\bgateway attach url changed\b/, 'connection_changed'],
   [/^gateway restarting\b/, 'restarting'],
-  [/\bTimed out connecting to Hermes backend\b/, 'unreachable'],
-  [/\bCould not connect to Hermes gateway\b/, 'unreachable'],
+  [/\bTimed out connecting to (?:Hermes|Lancer) backend\b/, 'unreachable'],
+  [/\bCould not connect to (?:Hermes|Lancer) gateway\b/, 'unreachable'],
   [/\bconnection closed before protocol readiness\b/, 'unreachable'],
   [/\bprotocol readiness timed out\b/, 'unreachable'],
   [/^gateway websocket (?:unavailable|connection failed|startup failed)\b/, 'unreachable'],
   [/^gateway websocket closed \(\d+\) during connect\b/, 'unreachable'],
   [/^WebSocket connection failed\b/, 'unreachable'],
   [/^gateway not (?:connected|running)\b/, 'not_connected'],
-  [/\bHermes gateway is not connected\b/, 'not_connected'],
+  [/\b(?:Hermes|Lancer) gateway is not connected\b/, 'not_connected'],
   [/^socket is not open$/, 'not_connected'],
-  [/\bHermes gateway connection closed\b/, 'disconnected'],
+  [/\b(?:Hermes|Lancer) gateway connection closed\b/, 'disconnected'],
   [/^gateway (?:websocket closed|exited|closed)\b/, 'disconnected'],
   [/^WebSocket closed\b/, 'disconnected']
 ]

@@ -113,6 +113,7 @@ export function SearchField({
       {leadingContent}
       <input
         aria-label={ariaLabel ?? placeholder}
+        autoComplete="off"
         className={cn(
           // `field-sizing: content` sizes the input to its placeholder/typed
           // text, so a width-less caller's row stays compact; `flex-1` +
@@ -127,7 +128,6 @@ export function SearchField({
           boxed && 'h-auto w-full flex-1 text-sm leading-5 [field-sizing:initial]',
           inputClassName
         )}
-        autoComplete="off"
         data-1p-ignore="true"
         data-lpignore="true"
         name="hermes-search"
