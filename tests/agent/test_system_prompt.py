@@ -251,6 +251,15 @@ class TestSteerChannelNote:
             stable = _stable_prompt(_make_agent(valid_tool_names=["read_file"], platform=platform))
             assert "STEER" in stable, platform
 
+    def test_only_live_views_are_told_to_announce_progress(self, monkeypatch):
+        """On a chat platform each update is a separate message; cron and subagents have no reader."""
+        from agent import system_prompt
+
+        monkeypatch.setattr(system_prompt, "PROGRESS_UPDATES_GUIDANCE", "ANNOUNCE")
+        told = {platform: "ANNOUNCE" in _stable_prompt(_make_agent(valid_tool_names=["read_file"], platform=platform))
+                for platform in ("desktop", "tui", "cli", "telegram", "subagent", "cron")}
+        assert [p for p, on in told.items() if on] == ["desktop", "tui", "cli"]
+
 
 def _init_code_repo(path):
     """A git repo that actually holds code — the coding posture requires a source

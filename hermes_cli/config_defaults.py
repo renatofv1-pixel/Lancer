@@ -1947,7 +1947,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
             # event-triggered built-ins; an explicit list replaces it wholesale and [] keeps every
             # tool eager. The runtime fallback in tools/deferral.py derives from this value.
             "defer": [
-                "computer_use", "session_search", "image_generate",
+                "session_search", "image_generate",  # never computer_use: hidden, models deny having desktop control
                 "todo_list", "process_manage", "cronjob_manage", "browser_vault", "text_to_speech",
                 # Desktop GUI surface (desktop_ui, project and catalog toolsets)
                 "drive_preview", "gui_tour", "desktop_preview", "annotate_preview", "manage_catalog",
@@ -2646,7 +2646,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # Extra ports detection probes for an external llama-server (besides 8080).
         "detect_ports": [],
     },
-    "_config_version": 61,  # Config schema version - bump this when adding new required fields
+    "_config_version": 62,  # Config schema version - bump this when adding new required fields
 }
 
 

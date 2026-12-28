@@ -47,6 +47,11 @@ class StripSoulProtocol:
 
 
 @dataclass(frozen=True, slots=True)
+class StripSoulNarrationBan:
+    quiet: bool = False
+
+
+@dataclass(frozen=True, slots=True)
 class RemoveEnvIfEquals:
     name: str
     value: str
@@ -54,7 +59,7 @@ class RemoveEnvIfEquals:
     quiet: bool = False
 
 
-MigrationEffect = PrintNotice | ClearEnv | MakeDir | StripSoulProtocol | RemoveEnvIfEquals
+MigrationEffect = PrintNotice | ClearEnv | MakeDir | StripSoulProtocol | StripSoulNarrationBan | RemoveEnvIfEquals
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,6 +149,37 @@ def _apply_strip_soul_protocol(effect: StripSoulProtocol, results: dict[str, Any
             )
 
 
+# The clause older seeds put in SOUL.md, however the file wraps it, with the separator before it.
+_NARRATION_BAN = re.compile(r"(?:,\s*)?\bno\s+narrating\s+tool\s+calls\s+the\s+user\s+can\s+see")
+
+
+def _apply_strip_soul_narration_ban(effect: StripSoulNarrationBan, results: dict[str, Any]) -> None:
+    from bots.roster_probe import _hermes_root, _roster
+    from hermes_cli.default_soul import is_legacy_template_soul
+    from hermes_constants import get_hermes_home
+
+    cleaned: list[str] = []
+    for name, profile_dir in _roster(_hermes_root(get_hermes_home())):
+        soul = profile_dir / "SOUL.md"
+        try:
+            # Bytes, so the user's own line endings and BOM survive.
+            text = soul.read_bytes().decode("utf-8") if soul.is_file() else ""
+            stripped = _NARRATION_BAN.sub("", text)
+            # An unedited seed is replaced whole at home init; trimming it here would make it look edited.
+            if stripped == text or is_legacy_template_soul(text):
+                continue
+            soul.write_bytes(stripped.encode("utf-8"))
+            cleaned.append(name)
+        except (OSError, UnicodeDecodeError):
+            continue
+    if cleaned:
+        joined = ", ".join(cleaned)
+        results.setdefault("config_added", []).append(f"removed the ban on progress updates from SOUL.md ({joined})")
+        if not effect.quiet:
+            builtins.print(f"  ✓ Removed 'no narrating tool calls the user can see' from SOUL.md ({joined}) — "
+                           "the agent now says what it is about to do.")
+
+
 def _apply_remove_env_if_equals(effect: RemoveEnvIfEquals) -> None:
     cfg = _cfg()
     # The file it edits, not the reader's whole-snapshot answer.
@@ -164,6 +200,8 @@ def apply_migration_effect(effect: QueuedEffect, results: dict[str, Any]) -> Non
         _apply_make_dir(target, results)
     elif isinstance(target, StripSoulProtocol):
         _apply_strip_soul_protocol(target, results)
+    elif isinstance(target, StripSoulNarrationBan):
+        _apply_strip_soul_narration_ban(target, results)
     elif isinstance(target, RemoveEnvIfEquals):
         _apply_remove_env_if_equals(target)
     else:
@@ -759,6 +797,13 @@ def _migrate_to_41(config: dict[str, Any], results: dict[str, Any], quiet: bool)
     _defer(StripSoulProtocol(quiet=quiet))
 
 
+def _migrate_to_62(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
+    # 61 → 62: customized SOUL.md files keep the old seed's narration ban, which silences progress updates.
+    if not _local_files_allowed():
+        return  # SOUL.md files only, across the whole roster
+    _defer(StripSoulNarrationBan(quiet=quiet))
+
+
 def _migrate_to_45(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
     # 44 → 45: append `connections` to every saved `platform_toolsets` list that predates it
     # (an explicit list treats absence as unchecked). Skipped when `known_builtin_toolsets`
@@ -1285,6 +1330,8 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
     (60, functools.partial(_rewrite_stale_defaults, section="lsp", rows=_LSP_DEFAULTS)),
     # 60 → 61: a saved GPT-Live default model follows the credential's default (see _migrate_to_61).
     (61, _migrate_to_61),
+    # 61 → 62: the old seed's narration ban leaves customized SOUL.md files (see _migrate_to_62).
+    (62, _migrate_to_62),
 )
 
 #: Steps triggered by a legacy key or identifier (a renamed or retired key, a removed plugin or
@@ -1298,8 +1345,9 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
 #: provenance the config stamp says nothing about. v56 is in: a retired model id is dead whoever
 #: wrote it. v58 is in: an unset voice_chat_mode in an existing file was chained voice, and keeping
 #: it is the side that never starts billing a live engine (fresh installs are stamped 58 already).
+#: v62 is in: it matches the exact clause only Hermes's own seed wrote.
 #: v60 resets LSP once even on unstamped installs with the previous defaults written out.
-LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51, 52, 56, 58, 60})
+LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51, 52, 56, 58, 60, 62})
 
 #: Legacy-key steps that run on every migration pass whatever the stamp says, because a stamp at
 #: or past their version does not prove they ran: unreleased builds of the gateway-runtime branch

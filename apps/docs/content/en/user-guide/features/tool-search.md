@@ -19,10 +19,10 @@ model loads each specific tool's schema on demand.
 :::info[Built-in tools and explicit deferral]
 Hermes keeps its working-set core tools (`terminal`, `read_file`, `write_file`,
 `patch`, `search_files`, `memory`, `browser_exec`, `web_search`,
-`web_extract`, `clarify`, `execute_code`, `delegate_task` and the like) loaded
+`web_extract`, `computer_use`, `clarify`, `execute_code`, `delegate_task` and the like) loaded
 directly by default. Cold, event-triggered built-ins are deferred when they are
 named in `tools.tool_search.defer`; the shipped curated list defers
-`computer_use`, `session_search`, `image_generate`, `todo_list`,
+`session_search`, `image_generate`, `todo_list`,
 `process_manage`, `cronjob_manage`, `browser_vault`, `text_to_speech`,
 `manage_catalog` and the desktop-app helpers. MCP and non-core plugin tools remain eligible automatically.
 An explicit `defer` list replaces the curated list, and `defer: []` keeps every
@@ -115,7 +115,6 @@ tools:
     listing: auto       # embed a grouped name+description catalog manifest
     listing_max_tokens: 4000
     defer:              # replace the curated default; [] keeps every tool eager
-      - computer_use
       - session_search
       - image_generate
       - todo_list

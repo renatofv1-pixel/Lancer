@@ -668,3 +668,13 @@ class TestNamesARunningReleaseImports:
 
         defined = {module: getattr(module, name, None) for module in (calls, results, schemas, toolsets)}
         assert getattr(model_tools, name) in [value for value in defined.values() if value is not None], release_caller
+
+
+@pytest.mark.parametrize("has_desktop", [True, False])
+def test_browser_exec_points_at_the_desktop_only_when_the_session_has_it(has_desktop):
+    """A page screenshot cannot show a native dialog; the way out is named only where it can be called."""
+    from tools.schemas import _apply_dynamic_schemas
+    names = ["browser_exec", "terminal", *(["computer_use"] if has_desktop else [])]
+    defs = [{"type": "function", "function": {"name": n, "description": "", "parameters": {}}} for n in names]
+    browser = next(d for d in _apply_dynamic_schemas(defs) if d["function"]["name"] == "browser_exec")
+    assert ("computer_use" in browser["function"]["description"]) is has_desktop

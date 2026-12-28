@@ -225,6 +225,16 @@ def _rewrite_browser_exec_vision(td: dict[str, Any], available: set) -> Optional
     return _fn_def({**fn, "description": desc.replace(SCREENSHOTS_DETACHED, SCREENSHOTS_DETACHED + hint, 1)})
 
 
+def _rewrite_browser_exec_desktop(td: dict[str, Any], available: set) -> Optional[dict[str, Any]]:
+    """Name the way out of a dialog the page screenshot cannot show, only when the session can see the desktop."""
+    if "computer_use" not in available:
+        return td
+    fn = td["function"]
+    return _fn_def({**fn, "description": fn.get("description", "") + (
+        " If clicks stop having any effect, look at the whole screen with computer_use (action=capture, app=screen) "
+        "and cancel any dialog covering the page before retrying or reporting the page as stuck.")})
+
+
 def _rewrite_terminal(td: dict[str, Any], available: set) -> Optional[dict[str, Any]]:
     """Steer file work to the file tools only when the session has all of them, and name
     execute_code only when it is present (a terminal-only session keeps the shell as its file route)."""
@@ -316,7 +326,8 @@ _DYNAMIC_SCHEMA_REWRITERS = {
     "discord": _discord_rewriter("get_dynamic_schema_core"),
     "discord_admin": _discord_rewriter("get_dynamic_schema_admin"),
     "browser_cdp": _rewrite_browser_cdp,
-    "browser_exec": _compose_rewriters(_rewrite_browser_exec, _rewrite_browser_exec_vision, _rewrite_input_tool_for_vault),
+    "browser_exec": _compose_rewriters(_rewrite_browser_exec, _rewrite_browser_exec_vision,
+                                       _rewrite_browser_exec_desktop, _rewrite_input_tool_for_vault),
     "browser_vault": _rewrite_browser_vault,
     "drive_preview": _rewrite_input_tool_for_vault,
     "delegate_task": _rewrite_delegate_task,

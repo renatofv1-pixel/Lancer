@@ -162,9 +162,8 @@ class TestClassification:
         assert assembled.activated
         assert mcp_name not in names
         assert BRIDGE_TOOL_NAMES <= names
-        assert {"terminal", "memory"} <= names
-        # computer_use IS in the curated defer set → behind the bridge.
-        assert "computer_use" not in names
+        # computer_use stays direct: behind the bridge, models deny having desktop control.
+        assert {"terminal", "memory", "computer_use"} <= names
 
 
 

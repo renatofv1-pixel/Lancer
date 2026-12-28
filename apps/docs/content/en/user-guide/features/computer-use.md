@@ -61,8 +61,10 @@ Program inputs use the foreground by default, so they can move focus or the
 pointer. Binding a window requests permission to raise it. Regular chats keep
 both individual actions (background first) and the notebook. An explicit
 background request stays in the background; Hermes never escalates it silently.
-You don't need a special launch flag. In a regular chat, Hermes loads the
-computer-use tool on demand and can use the same notebook alongside other tools.
+You don't need a special launch flag. In a regular chat the computer-use tool is
+loaded directly and can use the same notebook alongside other tools. To save its
+schema tokens in chats that never touch the desktop, add `computer_use` to
+`tools.tool_search.defer`.
 Local sessions with notebook support skip the driver's window-change wait after
 each input, including individual inputs. Check the fresh observation after each
 cell and allow for loading screens. Connected devices and the shared macOS

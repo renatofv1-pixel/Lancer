@@ -155,6 +155,12 @@ _PROPERTIES: dict[str, Any] = {
     },
 }
 
+# In both descriptions: page-level screenshots never show a dialog outside the page, so the page just looks frozen.
+_BLOCKED_INPUT_HINT = (
+    " If an app or web page ignores input, a dialog outside it (print, file picker) may be blocking it: capture "
+    "app='screen', then capture that window and cancel the dialog (Escape) before retrying."
+)
+
 COMPUTER_USE_SCHEMA: dict[str, Any] = {
     "name": "computer_use",
     "description": (
@@ -169,6 +175,7 @@ COMPUTER_USE_SCHEMA: dict[str, Any] = {
         "index; re-capture after state-changing actions (or pass capture_after=true). Image "
         "captures include a shareable `screenshot_path`; deliver it via the platform's MEDIA "
         "syntax when the user asks to see it — not for captures used only for control."
+        + _BLOCKED_INPUT_HINT
     ),
     "parameters": {"type": "object", "properties": _PROPERTIES, "required": ["action"]},
 }
@@ -213,7 +220,7 @@ def program_schema() -> dict[str, Any]:
             compact[name] = {k: v for k, v in field.items() if k != "description" or name in {"app", "steps", "bring_to_front"}}
     return {
         "description": (
-            # The first sentence is also the deferred listing in unrelated chats.
+            # The first sentence is also the listing entry when a config defers this tool.
             "Drive the desktop via cua-driver: screenshots, mouse, keyboard, scroll, drag. "
             "Use action='program', code='shot()' to begin. Group actions with live AX checks in one program, "
             "not separate tool calls: click(80,210);key('ctrl+a');type('Notes'). These are UI inputs, not page scripts. "
@@ -221,6 +228,7 @@ def program_schema() -> dict[str, Any]:
             "Programs default to foreground with permission; bind raises the window. Single inputs default to background. "
             "Inspect effects before continuing; never replay uncertain or confirmed input. "
             "Single actions remain available. Share screenshot_path via MEDIA only on request."
+            + _BLOCKED_INPUT_HINT
         ),
         "parameters": {**COMPUTER_USE_SCHEMA["parameters"], "properties": compact},
     }
