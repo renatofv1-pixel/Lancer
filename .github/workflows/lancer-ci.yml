@@ -56,11 +56,12 @@ jobs:
           extras: '["all", "anthropic", "bedrock", "mistral", "fal", "modal", "daytona", "vercel", "parallel-web", "keychain"]'
           test-environment: 'true'
           prune-python-cache: true
+      # HERMES_TEST_POOLED stays off: with 30 files in one process, a background thread left
+      # by one file held the config lock and hung the batch until its timeout.
       - name: Run tests
         env:
           HERMES_TEST_SLICE: ${{ matrix.slice }}/${{ strategy.job-total }}
           HERMES_TEST_FORKSERVER: "1"
-          HERMES_TEST_POOLED: "1"
           HERMES_TEST_FILE_TIMEOUT: 600
         run: >-
           just test tests/agent tests/bots tests/browser tests/ci tests/computer_use
