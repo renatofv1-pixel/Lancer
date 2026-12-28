@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" shape-rendering="geometricPrecision">
+  <!-- Lancer "Grafismo" (assets/brand/BRAND.md): flat 45-degree bands rising to the right, with 1-2px steel lines. -->
+  <path fill="#3b5584" d="M40 320h14L374 0h-14z"/>
+  <path stroke="#3b5584" stroke-width="1.5" d="M74 320 394 0"/>
+  <path fill="#182d57" d="M92 320h40L452 0h-40z"/>
+  <path stroke="#3b5584" stroke-width="1.5" d="M144 320 464 0"/>
+  <path fill="#0b1b3a" d="M156 320h64L540 0h-64z"/>
+  <path fill="#3b5584" d="M232 320h36L588 0h-36z"/>
+  <path stroke="#3b5584" stroke-width="1.5" d="M282 320 602 0"/>
+  <path fill="#061024" d="M294 320h82L696 0h-82z"/>
+  <path stroke="#3b5584" stroke-width="1.5" d="M390 320 710 0"/>
+  <path fill="#182d57" d="M404 320h76V244z"/>
+</svg>

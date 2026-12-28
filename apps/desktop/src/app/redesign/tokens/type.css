@@ -1,7 +1,45 @@
-/* Type (LANGUAGE §2). Figma sets Rules Compressed and Aeonik Fono Pro (trial-licensed); the redesign
-   ships the bundled SIL OFL stand-ins: Oswald for display, Mona Sans for everything else (licence texts:
+/* Type (LANGUAGE §2, assets/brand/BRAND.md): Cinzel for display headings and the wordmark, Inter for
+   everything else, JetBrains Mono for eyebrows, code and metadata. All bundled SIL OFL (licence texts:
    public/licenses/fonts/, copied into dist/). Sizes are rem, so the user's text-size preference scales
-   them; each size belongs to one role. */
+   them; each size belongs to one role. Cinzel and Inter are Latin / Latin-ext subsets: other scripts
+   fall through to --dt-font-sans. */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../../../fonts/cinzel-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../../../fonts/cinzel-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../../fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The previous faces, still named by skins and first-paint styles. */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -23,9 +61,9 @@
   /* A font the person chose in Appearance (`--dt-font-chosen`, themes/context.tsx) leads both faces:
      it is there for readability, so it is not left to the theme's stack behind the brand's. */
   /* H1, panel, dialog and drawer titles, the wordmark. */
-  --portal-font-display: var(--dt-font-chosen, 'Oswald'), var(--dt-font-sans);
+  --portal-font-display: var(--dt-font-chosen, 'Cinzel'), var(--dt-font-sans);
   /* Every other line of UI. */
-  --portal-font-body: var(--dt-font-chosen, 'Mona Sans'), var(--dt-font-sans);
+  --portal-font-body: var(--dt-font-chosen, 'Inter'), var(--dt-font-sans);
   /* Raw data only: code, paths, ids, slugs and backend output, where columns and glyph shapes carry
      meaning. The theme's mono, the bundled JetBrains Mono standing in for Aeonik Fono. */
   --portal-font-mono: var(--dt-font-mono);
@@ -34,18 +72,18 @@
      so a chosen font leads it too; without one it is the mono face Figma draws. */
   --portal-font-signal: var(--dt-font-chosen, var(--dt-font-mono)), var(--dt-font-mono);
 
-  /* The loading screen's headline (HADESK-464): Oswald Regular, 34px at a wide window, down to 30
-     at a narrow one, on the display tracking step. */
-  --portal-type-loading-headline-size: clamp(30px, 3.2vw, 34px);
-  --portal-tracking-loading-headline: -1px;
+  /* The loading screen's headline (HADESK-464): Cinzel, 30px at a wide window, down to 26 at a narrow
+     one, on the display tracking step. */
+  --portal-type-loading-headline-size: clamp(26px, 2.8vw, 30px);
+  --portal-tracking-loading-headline: 0.02em;
   /* Page H1, agent name (1036:7378). */
-  --portal-type-display-xl-size: 2.5rem;
+  --portal-type-display-xl-size: 2rem;
   /* Panel title, sub-page H2, dialog and drawer title (1036:7476, 1038:7797). */
-  --portal-type-display-lg-size: 1.875rem;
-  /* Messaging platform drawer title (HADESK-411, Figma 2937:10668: Oswald Light 36/44). */
-  --portal-type-display-md-size: 2.25rem;
-  /* Global nav brand mark (HADESK-265 / Figma 2659:20401: Oswald Light 20/24, -1%). */
-  --portal-type-display-sm-size: 1.25rem;
+  --portal-type-display-lg-size: 1.5rem;
+  /* Messaging platform drawer title (HADESK-411, Figma 2937:10668). */
+  --portal-type-display-md-size: 1.75rem;
+  /* Global nav brand mark (HADESK-265 / Figma 2659:20401). */
+  --portal-type-display-sm-size: 1.125rem;
   /* Section heading, stat value (1036:7481). */
   --portal-type-section-size: 0.875rem;
   /* Row label, button, tab, input value (label 500, body 400); a dialog's body, its field labels and
@@ -58,9 +96,9 @@
   --portal-type-meta-size: 0.75rem;
   /* Nav counts, tags, the "You" label (1036:7434). */
   --portal-type-micro-size: 0.75rem;
-  /* The notifications tray's title and card title (HADESK-1076): Oswald Regular 28/32 over Mona
-     Sans 16/22. The rest of the tray rides the 14px body and 12px meta steps. */
-  --portal-type-tray-title-size: 1.75rem;
+  /* The notifications tray's title and card title (HADESK-1076): Cinzel over Inter 16/22. The rest of
+     the tray rides the 14px body and 12px meta steps. */
+  --portal-type-tray-title-size: 1.375rem;
   --portal-type-tray-card-title-size: 1rem;
   /* Keycaps (1038:7401): one step under micro, so ⌘ N sits inside its 20px cap. */
   --portal-type-keycap-size: 0.6875rem;
@@ -77,9 +115,9 @@
      focused field under 16px (px, not rem: the zoom rule reads CSS pixels). */
   --portal-type-field-touch-min: 16px;
 
-  /* Global Settings (16292:16447): the H1 at Figma's display tracking (Oswald ExtraLight); row labels
-     in the 14px body; descriptions in Mona Sans (the mono face is for raw data only). */
-  --portal-settings-h1-line: 3rem;
+  /* Global Settings (16292:16447): the H1 on the display tracking; row labels in the 14px body;
+     descriptions in Inter (the mono face is for raw data only). */
+  --portal-settings-h1-line: 2.5rem;
   --portal-settings-h1-tracking: var(--portal-tracking-title);
   --portal-settings-row-label-size: 0.875rem;
   --portal-settings-row-label-line: 1.4;
@@ -87,22 +125,21 @@
   --portal-settings-section-line: 1.25rem;
   --portal-settings-meta-font: var(--portal-font-body);
 
-  /* Weights (HADESK-332): Oswald display headers stay Regular 400; Mona Sans shifts up one step
-     (400 -> 500, 500 -> 600, 600/700 unchanged) for legibility on dark surfaces. */
-  --portal-weight-display: 400;
-  --portal-weight-light: 300;
-  --portal-weight-regular: 500;
-  --portal-weight-medium: 600;
+  /* Weights: Cinzel display headers are SemiBold (BRAND.md: 600-700); Inter runs 400 / 500 / 600. */
+  --portal-weight-display: 600;
+  --portal-weight-light: 400;
+  --portal-weight-regular: 400;
+  --portal-weight-medium: 500;
   --portal-weight-semibold: 600;
-  --font-weight-normal: 500;
-  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
 
-  /* Tracking per role: display headers take -1px (HADESK-332), small UI opens up,
-     captions and chips open most. */
-  --portal-tracking-title: -1px;
-  --portal-tracking-overview: -1px;
-  --portal-tracking-display: -1px;
+  /* Tracking per role: Cinzel's capitals take a little air, small UI opens up, captions and chips open
+     most. */
+  --portal-tracking-title: 0.02em;
+  --portal-tracking-overview: 0.02em;
+  --portal-tracking-display: 0.02em;
   --portal-tracking-ui: 0.01em;
   --portal-tracking-chip: 0.04em;
-  --portal-tracking-caption: 0.06em;
+  --portal-tracking-caption: 0.08em;
 }

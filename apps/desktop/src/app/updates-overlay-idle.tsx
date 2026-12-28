@@ -5,7 +5,7 @@ import { useWindowMachineLabel } from '@/app/settings/machine-version'
 import { type MachineVersionCopy, useMachineVersionCopy } from '@/app/settings/machine-version-copy'
 import { SETTING_IDS } from '@/app/settings/settings-manifest'
 import { settingsSearchTargetQuery } from '@/app/settings/settings-search'
-import { BrandMark } from '@/components/brand-mark'
+import { BrandLockup } from '@/components/brand-lockup'
 import { SyncStatusCard } from '@/components/sync-status-card'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -502,7 +502,7 @@ export function UpdatesOverlayIdleView({
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 px-6 pb-6 pt-7 pr-8">
       <div className="flex flex-col items-center gap-3 text-center">
-        <BrandMark className="size-16" />
+        <BrandLockup />
 
         <DialogTitle className="text-center text-xl">{title}</DialogTitle>
         <DialogDescription className="text-center text-sm">{body}</DialogDescription>

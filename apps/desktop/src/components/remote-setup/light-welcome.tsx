@@ -3,6 +3,8 @@ import './light-welcome.css'
 import { useId, useState } from 'react'
 
 import { TermsNotice } from '@/app/shell/terms-butterbar'
+import { BrandLockup } from '@/components/brand-lockup'
+import { BrandStripes } from '@/components/brand-stripes'
 import { Button } from '@/components/ui/button'
 import { DialogPortalContainerContext } from '@/components/ui/dialog-portal-context'
 import { Tip } from '@/components/ui/tooltip'
@@ -30,6 +32,7 @@ export function LightWelcome() {
 
   return (
     <div className="light-setup fixed inset-0 z-(--z-setup) flex overflow-y-auto bg-background p-4" ref={setStage}>
+      {!choosing && <BrandStripes className="hidden w-[22vw] lg:block" />}
       <DialogPortalContainerContext.Provider value={stage}>
         <div
           className="m-auto grid w-full min-w-0 grid-cols-1 gap-6 pt-6"
@@ -37,6 +40,7 @@ export function LightWelcome() {
         >
           {!choosing && (
             <header className="text-center">
+              <BrandLockup className="mb-6 text-2xl" />
               <h2 className="light-setup-title">{copy.welcome}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{copy.intro}</p>
             </header>

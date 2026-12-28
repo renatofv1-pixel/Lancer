@@ -2,7 +2,7 @@ import { useStore } from '@nanostores/react'
 import { FileText, RefreshCw } from 'lucide-react'
 
 import { Button } from '../components/button'
-import { Wing } from '../components/wing'
+import { Lockup } from '../components/lockup'
 import {
   $logPath,
   $mode,
@@ -17,7 +17,7 @@ interface FailureProps {
 }
 
 /*
- * Failure screen. Same hero treatment as Welcome/Success — the wing
+ * Failure screen. Same left-aligned hero as Welcome/Success — the lockup
  * carries the brand, so we keep it across every terminal state.
  *
  * The actual error message lives below in muted text. Two affordances on
@@ -29,15 +29,15 @@ export default function Failure({ bootstrap }: FailureProps) {
   const isUpdate = mode === 'update'
 
   return (
-    <div className="hermes-fade-in flex h-full flex-col items-center justify-center gap-6 px-12 py-10">
-      <div className="w-full max-w-2xl min-w-0 text-center">
-        <Wing className="mb-6" />
+    <div className="hermes-fade-in flex h-full flex-col items-start justify-center gap-6 px-14 py-10">
+      <div className="w-full max-w-2xl min-w-0">
+        <Lockup className="mb-12" />
 
         <h1 className="mb-2 text-xl font-semibold tracking-tight text-destructive">
           {isUpdate ? 'Update didn\u2019t finish' : 'Install didn\u2019t finish'}
         </h1>
 
-        <p className="m-0 mx-auto max-w-xl text-center text-sm leading-normal tracking-tight text-muted-foreground">
+        <p className="m-0 max-w-xl text-sm leading-normal tracking-tight text-muted-foreground">
           {bootstrap.error ??
             (isUpdate
               ? 'Something went wrong during the update.'
@@ -57,7 +57,7 @@ export default function Failure({ bootstrap }: FailureProps) {
       </div>
 
       {logPath && (
-        <p className="max-w-lg text-center text-xs text-muted-foreground/70">
+        <p className="max-w-lg text-xs text-muted-foreground/70">
           Log: <code className="font-mono">{logPath}</code>
         </p>
       )}

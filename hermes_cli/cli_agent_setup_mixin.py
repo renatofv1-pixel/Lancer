@@ -234,7 +234,7 @@ def _collect_resume_entries(display_history, disp: dict, clean_assistant):
 
 # (skin key, fallback) for recap panel colors: body text, session label, border, assistant label.
 _RESUME_SKIN_COLORS = (
-    ("banner_text", "#FFF8DC"), ("session_label", "#DAA520"), ("session_border", "#8B8682"),
+    ("banner_text", "#DCE3F1"), ("session_label", "#8FA8D6"), ("session_border", "#6E80A6"),
     ("ui_ok", "#8FBC8F"))
 
 
@@ -921,7 +921,7 @@ class CLIAgentSetupMixin:
 
         # role -> (label, label style, body style, continuation indent)
         you_label = f"  {t('cli.resume.label_you')} "
-        assistant_label = f"  {t('cli.resume.label_assistant', agent_name='Hermes')} "
+        assistant_label = f"  {t('cli.resume.label_assistant', agent_name='Lancer')} "
         role_styles = {
             "user": (you_label, f"dim bold {_session_label_c}", "dim", " " * len(you_label)),
             "assistant": (assistant_label, f"dim bold {_assistant_label_c}", "dim", " " * len(assistant_label)),

@@ -2,6 +2,7 @@ import './surface.css'
 
 import { type ReactNode, useState } from 'react'
 
+import { BrandStripes } from '@/components/brand-stripes'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -61,6 +62,7 @@ export function OnboardingSurface({ bare, children, compact = false, leaving, ma
       )}
       data-glass-opaque=""
     >
+      <BrandStripes className="hidden w-[min(28vw,40svh)] md:block" />
       <div
         className={cn(
           'onboarding-card relative w-full transition-all ease-out',

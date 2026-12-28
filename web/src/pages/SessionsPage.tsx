@@ -2013,7 +2013,8 @@ export default function SessionsPage() {
 
       {showList ? (
         filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
+          <div className="relative flex flex-col items-center justify-center py-16 text-muted-foreground">
+            <div aria-hidden className="lancer-diagonal hidden md:block" />
             <Clock className="h-8 w-8 mb-3 opacity-40" />
             <p className="text-sm font-medium">
               {search
@@ -2023,9 +2024,7 @@ export default function SessionsPage() {
                   : t.sessions.noSessions}
             </p>
             {!search && sessionCategory === "chats" && selectedSources === null && (
-              <p className="text-xs mt-1 text-text-tertiary">
-                {t.sessions.startConversation}
-              </p>
+              <p className="text-xs mt-1 text-text-tertiary">{t.sessions.startConversation}</p>
             )}
           </div>
         ) : (

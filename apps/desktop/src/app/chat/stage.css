@@ -143,7 +143,7 @@
   color: var(--ui-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-caption-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   letter-spacing: var(--portal-tracking-caption);
   text-overflow: ellipsis;
   text-transform: uppercase;

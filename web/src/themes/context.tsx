@@ -478,13 +478,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       .then((resp) => {
         if (cancelled) return;
         if (resp.themes?.length) {
+          // Built-ins carry no definition and the bundle owns their look,
+          // so its label/description win over the server's list.
           setAvailableThemes(
-            resp.themes.map((t) => ({
-              name: t.name,
-              label: t.label,
-              description: t.description,
-              definition: t.definition,
-            })),
+            resp.themes.map((t) => {
+              const builtin = t.definition ? undefined : BUILTIN_THEMES[t.name];
+              return {
+                name: t.name,
+                label: builtin?.label ?? t.label,
+                description: builtin?.description ?? t.description,
+                definition: t.definition,
+              };
+            }),
           );
           // Index any definitions the server shipped (user themes).
           const defs: Record<string, DashboardTheme> = {};

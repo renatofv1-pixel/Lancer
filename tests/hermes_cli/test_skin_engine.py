@@ -24,6 +24,11 @@ def reset_skin_state():
 
 
 
+def _default_color(key: str) -> str:
+    from hermes_cli.skin_engine import load_skin
+    return load_skin("default").get_color(key)
+
+
 class TestUserSkins:
     def test_load_user_skin_from_yaml(self, tmp_path, monkeypatch):
         from hermes_cli.skin_engine import load_skin
@@ -50,7 +55,7 @@ class TestUserSkins:
         assert skin.get_branding("agent_name") == "Custom Agent"
         assert skin.tool_prefix == "▸"
         # Should inherit defaults for unspecified colors
-        assert skin.get_color("banner_border") == "#CD7F32"  # from default
+        assert skin.get_color("banner_border") == _default_color("banner_border")
 
     def test_load_user_skin_invalid_section_types_fall_back_to_defaults(self, tmp_path, monkeypatch):
         from hermes_cli.skin_engine import load_skin
@@ -77,8 +82,8 @@ class TestUserSkins:
         skin = load_skin("broken")
 
         assert skin.name == "broken"
-        assert skin.get_color("banner_title") == "#FFD700"
-        assert skin.get_branding("agent_name") == "Hermes Agent"
+        assert skin.get_color("banner_title") == _default_color("banner_title")
+        assert skin.get_branding("agent_name") == "Lancer Agent"
         assert skin.spinner.get("waiting_faces", []) == []
         assert skin.tool_emojis == {}
         assert skin.tool_prefix == "!"

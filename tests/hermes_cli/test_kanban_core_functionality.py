@@ -1314,7 +1314,7 @@ def test_notify_sub_starts_caught_up_on_active_task(kanban_home):
 
 _WORKER_LOG_TAIL = (
     "Query: work kanban task\n"
-    "╭─ ☤ Hermes ───────────────────╮\n"
+    "╭─ ➶ Lancer ───────────────────╮\n"
     "│ the board protocol requires reassigning this card to orchestrator, but the │\n"
     "│ native kanban_* tools available here have no reassignment operation.       │\n"
     "╰──────────────────────────────╯\n"
@@ -1343,6 +1343,7 @@ def test_dead_worker_reap_surfaces_the_workers_own_last_output(kanban_home, driv
         assert "no reassignment operation" in (task.last_failure_error or "")
         assert "Resume this session" not in (task.last_failure_error or "")
         assert "Query:" not in (task.last_failure_error or "")
+        assert "Lancer" not in (task.last_failure_error or "")
         assert "│" not in (task.last_failure_error or "")
         events = [e for e in kb.list_events(conn, tid) if e.kind in ("protocol_violation", "crashed")]
         assert len(events) == 1

@@ -82,7 +82,7 @@ export function SharedMetricsConsentBanner() {
     >
       <BarChart3 className="h-3.5 w-3.5 shrink-0" />
       <span className="font-semibold">{t.app.sharedMetricsTitle ?? "Help improve Hermes?"}</span>
-      <span className="min-w-0 flex-1 opacity-80">
+      <span className="min-w-48 flex-1 opacity-80">
         {failed
           ? (t.app.sharedMetricsSaveFailed ?? "Couldn't save your choice")
           : consent.reask

@@ -390,23 +390,38 @@ describe('derived tone ladder', () => {
     // pre-refactor hand-tuned literals. Contract: every derived tone stays
     // within a-few-RGB-units of the original (imperceptible), so knob edits
     // that drift the classic look fail here instead of shipping as vibes.
-    const dark = await importThemeWithCleanEnv()
-    const light = await importThemeWithEnv({ HERMES_TUI_BACKGROUND: '#ffffff' })
+    const { buildPalette, DARK_SEEDS, LIGHT_SEEDS } = await importThemeWithCleanEnv()
+
+    // The fit targets are the classic gold literals, so feed the ladder the
+    // seeds they were fitted from: the contract is about knobs, not branding.
+    const dark = buildPalette(
+      {
+        ...DARK_SEEDS,
+        accent: '#FFBF00',
+        activeRow: '#333355',
+        selection: '#3a3a55',
+        surface: '#1a1a2e',
+        text: '#FFF8DC'
+      },
+      false
+    )
+
+    const light = buildPalette({ ...LIGHT_SEEDS, accent: '#956E00', shellDollar: '#377BB3', text: '#3D2F13' }, true)
 
     const cases: Array<[string, string, string]> = [
-      [dark.DARK_THEME.color.muted, '#CC9B1F', 'dark muted'],
-      [dark.DARK_THEME.color.label, '#DAA520', 'dark label'],
-      [dark.DARK_THEME.color.statusFg, '#C0C0C0', 'dark statusFg'],
-      [dark.DARK_THEME.color.completionBg, '#1a1a2e', 'dark surface'],
-      [dark.DARK_THEME.color.completionCurrentBg, '#333355', 'dark chip'],
-      [dark.DARK_THEME.color.selectionBg, '#3a3a55', 'dark selection'],
+      [dark.muted, '#CC9B1F', 'dark muted'],
+      [dark.label, '#DAA520', 'dark label'],
+      [dark.statusFg, '#C0C0C0', 'dark statusFg'],
+      [dark.completionBg, '#1a1a2e', 'dark surface'],
+      [dark.completionCurrentBg, '#333355', 'dark chip'],
+      [dark.selectionBg, '#3a3a55', 'dark selection'],
       // Light canon = liftForContrast(dark literal, white, 4.5): the exact
       // colors xterm's minimumContrastRatio rendered on light hosts.
-      [light.LIGHT_THEME.color.muted, '#946C08', 'light muted'],
-      [light.LIGHT_THEME.color.statusFg, '#6F6F6F', 'light statusFg'],
-      [light.LIGHT_THEME.color.completionBg, '#F5F5F5', 'light surface'],
-      [light.LIGHT_THEME.color.completionCurrentBg, '#e0d1bf', 'light chip'],
-      [light.LIGHT_THEME.color.selectionBg, '#D4E4F7', 'light selection']
+      [light.muted, '#946C08', 'light muted'],
+      [light.statusFg, '#6F6F6F', 'light statusFg'],
+      [light.completionBg, '#F5F5F5', 'light surface'],
+      [light.completionCurrentBg, '#e0d1bf', 'light chip'],
+      [light.selectionBg, '#D4E4F7', 'light selection']
     ]
 
     for (const [got, original, label] of cases) {

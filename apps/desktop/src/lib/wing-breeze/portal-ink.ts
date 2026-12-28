@@ -7,15 +7,15 @@
  */
 import { useEffect, useState } from 'react'
 
-const FALLBACK_DARK = '#8585ff'
-const FALLBACK_LIGHT = '#0000f2'
+const FALLBACK_DARK = '#8fa8d6'
+const FALLBACK_LIGHT = '#3b5584'
 
 /** The root attributes a colour change arrives on: mode, shell, accent pick, custom skin. */
 const INK_ATTRIBUTES = ['class', 'style', 'data-shell', 'data-portal-accent', 'data-custom-skin']
 
 /** Resolve the brand ink through an actual element's `color` property when mounted so `color-mix()`,
  *  `hsl()`, or `oklch()` skins resolve to an `rgb(...)` / `color(srgb ...)` value the engine parses;
- *  fall back to root custom properties (jsdom / pre-mount) and then the mode's default brand blue. */
+ *  fall back to root custom properties (jsdom / pre-mount) and then the mode's default brand steel. */
 function resolveWingInk(element?: HTMLElement | null): string {
   if (typeof document === 'undefined') {return FALLBACK_LIGHT}
 

@@ -700,11 +700,11 @@ class GatewayChatView:
             from prompt_toolkit import PromptSession
             from prompt_toolkit.patch_stdout import patch_stdout
             from hermes_cli.skin_engine import get_active_prompt_symbol, get_active_skin
-            welcome = "Welcome to Hermes Agent! Type your message or /help for commands."
+            welcome = "Welcome to Lancer Agent! Type your message or /help for commands."
             print(get_active_skin().get_branding("welcome", welcome), flush=True)
             # The classic status bar's leading segments: model, then the attached session.
             prompt = PromptSession(erase_when_done=True, key_bindings=_quit_on_ctrl_d(),
-                                   bottom_toolbar=lambda: f" \u2624 {self.model} \u2502 {self.session_id} ")
+                                   bottom_toolbar=lambda: f" \u27b6 {self.model} \u2502 {self.session_id} ")
             prompt_symbol = get_active_prompt_symbol("❯ ")
             self._composer = prompt if sys.stdin.isatty() else None
             self._resync_program_resume_on_sigcont()

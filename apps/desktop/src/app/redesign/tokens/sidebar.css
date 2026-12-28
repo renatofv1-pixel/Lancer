@@ -19,10 +19,10 @@
   --portal-sidebar-head-bottom: 1.5rem;
   --portal-sidebar-head-start: 1.875rem;
   --portal-sidebar-head-end: 1.75rem;
-  /* Chats column title (Figma 2659:20401: Oswald Light 32/36, -1px). */
-  --portal-sidebar-wordmark-size: 2rem;
+  /* Chats column title (Figma 2659:20401, in the display face). */
+  --portal-sidebar-wordmark-size: 1.5rem;
   --portal-sidebar-wordmark-line: 2.25rem;
-  --portal-sidebar-wordmark-tracking: -1px;
+  --portal-sidebar-wordmark-tracking: 0.02em;
   --portal-sidebar-wordmark-gap: 0.625rem;
   /* The list (Centre 16292:15509): section captions and row text on a 32px inset; New chat and row
      fills bleed 12px past it (the 300px New chat in a 340px panel); 12px between the actions and
@@ -94,21 +94,21 @@
   --portal-sidebar-key-font: var(--portal-font-signal);
   --portal-sidebar-key-ink: var(--ui-text-tertiary);
   --portal-sidebar-search-button: var(--portal-row-chrome);
-  /* An open machine is one card (set 16292:15581): radius 12, light/2, 5px in from the rows on each
+  /* An open machine is one card (set 16292:15581): radius 4, light/2, 5px in from the rows on each
      side, its header 16px over and under its name; its agents 6px inside it. */
   --portal-sidebar-machine-fill: var(--portal-raw-ink-2);
-  --portal-sidebar-machine-radius: 12px;
+  --portal-sidebar-machine-radius: 4px;
   --portal-sidebar-machine-pad: 0.3125rem;
   --portal-sidebar-machine-head: 2.5rem;
-  /* Agent cards (16292:15592; HADESK-505 / HADESK-861 "After B"): radius 9, 10px leading pad + 6px
+  /* Agent cards (16292:15592; HADESK-505 / HADESK-861 "After B"): radius 4, 10px leading pad + 6px
      inset (16px total leading, matching 16px trailing), 12px over and under, a soft drop shadow and a
-     1px top highlight. The resting card is a cool lavender veil; the open chat is the brand's Cobalt
-     ramp, and an agent whose own Bot Chat is the focused tab wears the deeper solid Bot Mode cobalt.
+     1px top highlight. The resting card is a steel veil; the open chat is the brand's steel ramp, and an agent
+     whose own Bot Chat is the focused tab wears the solid steel-to-navy of Bot Mode.
      Light: blue .10 / white .80 under a 1px brand rule, the open one brand .35, the others brand .10
-     (16292:25188, 16292:25226), the CRT texture at 90%. The fill roles are gradient IMAGE layers: the
+     (16292:25188, 16292:25226). The fill roles are gradient IMAGE layers: the
      card's ground composites them as a layer, so a flat fill is wrapped the same way. */
   --portal-sidebar-agent-inset: 0.375rem;
-  --portal-sidebar-agent-radius: 9px;
+  --portal-sidebar-agent-radius: 4px;
   --portal-sidebar-agent-pad-block: 0.75rem;
   --portal-sidebar-agent-pad-start: 0.625rem;
   --portal-sidebar-agent-pad-end: 1rem;
@@ -138,7 +138,6 @@
   --portal-sidebar-agent-rule-open: var(--portal-raw-agent-chat-rim);
   --portal-sidebar-agent-rule-bot: var(--portal-raw-agent-bot-rim);
   --portal-sidebar-agent-hover: var(--portal-raw-ink-4);
-  --portal-sidebar-agent-texture-opacity: 0.05;
   --portal-sidebar-agent-subtitle: var(--ui-text-quaternary);
   /* On the open agent's brand slab the floor needs .7 to hold 4.5:1. */
   --portal-sidebar-agent-subtitle-open: var(--ui-text-secondary);
@@ -179,13 +178,11 @@
   --portal-device-menu-radius: var(--portal-sidebar-popover-radius);
   --portal-device-row: 2.25rem;
   --portal-sidebar-amber: var(--portal-status-attention);
-  --portal-sidebar-popover-radius: 10px;
+  --portal-sidebar-popover-radius: 4px;
   --portal-sidebar-count-fill: var(--portal-raw-brand-25);
-  --portal-sidebar-count-radius: 10px;
+  --portal-sidebar-count-radius: 4px;
   /* The usage-stats offer (1370:34567): the agent card's light/5, radius and drop on the sidebar's
-     opaque fill, so rows never show through; 16px pads, the text on the list's 32px inset past the
-     lattice art, which lightens in at Figma's .8 (light multiplies it in, inverted, so the streak
-     reads dark on white). */
+     opaque fill, so rows never show through; 16px pads; the text sits on the list's 32px inset. */
   --portal-sidebar-offer-fill: var(--portal-sidebar-card);
   --portal-sidebar-offer-ground: var(--portal-sidebar-background);
   --portal-sidebar-offer-radius: var(--portal-sidebar-agent-radius);
@@ -197,9 +194,6 @@
   --portal-sidebar-offer-body-ink: var(--portal-sidebar-meta);
   --portal-sidebar-offer-share-ink: var(--ui-text-primary);
   --portal-sidebar-offer-decline-ink: var(--portal-sidebar-meta);
-  --portal-sidebar-offer-art-blend: lighten;
-  --portal-sidebar-offer-art-filter: none;
-  --portal-sidebar-offer-art-opacity: 0.8;
 }
 
 /* Compact (breakpoints.ts: max-width 639.98px): tighter sidebar gutters, header insets, wordmark
@@ -210,7 +204,7 @@
     --portal-sidebar-head-bottom: 1rem;
     --portal-sidebar-head-start: 1rem;
     --portal-sidebar-head-end: 0.75rem;
-    --portal-sidebar-wordmark-size: 1.5rem;
+    --portal-sidebar-wordmark-size: 1.25rem;
     --portal-sidebar-wordmark-line: 1.75rem;
     --portal-sidebar-inset: 1rem;
     --portal-sidebar-bleed: 0.375rem;
@@ -273,11 +267,8 @@
   --portal-sidebar-agent-rule-open: color-mix(in srgb, var(--portal-raw-blue) 35%, transparent);
   --portal-sidebar-agent-rule-bot: var(--portal-sidebar-agent-rule-open);
   --portal-sidebar-agent-shadow: 0 0 transparent;
-  --portal-sidebar-agent-texture-opacity: 0.9;
   --portal-sidebar-agent-subtitle-open: var(--ui-text-quaternary);
   --portal-sidebar-count-fill: var(--portal-raw-brand-10);
-  --portal-sidebar-offer-art-blend: multiply;
-  --portal-sidebar-offer-art-filter: invert(1) hue-rotate(180deg);
 }
 
 :root.dark[data-shell='portal'] {

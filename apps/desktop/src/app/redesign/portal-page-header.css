@@ -77,12 +77,13 @@
   min-width: 0;
   grid-area: eyebrow;
   margin-bottom: 0.25rem;
-  color: var(--ui-text-secondary);
+  color: var(--portal-text-brand);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
-  letter-spacing: var(--portal-tracking-ui);
+  font-weight: var(--portal-weight-regular);
+  letter-spacing: var(--portal-tracking-caption);
   line-height: 1.5;
+  text-transform: uppercase;
 }
 
 /* The H1 with its chip beside it (18563:12861), the chip centred on the H1's line. */
@@ -111,6 +112,12 @@
   color: var(--ui-text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The page's own title is a display line, set in caps; a name (an agent's, beside its chip) keeps
+   the case it was given. */
+:where(:root[data-shell='portal']) .portal-page-header-title > h1 {
+  text-transform: uppercase;
 }
 
 :where(:root[data-shell='portal']) .portal-page-header-description {

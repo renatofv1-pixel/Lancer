@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ReactElement } from 'react'
 
-import { BrandMark } from '@/components/brand-mark'
+import { BrandLockup } from '@/components/brand-lockup'
 import { Button } from '@/components/ui/button'
 import { DialogPortalContainerContext } from '@/components/ui/dialog-portal-context'
 import { useI18n } from '@/i18n'
@@ -88,6 +88,7 @@ export function FirstRunRemoteSetup({ allowPortal, lightWelcome, onBack }: First
       <div className="light-setup light-setup-remote fixed inset-0 z-(--z-setup) flex overflow-y-auto bg-background/90 p-4">
         <div className="light-setup-card m-auto min-w-0 rounded-2xl bg-card p-5 shadow-nous">
           <header className="mb-10">
+            <BrandLockup className="mb-6" />
             <h2 className="light-setup-title">{light.remoteTitle}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{light.remoteHelp}</p>
           </header>
@@ -100,8 +101,8 @@ export function FirstRunRemoteSetup({ allowPortal, lightWelcome, onBack }: First
   return (
     <div className="fixed inset-0 z-(--z-setup) flex items-center justify-center bg-background/90 p-4 backdrop-blur-md" ref={setStage}>
       <div className="flex max-h-full w-full max-w-xl flex-col overflow-auto rounded-xl border border-(--stroke-nous) bg-card p-8 shadow-nous">
-        <div className="flex items-start gap-4">
-          <BrandMark className="size-11 shrink-0" />
+        <div className="flex flex-col items-start gap-5">
+          <BrandLockup />
           <div className="min-w-0">
             <h2 className="text-xl font-semibold tracking-tight">{copy.remoteSetupTitle}</h2>
             <p className="mt-1.5 text-sm text-muted-foreground">{copy.remoteSetupDesc}</p>

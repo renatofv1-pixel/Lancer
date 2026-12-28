@@ -68,10 +68,23 @@
 }
 
 .portal-sidebar-brand {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: var(--portal-sidebar-wordmark-gap);
+}
+
+/* A short slanted rule under the wordmark's block, hung outside it so the header keeps its height. */
+.portal-sidebar-brand::after {
+  position: absolute;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+  inline-size: 2rem;
+  block-size: 3px;
+  background-color: var(--portal-text-brand);
+  content: '';
+  clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
 }
 
 .portal-sidebar-wordmark {
@@ -83,6 +96,7 @@
   letter-spacing: var(--portal-sidebar-wordmark-tracking);
   line-height: var(--portal-sidebar-wordmark-line);
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1649,26 +1663,6 @@ button.portal-section-title:hover {
   outline-offset: -1px;
 }
 
-/* The CRT texture (Nous / Wallpaper / CRT / Dark, 16292:15600; HADESK-549) cover-fits the card so
-   widening the sidebar never leaves blank side bands. The dodge is this pseudo's own `background-blend-mode` over a copy of the
-   card's ground: a `mix-blend-mode` layer instead takes its backdrop from the compositor, and when
-   the card's collapse/expand animation promotes a layer inside the isolated heading (its `will-change`
-   caret, its WAAPI outline and height) the backdrop can drop for a frame — that frame paints the raw
-   texture, the dark brushed-metal flash seen on the agent card in light mode. Both sides of a
-   `background-blend-mode` live in one paint, so no frame can lose its ground. */
-.portal-sidebar [data-slot='agent-heading']::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    url('../../../../assets/sidebar-agent-crt.avif') center / cover no-repeat,
-    var(--portal-agent-card-ground);
-  background-blend-mode: color-dodge, normal, normal, normal;
-  opacity: var(--portal-sidebar-agent-texture-opacity);
-  pointer-events: none;
-}
-
 .portal-sidebar [data-slot='agent-heading'][data-active-agent] {
   --portal-agent-card-fill: var(--portal-sidebar-agent-fill-open);
   --portal-agent-card-rule: var(--portal-sidebar-agent-rule-open);
@@ -2820,7 +2814,7 @@ button.portal-section-title:hover {
   color: var(--portal-text-primary);
   font-family: var(--portal-font-mono);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 :root[data-shell='portal'] .portal-create-project-hint {
@@ -2951,7 +2945,7 @@ button.portal-section-title:hover {
   color: var(--portal-text-primary);
   font-family: var(--portal-font-mono);
   font-size: var(--portal-type-compact-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.4;
 }
 

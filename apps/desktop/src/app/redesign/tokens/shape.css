@@ -1,46 +1,46 @@
-/* Shape (LANGUAGE §4): the radius says what a thing is. Explicit px: the root's --radius-scalar would
+/* Shape (LANGUAGE §4): the radius says what a thing is, small throughout (BRAND.md: 0-4px on surfaces,
+   up to 8px on controls). Explicit px: the root's --radius-scalar would
    otherwise land Tailwind's rounded-* between Figma's steps. Elevation is flat: only floating things
    cast a shadow. */
 :root[data-shell='portal'] {
-  /* The tray's own steps (HADESK-1076): the unread count's 6px rounded rectangle and the 8px card
-     badge tile. The notice card itself takes the 10px sheet-card step. */
-  --portal-radius-tray-count: 6px;
-  --portal-radius-tray-badge: 8px;
+  /* The tray's own steps (HADESK-1076): the unread count's and the card badge's small rounded
+     rectangles. The notice card itself takes the sheet-card step. */
+  --portal-radius-tray-count: 4px;
+  --portal-radius-tray-badge: 4px;
   /* The mobile app card's QR tile: the tray's one white square. */
-  --portal-radius-tray-qr: 8px;
+  --portal-radius-tray-qr: 4px;
   /* Chips, counts, segments, tags (877:4186). */
   --portal-radius-chip: 2px;
   /* Buttons, inputs, selects, checkboxes, keycaps, chrome buttons, page-panel rows (1036:7409). */
-  --portal-radius-control: 3px;
+  --portal-radius-control: 4px;
   /* Cards, tables, banners, menus (1036:7576, 878:6044). */
   --portal-radius-card: 4px;
-  /* Media cards and the collections they sit beside (Library 1163:18113: 12px; its table draws 15,
-     held to the card's step). */
-  --portal-radius-tile: 12px;
-  /* Messaging platform drawer cards and banners (HADESK-528, Foundations 06: 10px). */
-  --portal-radius-sheet-card: 0.625rem;
+  /* Media cards and the collections they sit beside (Library 1163:18113), held to the card's step. */
+  --portal-radius-tile: 4px;
+  /* Messaging platform drawer cards and banners (HADESK-528, Foundations 06). */
+  --portal-radius-sheet-card: 0.25rem;
   /* Chat content (bubble, tool row, code card) and chat-sidebar rows (491:40655, 147:7470). */
-  --portal-radius-surface: 6px;
+  --portal-radius-surface: 4px;
   /* Popovers, dialogs, choice tiles (616:1685). */
-  --portal-radius-floating: 8px;
+  --portal-radius-floating: 4px;
   /* The outer top corner of panels, the stage and the composer (906:19804). */
-  --portal-radius-panel: 9px;
+  --portal-radius-panel: 4px;
   /* The redesigned composer's one rounded rectangle (HADESK-378). */
-  --portal-radius-composer: 0.75rem;
-  /* Chat in-transcript connector and catalog-install cards (HADESK-1188): the quiet 16px surface
+  --portal-radius-composer: 0.5rem;
+  /* Chat in-transcript connector and catalog-install cards (HADESK-1188): the quiet surface
      the card's rows sit on; the rows carry the dividers, not the card. */
-  --portal-radius-connector-card: 1rem;
-  /* The composer's 36px icon buttons — plus, mic, ×, ■, Mute, … (HADESK-378, Yuna's 10px). */
-  --portal-radius-composer-control: 0.625rem;
+  --portal-radius-connector-card: 0.25rem;
+  /* The composer's 36px icon buttons — plus, mic, ×, ■, Mute, … (HADESK-378). */
+  --portal-radius-composer-control: 0.375rem;
   /* The workspace frame: the one card the chat sidebar and the stage (or a page's nav and body) sit
      in, inset from the window (Content 16292:14463). Global Settings' cards round the same
      (Card 16292:16456). */
-  --portal-radius-frame: 15px;
+  --portal-radius-frame: 4px;
   --portal-radius-settings-card: var(--portal-radius-frame);
   /* The Settings column's Agent settings card (16292:16428). */
-  --portal-radius-settings-link: 9px;
+  --portal-radius-settings-link: 4px;
   /* The Settings column's rows and its search tile (18563:12472, 18563:12431). */
-  --portal-radius-settings-nav-row: 9px;
+  --portal-radius-settings-nav-row: 4px;
   --portal-radius-settings-search: var(--portal-radius-surface);
   --portal-shadow-settings-link: 0 1px 4px var(--portal-raw-shadow-20);
   /* Switch tracks, swatches, dots. */

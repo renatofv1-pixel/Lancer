@@ -32,7 +32,7 @@ display:
 
 | 皮肤 | 描述 | Agent 品牌 | 视觉特征 |
 |------|------|-----------|---------|
-| `default` | 经典 Hermes — 金色与 kawaii 风格 | `Hermes Agent` | 暖金色边框，cornsilk 文字，spinner 中的 kawaii 面孔。熟悉的双蛇杖横幅。简洁亲切。 |
+| `default` | Lancer — 海军蓝与钢蓝 | `Lancer Agent` | 钢蓝色边框、浅钢蓝强调色和雾白文字，配海军蓝面板（浅色终端上使用海军蓝文字）。spinner 中的 kawaii 面孔和长枪横幅。 |
 | `ares` | 战神主题 — 深红与青铜 | `Ares Agent` | 深红色边框配青铜点缀。激进的 spinner 动词（"forging"、"marching"、"tempering steel"）。自定义剑盾 ASCII 艺术横幅。 |
 | `mono` | 单色 — 简洁灰度 | `Hermes Agent` | 全灰色，无彩色。边框为 `#555555`，文字为 `#c9d1d9`。适合极简终端或录屏场景。 |
 | `slate` | 冷蓝色 — 面向开发者 | `Hermes Agent` | 皇家蓝边框（`#4169e1`），柔和蓝色文字。沉稳专业。无自定义 spinner，使用默认面孔。 |
@@ -50,28 +50,28 @@ display:
 
 | 键 | 描述 | 默认值（`default` 皮肤） |
 |----|------|------------------------|
-| `banner_border` | 启动横幅周围的面板边框 | `#CD7F32`（青铜色） |
-| `banner_title` | 横幅中的标题文字颜色 | `#FFD700`（金色） |
-| `banner_accent` | 横幅中的区块标题（Available Tools 等） | `#FFBF00`（琥珀色） |
-| `banner_dim` | 横幅中的弱化文字（分隔符、次要标签） | `#B8860B`（暗金菊色） |
-| `banner_text` | 横幅中的正文文字（工具名、技能名） | `#FFF8DC`（玉米丝色） |
-| `ui_accent` | 通用 UI 强调色（高亮、活动元素） | `#FFBF00` |
-| `ui_label` | UI 标签与标记 | `#4dd0e1`（青色） |
+| `banner_border` | 启动横幅周围的面板边框 | `#4A66A0`（钢蓝色） |
+| `banner_title` | 横幅中的标题文字颜色 | `#F2F5FA`（雾白色） |
+| `banner_accent` | 横幅中的区块标题（Available Tools 等） | `#8FA8D6`（浅钢蓝色） |
+| `banner_dim` | 横幅中的弱化文字（分隔符、次要标签） | `#7487AD`（暗钢蓝色） |
+| `banner_text` | 横幅中的正文文字（工具名、技能名） | `#DCE3F1`（淡雾蓝色） |
+| `ui_accent` | 通用 UI 强调色（高亮、活动元素） | `#8FA8D6` |
+| `ui_label` | UI 标签与标记 | `#A9BCE0` |
 | `ui_ok` | 成功指示器（对勾、完成） | `#4caf50`（绿色） |
 | `ui_error` | 错误指示器（失败、阻断） | `#ef5350`（红色） |
 | `ui_warn` | 警告指示器（注意、审批提示） | `#ffa726`（橙色） |
-| `prompt` | 交互式 prompt（提示符）文字颜色 | `#FFF8DC` |
-| `input_rule` | 输入区域上方的水平分隔线 | `#CD7F32` |
-| `response_border` | agent 响应框边框（ANSI 转义） | `#FFD700` |
-| `session_label` | 会话标签颜色 | `#DAA520` |
-| `session_border` | 会话 ID 弱化边框颜色 | `#8B8682` |
-| `status_bar_bg` | TUI 状态/用量栏的背景色 | `#1a1a2e` |
-| `voice_status_bg` | 语音模式状态徽章的背景色 | `#1a1a2e` |
-| `selection_bg` | TUI 鼠标选区高亮的背景色。未设置时回退到 `completion_menu_current_bg`。 | `#333355` |
-| `completion_menu_bg` | 补全菜单列表的背景色 | `#1a1a2e` |
-| `completion_menu_current_bg` | 当前活动补全行的背景色 | `#333355` |
-| `completion_menu_meta_bg` | 补全元信息列的背景色 | `#1a1a2e` |
-| `completion_menu_meta_current_bg` | 当前活动补全元信息列的背景色 | `#333355` |
+| `prompt` | 交互式 prompt（提示符）文字颜色 | `#DCE3F1` |
+| `input_rule` | 输入区域上方的水平分隔线 | `#4A66A0` |
+| `response_border` | agent 响应框边框（ANSI 转义） | `#8FA8D6` |
+| `session_label` | 会话标签颜色 | `#8FA8D6` |
+| `session_border` | 会话 ID 弱化边框颜色 | `#6E80A6` |
+| `status_bar_bg` | TUI 状态/用量栏的背景色 | `#061024` |
+| `voice_status_bg` | 语音模式状态徽章的背景色 | `#061024` |
+| `selection_bg` | TUI 鼠标选区高亮的背景色。未设置时回退到 `completion_menu_current_bg`。 | `#2C4470` |
+| `completion_menu_bg` | 补全菜单列表的背景色 | `#0B1B3A` |
+| `completion_menu_current_bg` | 当前活动补全行的背景色 | `#182D57` |
+| `completion_menu_meta_bg` | 补全元信息列的背景色 | `#0B1B3A` |
+| `completion_menu_meta_current_bg` | 当前活动补全元信息列的背景色 | `#182D57` |
 
 ### Spinner（`spinner:`）
 
@@ -92,10 +92,10 @@ CLI 界面中使用的文字字符串。
 
 | 键 | 描述 | 默认值 |
 |----|------|--------|
-| `agent_name` | 横幅标题和状态显示中的名称 | `Hermes Agent` |
-| `welcome` | CLI 启动时显示的欢迎消息 | `Welcome to Hermes Agent! Type your message or /help for commands.` |
-| `goodbye` | 退出时显示的消息 | `Goodbye! ☤` |
-| `response_label` | 响应框标题上的标签 | ` ☤ Hermes ` |
+| `agent_name` | 横幅标题和状态显示中的名称 | `Lancer Agent` |
+| `welcome` | CLI 启动时显示的欢迎消息 | `Welcome to Lancer Agent! Type your message or /help for commands.` |
+| `goodbye` | 退出时显示的消息 | `Goodbye! ➶` |
+| `response_label` | 响应框标题上的标签 | ` ➶ Lancer ` |
 | `prompt_symbol` | 用户输入 prompt 前的符号（裸 token，渲染器会在后面添加空格） | `❯` |
 | `help_header` | `/help` 命令输出的标题文字 | `(^_^)? Available Commands` |
 
@@ -106,7 +106,7 @@ CLI 界面中使用的文字字符串。
 | `tool_prefix` | 字符串 | CLI 中工具输出行的前缀字符 | `┊` |
 | `tool_emojis` | 字典 | 各工具的 emoji 覆盖，用于 spinner 和进度显示（`{tool_name: emoji}`） | `{}` |
 | `banner_logo` | 字符串 | Rich 标记 ASCII 艺术 logo（替换默认的 HERMES_AGENT 横幅） | `""` |
-| `banner_hero` | 字符串 | Rich 标记英雄艺术图（替换默认的双蛇杖图案） | `""` |
+| `banner_hero` | 字符串 | Rich 标记英雄艺术图（替换默认的长枪图案） | `""` |
 
 ## 自定义皮肤
 

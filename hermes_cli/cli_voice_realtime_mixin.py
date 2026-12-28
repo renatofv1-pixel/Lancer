@@ -505,7 +505,7 @@ class CLIVoiceRealtimeMixin:
     def _voice_realtime_on_supervisor_event(self, kind: str, text: str) -> None:
         """Render controller events (consult/steer accepted) in the terminal."""
         _cprint, _DIM, _ACCENT, _RST = _ui()
-        _cprint(f"\n{_DIM}🎙→⚕ {kind}: {text}{_RST}")
+        _cprint(f"\n{_DIM}🎙→➶ {kind}: {text}{_RST}")
         if hasattr(self, '_app') and self._app:
             self._app.invalidate()
 

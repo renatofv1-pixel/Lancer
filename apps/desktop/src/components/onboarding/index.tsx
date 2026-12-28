@@ -2,6 +2,7 @@ import type { ModelOptionProvider } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { BrandLockup } from '@/components/brand-lockup'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -588,6 +589,7 @@ function Header({ page }: { page: boolean }) {
 
   return (
     <div className="onboarding-heading bg-(--ui-chat-bubble-background) px-5 pt-5 pb-1">
+      {page && <BrandLockup className="mb-4 text-base" />}
       <Heading className="text-[0.9375rem] font-semibold tracking-tight">{t.onboarding.headerTitle}</Heading>
       <p className="mt-1 max-w-xl text-[0.8125rem] leading-5 text-(--ui-text-tertiary)">{t.onboarding.headerDesc}</p>
     </div>

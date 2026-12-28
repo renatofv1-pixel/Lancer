@@ -9,19 +9,97 @@
 @source '../node_modules/@nous-research/ui/dist';
 
 /* ------------------------------------------------------------------ */
-/* Brand type. Oswald (headings, badges) and Mona Sans (body) load     */
-/* from Google Fonts via index.html and fall back to the system sans   */
-/* when it is unreachable. No design-system face is served.            */
+/* Lancer brand type: Inter (UI) and Cinzel (wordmark, page titles),  */
+/* bundled from src/assets/fonts (SIL OFL 1.1, licences beside them). */
+/* Mona Sans still loads via index.html for user themes that rely on   */
+/* the backend's default stack. No design-system face is served.      */
 /* ------------------------------------------------------------------ */
 
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/cinzel-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/cinzel-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+
 /* After the DS `globals.css` import, so these win the cascade: every
-   Rules-family and Mondwest consumer (page headers, DS dialog and card
-   titles, badges, `font-mondwest` labels) renders Oswald through the
-   existing tokens. */
+   Rules-family and Mondwest consumer (DS dialog and card titles, badges,
+   `font-mondwest` labels) follows the theme's UI font. */
 :root {
-  --font-rules-compressed: 'Oswald', var(--theme-font-sans);
-  --font-rules-expanded: 'Oswald', var(--theme-font-sans);
-  --font-mondwest: 'Oswald', var(--theme-font-sans);
+  --font-rules-compressed: var(--theme-font-sans);
+  --font-rules-expanded: var(--theme-font-sans);
+  --font-mondwest: var(--theme-font-sans);
+}
+
+/* Unlayered, so it beats the font utilities. `--theme-font-display` is
+   Cinzel on the default theme and the user's font override when one is set. */
+.lancer-title {
+  font-family: var(--theme-font-display);
+}
+
+/* The wordmark is part of the logo: always Cinzel. */
+.lancer-wordmark {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* The DS Button sets its label in the mono face; the brand keeps mono for
+   eyebrows, code and metadata. */
+button.group.font-mono.font-bold {
+  font-family: var(--theme-font-sans);
+}
+
+/* 45° bands rising to the right, for splash and empty-state accents only.
+   Mixed from theme tokens so other themes stay in their own colours. */
+.lancer-diagonal {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 30%;
+  pointer-events: none;
+  --band: color-mix(in srgb, var(--color-ring) 40%, var(--background-base));
+  --band-deep: color-mix(in srgb, var(--color-ring) 18%, var(--background-base));
+  background: linear-gradient(
+    135deg,
+    transparent 0 46%,
+    var(--band) 46% calc(46% + 2px),
+    transparent calc(46% + 2px) 52%,
+    var(--band-deep) 52% 66%,
+    var(--band) 66% 74%,
+    transparent 74% 77%,
+    var(--band) 77% calc(77% + 1px),
+    transparent calc(77% + 1px) 82%,
+    var(--band-deep) 82%
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -55,48 +133,45 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Hermes Agent — Nous DS with the LENS_0 (Hermes teal) palette applied
-   statically as the default dashboard theme. */
+/* Nous DS with the Lancer palette applied statically as the default
+   dashboard theme. */
 /* ------------------------------------------------------------------ */
 
 :root {
-  /* LENS_0 — from design-language/src/ui/components/overlays/index.tsx.
-     These are the defaults for the `default` (Hermes Teal) dashboard theme;
-     ThemeProvider rewrites them as inline styles when a user switches themes. */
+  /* Defaults for the `default` (Lancer) dashboard theme; ThemeProvider
+     rewrites them as inline styles when a user switches themes. */
   --foreground: color-mix(in srgb, #ffffff 0%, transparent);
   --foreground-base: #ffffff;
   --foreground-alpha: 0;
-  --midground: color-mix(in srgb, #ffe6cb 100%, transparent);
-  --midground-base: #ffe6cb;
+  --midground: color-mix(in srgb, #ffffff 100%, transparent);
+  --midground-base: #ffffff;
   --midground-alpha: 1;
-  --background: color-mix(in srgb, #041c1c 100%, transparent);
-  --background-base: #041c1c;
+  --background: color-mix(in srgb, #0b1b3a 100%, transparent);
+  --background-base: #0b1b3a;
   --background-alpha: 1;
 
-  /* Typography tokens — rewritten by ThemeProvider. Mona Sans first, then
-     the system stack when Google Fonts is unreachable. */
-  --theme-font-sans: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+  /* Typography tokens — rewritten by ThemeProvider. */
+  --theme-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --theme-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo,
-    Consolas, monospace;
-  --theme-font-display: var(--theme-font-sans);
+  --theme-font-mono: "JetBrains Mono", ui-monospace, "SF Mono",
+    "Cascadia Mono", Menlo, Consolas, monospace;
+  --theme-font-display: "Cinzel", var(--theme-font-sans);
   --theme-base-size: 15px;
   --theme-line-height: 1.55;
   --theme-letter-spacing: 0;
 
   /* Layout tokens. */
-  --radius: 0.5rem;
-  --theme-radius: 0.5rem;
+  --radius: 0.25rem;
+  --theme-radius: 0.25rem;
   --theme-spacing-mul: 1;
   --theme-density: comfortable;
 
   /* Data-series accents — consumed by Analytics + Models pages for the
      input-vs-output token visualisations (chart bars, table values,
-     legend swatches). Defaults are tuned for the Hermes-teal LENS_0
-     look: cream input + emerald-400 output read as warm/cool against
-     the dark canvas. Themes override via ThemeProvider, which emits
+     legend swatches). Defaults are tuned for the Lancer
+     look: white input + emerald-400 output against the dark canvas. Themes override via ThemeProvider, which emits
      these as `--series-input-token` / `--series-output-token`. */
-  --series-input-token: #ffe6cb;
+  --series-input-token: #ffffff;
   --series-output-token: #34d399;
 }
 
@@ -163,7 +238,9 @@ code { font-size: 0.875rem; }
    utility classes (bg-card, text-muted-foreground, border-border, etc.)
    extensively. Rather than rewrite every call site, we expose those
    tokens on top of the Nous palette so classes continue to resolve. */
-@theme inline {
+/* Not `inline`: utilities must reference `var(--color-*)` so a theme's
+   `colorOverrides`, written on :root by ThemeProvider, reach them. */
+@theme {
   /* Remap foreground to midground so `text-foreground` / `bg-foreground`
      stay visible — in LENS_0, `--foreground` itself has alpha 0. */
   --color-foreground: var(--midground);
@@ -191,7 +268,9 @@ code { font-size: 0.875rem; }
   --color-ring: var(--midground);
   --color-popover: color-mix(in srgb, var(--midground-base) 4%, var(--background-base));
   --color-popover-foreground: var(--midground);
+}
 
+@theme inline {
   --radius-sm: calc(var(--theme-radius) - 4px);
   --radius-md: calc(var(--theme-radius) - 2px);
   --radius-lg: var(--theme-radius);

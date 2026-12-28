@@ -19,6 +19,21 @@
   inset-inline-end: var(--portal-workspace-inset-end);
 }
 
+/* The brand's slashes lead the open bar, hung outside it so no chip moves. */
+:root[data-shell='portal'] [data-slot='portal-status-bar'][data-open]::after {
+  position: absolute;
+  inset-block: 0.25rem;
+  inset-inline-end: calc(100% + var(--portal-status-bar-gap));
+  inline-size: 1.25rem;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--portal-text-brand) 0 2px,
+    transparent 2px 5px
+  );
+  content: '';
+  pointer-events: none;
+}
+
 /* A notice strip at the window's floor lifts the frame by its height; the bar rides up with the floor
    so its chips never cover the strip's message or its link, at any width. */
 :root[data-shell='portal'][data-butterbar] [data-slot='portal-status-bar'] {
@@ -120,7 +135,7 @@
   color: var(--portal-text-primary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-micro-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 /* A version pill with an update waiting carries the classic bar's `text-primary` signal: it keeps

@@ -84,7 +84,7 @@ def _assistant_copy_text(content: Any) -> str:
     return _strip_reasoning_tags(_assistant_content_as_text(content))
 
 
-_ACCENT_ANSI_DEFAULT = "\033[1;38;2;255;215;0m"  # #FFD700 bold fallback
+_ACCENT_ANSI_DEFAULT = "\033[1;38;2;143;168;214m"  # #8FA8D6 bold fallback
 
 
 _BOLD = "\033[1m"
@@ -268,12 +268,15 @@ def _detect_light_mode_uncached() -> bool:
 
 
 # Light-mode equivalents of skin colors unreadable on cream backgrounds. Only colors used
-# as STANDALONE foregrounds: ones paired with a dark bg (status bar text on #1a1a2e) would
+# as STANDALONE foregrounds: ones paired with a dark bg (status bar text on a dark bar) would
 # become invisible the other direction, hence #C0C0C0/#888888/#555555/#8B8682 are skipped.
 _LIGHT_MODE_REMAP: dict[str, str] = {
     "#FFF8DC": "#1A1A1A", "#FFD700": "#9A6B00", "#FFBF00": "#8A5A00", "#B8860B": "#5C4500",
     "#DAA520": "#6B4F00", "#F1E6CF": "#1A1A1A", "#c9d1d9": "#24292F", "#EAF7FF": "#0F1B26",
     "#F5F5F5": "#1A1A1A", "#FFF0D4": "#1A1A1A", "#CD7F32": "#8A4F1A", "#FFEFB5": "#3A2A00",
+    # Default (Lancer) skin: mist and steel-light text becomes navy and steel.
+    "#F2F5FA": "#0B1B3A", "#DCE3F1": "#0B1B3A", "#8FA8D6": "#3B5584", "#A9BCE0": "#3B5584",
+    "#7487AD": "#5A6A8A", "#ffa726": "#B45309",
 }
 
 
@@ -315,7 +318,7 @@ def _install_skin_light_mode_hook() -> None:
 class _SkinAwareAnsi:
     """Lazy ANSI escape resolved from the skin on first use; ``.reset()`` after a ``/skin`` switch."""
 
-    def __init__(self, skin_key: str, fallback_hex: str = "#FFD700", *, bold: bool = False):
+    def __init__(self, skin_key: str, fallback_hex: str = "#8FA8D6", *, bold: bool = False):
         self._skin_key = skin_key
         self._fallback_hex = fallback_hex
         self._bold = bold
@@ -345,7 +348,7 @@ class _SkinAwareAnsi:
         self._cached = None
 
 
-_ACCENT = _SkinAwareAnsi("response_border", "#FFD700", bold=True)
+_ACCENT = _SkinAwareAnsi("response_border", "#8FA8D6", bold=True)
 
 
 # dim+italic attributes (not a hex) so dim text inherits the terminal foreground in both modes.
@@ -370,9 +373,9 @@ def _accent_hex() -> str:
     """Return the active skin accent color for legacy CLI output lines."""
     try:
         from hermes_cli.skin_engine import get_active_skin
-        return get_active_skin().get_color("ui_accent", "#FFBF00")
+        return get_active_skin().get_color("ui_accent", "#8FA8D6")
     except Exception:
-        return "#FFBF00"
+        return "#8FA8D6"
 
 
 def _rich_text_from_ansi(text: str) -> _RichText:
@@ -929,14 +932,12 @@ def _build_compact_banner() -> str:
     def _color(key, default):
         return _skin.get_color(key, default) if _skin else default
 
-    border_color = _color("banner_border", "#FFD700")
-    title_color = _color("banner_title", "#FFBF00")
-    dim_color = _color("banner_dim", "#B8860B")
+    border_color = _color("banner_border", "#4A66A0")
+    title_color = _color("banner_title", "#F2F5FA")
+    dim_color = _color("banner_dim", "#7487AD")
 
-    if (getattr(_skin, "name", "default") if _skin else "default") == "default":
-        tiny_line = "☤ NOUS HERMES"
-    else:
-        tiny_line = _skin.get_branding("agent_name", "Hermes Agent") if _skin else "Hermes Agent"
+    is_default = (getattr(_skin, "name", "default") if _skin else "default") == "default"
+    tiny_line = "➶ LANCER AI" if is_default or _skin is None else _skin.get_branding("agent_name", "Lancer Agent")
     line1 = t("cli.render.banner_tagline", name=tiny_line)
 
     if os.environ.get("HERMES_FAST_STARTUP_BANNER") == "1":
@@ -946,6 +947,8 @@ def _build_compact_banner() -> str:
         version_line = t("cli.render.banner_version", version=get_version_info().derived_version, date=_release_date)
     else:
         version_line = format_banner_version_label()
+    if is_default:  # display only; ``--version`` keeps the prefix scripts match on
+        version_line = version_line.replace("Hermes Agent", "Lancer Agent", 1)
 
     w = min(shutil.get_terminal_size().columns - 2, 88)
     if w < 30:

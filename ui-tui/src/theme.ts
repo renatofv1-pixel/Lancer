@@ -252,11 +252,11 @@ export function themeToneHex(tone: string): string {
 // ── Defaults ─────────────────────────────────────────────────────────
 
 const BRAND: ThemeBrand = {
-  name: 'Hermes Agent',
-  icon: '☤',
+  name: 'Lancer Agent',
+  icon: '➶',
   prompt: '❯',
   welcome: 'Type your message or /help for commands.',
-  goodbye: 'Goodbye! ☤',
+  goodbye: 'Goodbye! ➶',
   tool: '┊',
   helpHeader: '(^_^)? Commands'
 }
@@ -370,50 +370,43 @@ export function buildPalette(seeds: ThemeSeeds, isLight: boolean): ThemeColors {
 }
 
 export const DARK_SEEDS: ThemeSeeds = {
-  accent: '#FFBF00',
-  // The classic Hermes navy surfaces are IDENTITY, not derivation drift —
-  // keep them as explicit fill seeds (the ladder derives them for skins
-  // that don't care).
-  activeRow: '#333355',
+  accent: '#8FA8D6',
+  // The Lancer navy surfaces are IDENTITY, not derivation drift — keep them as
+  // explicit fill seeds (the ladder derives them for skins that don't care).
+  activeRow: '#182D57',
   bg: '#101014',
-  border: '#CD7F32',
+  border: '#4A66A0',
   error: '#ef5350',
   ok: '#4caf50',
-  primary: '#FFD700',
-  prompt: '#FFF8DC',
-  selection: '#3a3a55',
-  shellDollar: '#4dabf7',
+  primary: '#F2F5FA',
+  prompt: '#DCE3F1',
+  selection: '#2C4470',
+  shellDollar: '#8FA8D6',
   statusBad: '#FF8C00',
   statusCritical: '#FF6B6B',
   statusGood: '#8FBC8F',
   statusWarn: '#FFD700',
-  surface: '#1a1a2e',
-  text: '#FFF8DC',
+  surface: '#0B1B3A',
+  text: '#DCE3F1',
   warn: '#ffa726'
 }
 
-// Light-terminal seeds: darker golds/ambers that stay legible on white.
-// The classic light-mode Hermes look was never hand-authored: for years the
-// TUI emitted the DARK golds and hosts with xterm's minimumContrastRatio
-// (Cursor defaults to 4.5) lifted them against white — hue and saturation
-// kept, luminance clamped. These seeds are those exact lifts
-// (liftForContrast(dark, '#ffffff', 4.5)), so hosts WITHOUT a contrast pass
-// render the same thing Cursor always showed. Text/prompt stay ink — body
-// copy historically rendered in the terminal's default near-black fg.
+// Light-terminal seeds: navy ink and steel on white. Semantic hues keep their
+// meaning, darkened only as far as legibility needs.
 export const LIGHT_SEEDS: ThemeSeeds = {
-  accent: '#956E00',
+  accent: '#3B5584',
   bg: '#ffffff',
-  border: '#A56628',
+  border: '#3B5584',
   error: '#C14240',
   ok: '#367E39',
-  primary: '#867000',
-  prompt: '#2B2014',
-  shellDollar: '#377BB3',
+  primary: '#0B1B3A',
+  prompt: '#0B1B3A',
+  shellDollar: '#3B5584',
   statusBad: '#A65A00',
   statusCritical: '#B94D4D',
   statusGood: '#5C7A5C',
   statusWarn: '#867000',
-  text: '#3D2F13',
+  text: '#0B1B3A',
   warn: '#956115'
 }
 
@@ -859,8 +852,8 @@ export function fromSkin(
   const hasSkinColors = Object.keys(colors).length > 0
 
   // 1. Seeds: the skin's identity. Anything it doesn't define comes from the
-  //    base seeds for this polarity. The base's IDENTITY FILLS (Hermes navy
-  //    surfaces, gold muted) only carry over for the skinless default — a
+  //    base seeds for this polarity. The base's IDENTITY FILLS (Lancer navy
+  //    surfaces) only carry over for the skinless default — a
   //    skin with its own identity derives its fills from its own seeds.
   const identityFills: Partial<ThemeSeeds> = hasSkinColors
     ? {}
@@ -897,7 +890,7 @@ export function fromSkin(
   const surface = c('completion_menu_bg') ?? c('background') ?? derived.completionBg
 
   // Re-mix the chip only when the skin authored its own surface; otherwise
-  // the derived value already carries the identity seeds (e.g. Hermes navy).
+  // the derived value already carries the identity seeds (e.g. Lancer navy).
   const activeRow =
     c('completion_menu_current_bg') ??
     (c('completion_menu_bg') ? mix(surface, seeds.accent, 0.22) : derived.completionCurrentBg)

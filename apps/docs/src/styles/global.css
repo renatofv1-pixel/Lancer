@@ -6,13 +6,30 @@
 
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/docs/fonts/inter.woff2') format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('/docs/fonts/jetbrains-mono.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/docs/fonts/cinzel.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('/docs/fonts/cinzel-latin-ext.woff2') format('woff2'); unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1EF2-1EF3, U+2020; }
 
 :root {
-  --color-fd-primary: #8b6508;
+  /* Lancer palette, see assets/brand/BRAND.md. */
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #0b1b3a;
+  --color-fd-card: #f2f5fa;
+  --color-fd-card-foreground: #0b1b3a;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0b1b3a;
+  --color-fd-muted: #f2f5fa;
+  --color-fd-muted-foreground: #4a5874;
+  --color-fd-secondary: #f2f5fa;
+  --color-fd-secondary-foreground: #0b1b3a;
+  --color-fd-accent: #e6ecf5;
+  --color-fd-accent-foreground: #0b1b3a;
+  --color-fd-border: #d9dfea;
+  --color-fd-primary: #3b5584;
   --color-fd-primary-foreground: #ffffff;
-  --plugin-catalog-official: #6e4f00;
-  --plugin-catalog-official-bg: rgba(110, 79, 0, 0.1);
-  --plugin-catalog-official-border: rgba(110, 79, 0, 0.4);
+  --color-fd-ring: #3b5584;
+  --plugin-catalog-official: #0b1b3a;
+  --plugin-catalog-official-bg: rgba(59, 85, 132, 0.12);
+  --plugin-catalog-official-border: rgba(59, 85, 132, 0.45);
   --plugin-catalog-verified: #0f766e;
   --plugin-catalog-verified-bg: rgba(15, 118, 110, 0.1);
   --plugin-catalog-verified-border: rgba(15, 118, 110, 0.4);
@@ -23,19 +40,25 @@
 }
 
 .dark {
-  --color-fd-primary: #ffd700;
-  --color-fd-primary-foreground: #07070d;
-  --color-fd-background: #07070d;
-  --color-fd-foreground: #e8e4dc;
-  --color-fd-card: #0f0f18;
-  --color-fd-card-foreground: #e8e4dc;
-  --color-fd-popover: #0f0f18;
-  --color-fd-popover-foreground: #e8e4dc;
-  --color-fd-muted: #14142a;
-  --color-fd-muted-foreground: #9a968e;
-  --plugin-catalog-official: #ffd700;
-  --plugin-catalog-official-bg: rgba(255, 215, 0, 0.08);
-  --plugin-catalog-official-border: rgba(255, 215, 0, 0.25);
+  --color-fd-background: #0b1b3a;
+  --color-fd-foreground: #ffffff;
+  --color-fd-card: #061024;
+  --color-fd-card-foreground: #ffffff;
+  --color-fd-popover: #182d57;
+  --color-fd-popover-foreground: #ffffff;
+  --color-fd-muted: #182d57;
+  --color-fd-muted-foreground: #b4c0d8;
+  --color-fd-secondary: #182d57;
+  --color-fd-secondary-foreground: #ffffff;
+  --color-fd-accent: #182d57;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-border: #243a66;
+  --color-fd-primary: #8fa8d6;
+  --color-fd-primary-foreground: #0b1b3a;
+  --color-fd-ring: #8fa8d6;
+  --plugin-catalog-official: #ffffff;
+  --plugin-catalog-official-bg: rgba(143, 168, 214, 0.18);
+  --plugin-catalog-official-border: rgba(143, 168, 214, 0.5);
   --plugin-catalog-verified: #5eead4;
   --plugin-catalog-verified-bg: rgba(94, 234, 212, 0.08);
   --plugin-catalog-verified-border: rgba(94, 234, 212, 0.25);
@@ -46,6 +69,9 @@
 
 body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 pre, code { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+/* Cinzel is reserved for the wordmark and page titles; scripts it does not cover fall back to serif. */
+h1, .lancer-wordmark { font-family: 'Cinzel', 'Noto Serif SC', 'Songti SC', serif; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.lancer-wordmark { letter-spacing: .08em; white-space: nowrap; }
 a:where(:not(:hover)) { transition: color 100ms; }
 a:hover { transition: none; }
 .docs-mermaid { margin-block: 1.5rem; overflow-x: auto; }

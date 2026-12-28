@@ -181,8 +181,8 @@ machines must not borrow each other's signals. Display elapsed time only when
 the source supplies a real timestamp. An unobserved remote failure cannot be
 inferred from a reachable roster entry.
 
-Finished settings and management frames use bundled, OFL-licensed Oswald for
-display headings and Mona Sans for body text. The Figma trial navigation font
+Finished settings and management frames use bundled, OFL-licensed Cinzel for
+display headings and Inter for body text (`assets/brand/BRAND.md`). The Figma trial navigation font
 is not redistributed. Redesigned geometry is root-scoped because route
 overlays render outside the shell: rails, the panel width and the page columns are the layout
 tokens in `tokens/space.css`. Chat uses the wide layout described below. Native titlebar sizing,
@@ -204,7 +204,7 @@ Classic dispatch preserves the same semantic destination and owner. Retained
 instruction revisions and config draft/baseline/save queues live above the
 presentation branch, not in duplicate hidden editors; a pending save cannot erase
 a newer draft after switching presentation.
-The overview header uses a 40px light Mona Sans title and the outline avatar.
+The overview header uses a 40px light Inter title and the outline avatar.
 **Open chat** sits beside the action menu: duplicate, set default, hide/show in
 the chat list, copy the actual profile path, and a hint directing deletion to
 Settings → General. Menu rows have 44px targets. Disconnection warnings reflect
@@ -372,7 +372,7 @@ rails share their rows (the lights sit in the 60px band above either way): 30px 
 brighter tile with its glyph in full ink; the foot (notifications, usage, Settings) carries 20px glyphs 40px off the
 floor, and Routines draws a clock. The rail never moves between states and has no edge of its own. The redesigned chat sidebar
 (340px, "Prod - Desktop" Panel 16292:15497) opens with its header (Top 16292:15498): the "Hermes"
-wordmark in Oswald Light 30 over a mono "// NOUS RESEARCH" caption (brand marks, never translated),
+wordmark in the display face at 30 over a mono "// NOUS RESEARCH" caption (brand marks, never translated),
 and at its end a 30px search button. Search lives behind that button: it brings out a rimmed field
 under New chat with the session-search shortcut's keycaps (hidden on touch), and the shortcut or the
 command palette bring it out too; Escape on an empty field or the button again puts it away and ends
@@ -407,10 +407,9 @@ card at 2% ink (set 16292:15581) under a 52px header, its dot in the machine's s
 label at the end. Closing it folds the card down to that header at the same width and height; open, the
 header sticks to the top of the list while its agents scroll under it. Agents are cards inside it (16292:15592): radius 9, the agent's 32px colour tile (in its
 snapped Figma primary, `lib/portal-profile-color.ts`; Figma's character avatars are not adopted) over
-the name and a mono second line (roster description, else the chat count), the caret at the end and the
-CRT texture dodged into the fill. The open agent is the brand slab (white .10 / black .40 / blue), the
-others a navy card; light draws both as a pale brand card under a 1px brand rule, solid for the open
-one. An agent's chats are 40px rows across the machine card with the dot slot 30px in; the open chat takes
+the name and a mono second line (roster description, else the chat count) and the caret at the end,
+on a flat fill. The open agent is the steel slab, the others a steel veil; light draws both as a pale
+brand card under a 1px brand rule, solid for the open one. An agent's chats are 40px rows across the machine card with the dot slot 30px in; the open chat takes
 the brand-selection fill and full ink (no dot when settled) while the agent's other chats sit at the
 ladder's floor.
 An agent's card lists its three most recent chats (plus the open one and any running or unread)
@@ -435,8 +434,8 @@ sharing its peers' inactive, hover, and selected tones in both light and dark th
 rail destinations rest at .4 ink on navy tiles and the open one takes the brighter tile with its glyph in
 full ink.
 The Hermes Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
-floating `--ui-bg-elevated`, the canvas `--portal-skin-window`: navy `#0a0a1a` / `#07071a` /
-`#0d0d1e` on dark); the shell's panels derive from them. Custom theme choices and classic styling
+floating `--ui-bg-elevated`, the canvas `--portal-skin-window`: the Lancer navy `#061024` /
+`#0b1b3a` / `#182d57` on dark); the shell's panels derive from them. Custom theme choices and classic styling
 stay available.
 The **Redesigned interface** preference gates the setup guide, catalog/agent
 controls, composer layout, machine menu, and hidden-agent presentation as well as
@@ -485,7 +484,7 @@ A stage narrower than the column keeps `--page-content-inset` (24px, 16 on a pho
 that reads the column token (`page-column`), so a new page cannot lay its own.
 Every H1 (or agent hero) tops out at the same y; header actions end
 at the column's right edge. Global Settings is the exception ("Prod - Desktop" 06 · Settings/Account,
-16292:16447): a 640px column centred in the stage, its H1 (Oswald Light 40/48, -1px) 104px under the
+16292:16447): a 640px column centred in the stage, its H1 (the display face, 32/40) 104px under the
 stage's top with a mono description; the column's content box is its text column, 32px inside
 the 640 (the header and the scroller pad to it), so the header, section heads (14 SemiBold at .8),
 forms and every page's own content start at one x, and only the card primitives (SettingsCard,
@@ -493,8 +492,7 @@ SettingsDisclosure, the empty block) bleed out to the column's edges with their 
 and under their rows, rows 12px with 16px Regular labels and mono descriptions. Its panel (16292:16359)
 titles "Settings" on a 30px inset with the settings search at its end (the band's pill is gone; typing
 and ⌘K still open the palette), 40px rows 4px apart in SemiBold with no stroke on the selected one, and
-the Agent settings card 20px under them: radius 9, borderless, the lattice art masked in from its
-leading edge. Figma's "// META INFO" caption (placeholder copy) and its Help & Feedback entry (no
+the Agent settings card 20px under them: radius 4, borderless and flat. Figma's "// META INFO" caption (placeholder copy) and its Help & Feedback entry (no
 destination yet) are not built; Advanced and the Documentation link stay, though Figma omits them.
 An agent's page has one vertical menu (Figma 1036:7189). On Overview and History the
 page sidebar panel lists the agents; on the Settings tab the same panel swaps to
@@ -625,16 +623,17 @@ tie `styles.css`'s own `:root.dark` rules on specificity and must come later).
 1. **Navy, flat, layered.** One navy family: canvas → translucent panels → stage
    → cards. Depth comes from 2–5% ink layers and hairlines, not shadows; only
    floating things (menus, popovers, dialogs, toasts, the composer) cast one.
-2. **One brand gesture.** `#0000F2` fills primary actions, toggles, checked
+2. **One brand gesture.** Steel `#3B5584` fills primary actions, toggles, checked
    states and the active tab underline; everything else is neutral ink. Thin
-   blue (rings, links, counts) uses the lighter brand ink on dark.
-3. **Display for names, sans for everything else.** Oswald Light only for H1,
-   panel/dialog titles and the wordmark; Mona Sans for UI; mono for paths, ids
-   and code (OFL stand-ins for Figma's Rules Compressed / Aeonik Fono Pro).
+   marks (rings, links, counts) use steel-light `#8FA8D6` on dark.
+3. **Display for names, sans for everything else.** Cinzel (600, capitals) only for H1,
+   panel/dialog titles and the wordmark; Inter for UI; JetBrains Mono for
+   eyebrows, paths, ids and code. A font chosen in Appearance leads both.
 4. **A small, fixed type scale and an AA ink ladder.** Nine sizes, four text inks
    that all pass 4.5:1 on every surface.
-5. **Radius by role.** 2 chip, 3 control, 4 card, 6 chat surface, 8 floating,
-   9 panel corner.
+5. **Radius by role, small.** 2 chip, 4 on every surface (card, menu, dialog,
+   panel, frame), at most 8 on controls such as the composer; round only for
+   switch tracks, swatches and dots.
 6. **Rows, not boxes.** Grouped rows in one card with hairline dividers; no card
    in a card; sections separated by space, not rules.
 7. **Instant navigation, quiet motion.** Navigation and selection never animate;
@@ -702,10 +701,9 @@ so nested surfaces never compound a veil; covers that cannot (`--portal-surface-
 `--portal-page-background`) take the veil flattened onto the ground. With a sidebar or page nav
 docked (wide), the figure artworks move right by Figma's own amount to stay on the stage; every
 image carries bleed past every placement (Ascend repeats across), so no window size ever reaches an
-image edge. The panels carry Figma's NOISE effects as small tiling PNGs
-(`assets/portal-noise-*.png`, `--artwork-panel-noise`/`--artwork-stage-noise`): the sidebar kind in
-both themes, the stage in light. Each is its `feTurbulence` SVG beside it rendered once at 2x: used
-directly, the filter is recomputed for every tile the compositor rasters, which made scrolling flash.
+image edge. The panels are flat, with no noise or grain (`assets/brand/BRAND.md`):
+`--artwork-panel-noise` and `--artwork-stage-noise` stay as empty layers so the painters' blend-mode
+lists keep lining up.
 Page-wide state a style needs goes on the root as an attribute (`useRootAttribute`), never as
 `:root:has(…)`: that selector makes Chromium re-match every `:has()` rule across the document on
 each DOM change. Figma's
@@ -738,10 +736,13 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-raw-blue` | `#0000f2` | ″ | Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. |
-| `--portal-raw-blue-ink-dark` | `#8585ff` | ″ | The blue lightened to AA for thin marks (rings, links, counts) on navy. |
-| `--portal-raw-loading-subtitle-light` | `#565883` | ″ | The loading screen's subtitle (HADESK-464): a cool slate, one step off the ink ladder so the brand headline keeps the eye. The light mode's slate is ~6:1 on #f2f2f2. |
-| `--portal-raw-loading-subtitle-dark` | `#9ea0c7` | ″ | The dark mode's slate: ~7.9:1 on the navy (#07071a). |
+| `--portal-raw-blue` | `#3b5584` | ″ | The Lancer brand (assets/brand/BRAND.md). "blue" is the default accent's id, kept for saved picks; it wears steel: fills of primary actions, toggles, checked states, the active tab underline. |
+| `--portal-raw-blue-ink-dark` | `#8fa8d6` | ″ | Steel-light, AA for thin marks (rings, links, counts) on navy. |
+| `--portal-raw-navy-deep` | `#061024` | ″ | The dark canvas family: the deepest layer (rails, bands), the main canvas, panels and elevation. |
+| `--portal-raw-navy-mid` | `#182d57` | ″ |  |
+| `--portal-raw-mist` | `#f2f5fa` | ″ | The secondary light surface. |
+| `--portal-raw-loading-subtitle-light` | `#4a5a7d` | ″ | The loading screen's subtitle (HADESK-464): a cool slate, one step off the ink ladder so the brand headline keeps the eye. The light mode's slate is ~6.3:1 on the mist. |
+| `--portal-raw-loading-subtitle-dark` | `#9fb0d0` | ″ | The dark mode's slate: ~7.8:1 on the navy (#0b1b3a). |
 | `--portal-raw-violet` | `#6d28d9` | ″ | "Make it yours" (Onboarding 18695:18059): the seven other colours the brand gesture can wear, in the swatches' order. Each is a fill, the ink on it, the brand ink on light and the brand ink on navy. Deep fills (violet, pink, red, orange) take white ink and are their own light ink; bright ones (yellow, green, cyan: Figma's secondary colours as drawn) take the navy ink and a darkened light ink. Every set keeps the blue's contrast duties: 4.5:1 for the on-brand ink, the brand ink on every light and dark panel, and the text on a brand selection (portal-accent-contrast.test.ts). |
 | `--portal-raw-violet-ink-dark` | `#b79cff` | ″ |  |
 | `--portal-raw-pink` | `#b0124f` | ″ |  |
@@ -755,25 +756,25 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-raw-yellow-ink-light` | `#666000` | ″ |  |
 | `--portal-raw-orb-yellow-light` | `#9e7400` | ″ |  |
 | `--portal-raw-green-deep` | `#086b36` | ″ |  |
-| `--portal-raw-green-ink-dark` | `#3fd68a` | ″ |  |
+| `--portal-raw-green-ink-dark` | `#5ee6a0` | ″ |  |
 | `--portal-raw-cyan` | `#00f2f2` | ″ |  |
 | `--portal-raw-cyan-ink-light` | `#00696b` | ″ |  |
-| `--portal-raw-navy` | `#0b0b24` | ″ | The ink on a bright fill: the dark canvas navy (--portal-raw-navy-channels). |
-| `--portal-raw-accent` | `var(--portal-raw-blue)` | ″ | The accent the brand gesture wears: the blue, or the person's pick (data-portal-accent, below). The navy family (veils, panels, the composer card) stays on the blue whatever the accent. |
+| `--portal-raw-navy` | `#0b1b3a` | ″ | The ink on a bright fill: the dark canvas navy (--portal-raw-navy-channels). |
+| `--portal-raw-accent` | `var(--portal-raw-blue)` | ″ | The accent the brand gesture wears: the blue, or the person's pick (data-portal-accent, below). The navy family (veils, panels, the composer card) stays navy whatever the accent. |
 | `--portal-raw-accent-on` | `var(--portal-raw-white)` | ″ |  |
 | `--portal-raw-accent-ink-light` | `var(--portal-raw-blue)` | ″ |  |
 | `--portal-raw-accent-ink-dark` | `var(--portal-raw-blue-ink-dark)` | ″ |  |
-| `--portal-raw-white` | `#f2f2f2` | ″ | Figma primary/white: ink on the brand fill. |
+| `--portal-raw-white` | `#f2f5fa` | ″ | Figma primary/white: ink on the brand fill. |
 | `--portal-raw-pure-white` | `#fff` | ″ |  |
 | `--portal-raw-black` | `#000` | ″ |  |
-| `--portal-raw-elevated-dark` | `#0d0d1e` | ″ | The floating fill (menus, popovers, dialogs, drawers, toasts): solid in both modes, never see-through (LB-08; Figma 878:6044 #0D0D1E on dark, white on light). |
+| `--portal-raw-elevated-dark` | `var(--portal-raw-navy-mid)` | ″ | The floating fill (menus, popovers, dialogs, drawers, toasts): solid in both modes, never see-through (LB-08): navy-mid on dark, white on light. |
 | `--portal-raw-elevated-light` | `#ffffff` | ″ |  |
-| `--portal-raw-thumb-canvas-light` | `#f3f3f6` | ″ | Appearance thumbnails (HADESK-644): the sidebar-view schematic canvas on light and on dark, and the Dark color-mode preview, which keeps its own canvas in both modes so it stays recognizable. |
-| `--portal-raw-thumb-canvas-dark` | `#111129` | ″ |  |
-| `--portal-raw-thumb-dark-preview` | `#0e0e22` | ″ |  |
-| `--portal-raw-floating-dark` | `#202033` | ″ | Opaque navy-charcoal for model picker, filter, provider, effort, and benchmark help floating menus on dark. |
-| `--portal-raw-green` | `#00f279` | ″ | Figma secondary/green (live dots and gradients); at .6 it is the connected / online ink on dark (1089:8305). |
-| `--portal-raw-green-60` | `color-mix(in srgb, var(--portal-raw-green) 60%, transparent)` | ″ |  |
+| `--portal-raw-thumb-canvas-light` | `var(--portal-raw-mist)` | ″ | Appearance thumbnails (HADESK-644): the sidebar-view schematic canvas on light and on dark, and the Dark color-mode preview, which keeps its own canvas in both modes so it stays recognizable. |
+| `--portal-raw-thumb-canvas-dark` | `var(--portal-raw-navy)` | ″ |  |
+| `--portal-raw-thumb-dark-preview` | `var(--portal-raw-navy)` | ″ |  |
+| `--portal-raw-floating-dark` | `var(--portal-raw-navy-mid)` | ″ | Opaque navy-mid for model picker, filter, provider, effort, and benchmark help floating menus on dark. |
+| `--portal-raw-green` | `#00f279` | ″ | Figma secondary/green (live dots and gradients); the "60" step (at .8, for 4.5:1 on navy-mid) is the connected / online ink on dark (1089:8305). |
+| `--portal-raw-green-60` | `color-mix(in srgb, var(--portal-raw-green) 80%, transparent)` | ″ |  |
 | `--portal-raw-mint-deep` | `#0f6d4a` | ″ | Connected / online ink on light: the green darkened to AA. |
 | `--portal-raw-badge-green` | `#007a3d` | ″ | Status labels (redesign/status-label.css): each semantic pair is chosen for ≥ 4.5:1 between its ink and fill in both modes, computed in status-label.test.tsx. Dark wears the solid pill with white (or amber-on-brown) ink; light wears the pale tint with the deepened ink. |
 | `--portal-raw-badge-green-tint` | `#e6f4ec` | ″ |  |
@@ -783,10 +784,10 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-raw-amber` | `#f2c230` | ″ |  |
 | `--portal-raw-badge-amber` | `#8a4b00` | ″ |  |
 | `--portal-raw-badge-amber-tint` | `#fff4e0` | ″ |  |
-| `--portal-raw-badge-neutral-strong` | `#2b2b3d` | ″ |  |
-| `--portal-raw-badge-neutral-ink` | `#e8e8f0` | ″ |  |
-| `--portal-raw-badge-neutral-ink-strong` | `#3f3f46` | ″ |  |
-| `--portal-raw-badge-neutral-tint` | `#ececef` | ″ |  |
+| `--portal-raw-badge-neutral-strong` | `#2c3f66` | ″ |  |
+| `--portal-raw-badge-neutral-ink` | `#e8eef8` | ″ |  |
+| `--portal-raw-badge-neutral-ink-strong` | `#33415e` | ″ |  |
+| `--portal-raw-badge-neutral-tint` | `#e6eaf2` | ″ |  |
 | `--portal-raw-msg-chip-good-fill` | `#005a2e` | ″ | Messaging platform status chips (HADESK-411, Figma 2937:10668): the dark-mode solid pills. |
 | `--portal-raw-msg-chip-good-ink` | `#e2f5ea` | ″ |  |
 | `--portal-raw-msg-chip-warn-fill` | `#4d4a00` | ″ |  |
@@ -795,22 +796,22 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-raw-msg-chip-attention-ink` | `#fdf0dc` | ″ |  |
 | `--portal-raw-msg-chip-danger-fill` | `#931a25` | ″ |  |
 | `--portal-raw-msg-chip-danger-ink` | `#fce7e8` | ″ |  |
-| `--portal-raw-msg-chip-neutral-fill` | `#4a4a55` | ″ |  |
-| `--portal-raw-msg-chip-neutral-ink` | `#ededf0` | ″ |  |
-| `--portal-raw-orange` | `#f27900` | ″ | Figma secondary/orange: pending and warning. |
+| `--portal-raw-msg-chip-neutral-fill` | `#3a496b` | ″ |  |
+| `--portal-raw-msg-chip-neutral-ink` | `#edf0f7` | ″ |  |
+| `--portal-raw-orange` | `#ffa042` | ″ | Figma secondary/orange: pending and warning. |
 | `--portal-raw-danger` | `#a22a20` | ″ | Danger fill and stroke (877:4212, 878:7066, 1038:7836) and its soft status text (877:4312). |
-| `--portal-raw-danger-soft` | `#cc8a84` | ″ |  |
-| `--portal-raw-danger-bright` | `#ff7373` | ″ | The danger label on dark (1038:7836): bright enough for 4.5:1 on the danger tint. |
-| `--portal-raw-spectrum-red` | `#aa1515` | ″ | The composer's spectrum edge (906:19872). |
-| `--portal-raw-spectrum-yellow` | `#ddd61c` | ″ |  |
+| `--portal-raw-danger-soft` | `#eaa9a2` | ″ |  |
+| `--portal-raw-danger-bright` | `#ff9d9d` | ″ | The danger label on dark (1038:7836): bright enough for 4.5:1 on the danger tint. |
+| `--portal-raw-spectrum-red` | `var(--portal-raw-blue)` | ″ | The composer's edge (906:19872): the accent running into steel and steel-light. |
+| `--portal-raw-spectrum-yellow` | `var(--portal-raw-blue-ink-dark)` | ″ |  |
 | `--portal-raw-gray` | `#797979` | ″ | The neutral of a hovered sidebar row's gradient (1089:8351): the selected row's brand ramp in grayscale. |
-| `--portal-raw-navy-channels` | `11 11 36` | ″ | The HUD's transcript sheet: the dark canvas navy as channels, laid at the HUD's own alphas (styles.css). Always dark, in both modes: its ink is white over someone else's window. |
+| `--portal-raw-navy-channels` | `11 27 58` | ″ | The HUD's transcript sheet: the dark canvas navy as channels, laid at the HUD's own alphas (styles.css). Always dark, in both modes: its ink is white over someone else's window. |
 | `--portal-raw-shadow-4` | `rgb(0 0 0 / 0.04)` | ″ | Shadow inks. |
 | `--portal-raw-shadow-8` | `rgb(0 0 0 / 0.08)` | ″ |  |
 | `--portal-raw-shadow-20` | `rgb(0 0 0 / 0.2)` | ″ |  |
 | `--portal-raw-shadow-50` | `rgb(0 0 0 / 0.5)` | ″ |  |
 | `--portal-raw-highlight-5` | `rgb(255 255 255 / 0.05)` | ″ | The workspace frame's top highlight (16292:14463): white at .05. |
-| `--portal-raw-shadow-navy-10` | `rgb(18 20 38 / 0.1)` | ″ | Light's workspace frame shadow ink (16292:23801): a navy at .1. |
+| `--portal-raw-shadow-navy-10` | `rgb(11 27 58 / 0.1)` | ″ | Light's workspace frame shadow ink (16292:23801): a navy at .1. |
 | `--portal-raw-ink-2` | `color-mix(in srgb, var(--ui-base) 2%, transparent)` | ″ | The ink ladder (LANGUAGE §1.1): Figma's light/2, 5, 10, 40 plus the page steps 3, 4, 8, 14, 22, 28 and the rail's 7 (hover) and 60 (rest ink). No other neutral alpha belongs to the language; the off-ladder steps still in use are listed in color.css and the "Still to unify" table. |
 | `--portal-raw-ink-3` | `color-mix(in srgb, var(--ui-base) 3%, transparent)` | ″ |  |
 | `--portal-raw-ink-4` | `color-mix(in srgb, var(--ui-base) 4%, transparent)` | ″ |  |
@@ -827,7 +828,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-raw-ink-60` | `color-mix(in srgb, var(--ui-base) 60%, transparent)` | ″ |  |
 | `--portal-raw-ink-85` | `color-mix(in srgb, var(--ui-base) 85%, transparent)` | ″ | The simplified composer's waveform and its high-contrast CTA (HADESK-378): the dictation bars rest at 60 and read 85 once hot; Talk / Stop fill with 90. |
 | `--portal-raw-ink-90` | `color-mix(in srgb, var(--ui-base) 90%, transparent)` | ″ |  |
-| `--portal-raw-voice-halo` | `rgb(214 40 110 / 0.28)` | ″ | The Talk to Hermes avatar's halo (HADESK-378): the prototype's pink, at .28, blurred under the face. The one literal the composer needed. |
+| `--portal-raw-voice-halo` | `rgb(143 168 214 / 0.28)` | ″ | The Talk to Hermes avatar's halo (HADESK-378): steel-light at .28 under the face. The one literal the composer needed. |
 | `--portal-raw-brand-8` | `color-mix(in srgb, var(--portal-raw-accent) 8%, transparent)` | ″ | Brand tints, in the accent: row selection 8, info banner 10, light brand selection 12, dark brand selection 25, info banner stroke 60. |
 | `--portal-raw-brand-10` | `color-mix(in srgb, var(--portal-raw-accent) 10%, transparent)` | ″ |  |
 | `--portal-raw-brand-12` | `color-mix(in srgb, var(--portal-raw-accent) 12%, transparent)` | ″ |  |
@@ -837,17 +838,17 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-raw-danger-14` | `color-mix(in srgb, var(--portal-raw-danger) 14%, transparent)` | ″ |  |
 | `--portal-raw-danger-20` | `color-mix(in srgb, var(--portal-raw-danger) 20%, transparent)` | ″ |  |
 | `--portal-raw-danger-50` | `color-mix(in srgb, var(--portal-raw-danger) 50%, transparent)` | ″ |  |
-| `--portal-raw-agent-idle-from` | `rgb(135 145 255 / 0.08)` | ″ | The sidebar's agent cards and open chat (HADESK-861 "After B"): the dark palette's cool lavender veil for a resting agent, the brand's Cobalt ramp for the open chat, and the deeper solid Bot Mode cobalt when that agent's own Bot Chat is the focused tab. The rims are the same inks one step brighter than each fill so the card separates from the panel. |
+| `--portal-raw-agent-idle-from` | `rgb(143 168 214 / 0.1)` | ″ | The sidebar's agent cards and open chat (HADESK-861 "After B"): a steel veil for a resting agent, the brand's steel ramp for the open chat, and the solid Bot Mode steel-to-navy when that agent's own Bot Chat is the focused tab. The rims are the same inks one step brighter than each fill so the card separates from the panel. |
 | `--portal-raw-agent-idle-to` | `rgb(255 255 255 / 0.035)` | ″ |  |
-| `--portal-raw-agent-idle-rim` | `rgb(165 172 255 / 0.2)` | ″ |  |
-| `--portal-raw-agent-idle-highlight` | `rgb(190 196 255 / 0.09)` | ″ |  |
-| `--portal-raw-agent-chat-from` | `rgb(64 72 255 / 0.28)` | ″ |  |
-| `--portal-raw-agent-chat-to` | `rgb(44 50 195 / 0.18)` | ″ |  |
-| `--portal-raw-agent-chat-rim` | `rgb(133 138 255 / 0.42)` | ″ |  |
-| `--portal-raw-agent-bot-from` | `#2727b8` | ″ |  |
-| `--portal-raw-agent-bot-to` | `#191a78` | ″ |  |
-| `--portal-raw-agent-bot-rim` | `rgb(133 138 255 / 0.55)` | ″ |  |
-| `--portal-raw-slate-selected` | `#1f202c` | ″ | The open chat's Solid Slate (HADESK-861 "After B"): a brand-free pill that sits above the agent card without borrowing the accent, with the spec's top highlight, rim and drop. |
+| `--portal-raw-agent-idle-rim` | `rgb(143 168 214 / 0.22)` | ″ |  |
+| `--portal-raw-agent-idle-highlight` | `rgb(190 207 238 / 0.09)` | ″ |  |
+| `--portal-raw-agent-chat-from` | `rgb(59 85 132 / 0.55)` | ″ |  |
+| `--portal-raw-agent-chat-to` | `rgb(24 45 87 / 0.5)` | ″ |  |
+| `--portal-raw-agent-chat-rim` | `rgb(143 168 214 / 0.45)` | ″ |  |
+| `--portal-raw-agent-bot-from` | `var(--portal-raw-blue)` | ″ |  |
+| `--portal-raw-agent-bot-to` | `var(--portal-raw-navy-mid)` | ″ |  |
+| `--portal-raw-agent-bot-rim` | `rgb(143 168 214 / 0.55)` | ″ |  |
+| `--portal-raw-slate-selected` | `#243a69` | ″ | The open chat's Solid Slate (HADESK-861 "After B"): a brand-free pill that sits above the agent card without borrowing the accent, with the spec's top highlight, rim and drop. |
 | `--portal-raw-slate-selected-highlight` | `color-mix(in srgb, var(--portal-raw-white) 14%, transparent)` | ″ |  |
 | `--portal-raw-slate-selected-shadow` | `color-mix(in srgb, var(--portal-raw-black) 45%, transparent)` | ″ |  |
 
@@ -855,7 +856,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-surface-tint` | `var(--portal-raw-blue)` | ″ | The one tint the dark surfaces mix in. The Portal skin paints Figma's navy with it; a custom skin clears it so its own theme supplies an untinted surface (see [data-custom-skin] below). Keeping it a token is what lets the default dark mode stay mathematically identical to Figma while every other theme paints clean. |
+| `--portal-surface-tint` | `var(--portal-raw-navy)` | ″ | The navy the dark stage and page surfaces mix in. A custom skin clears it so its own theme supplies an untinted surface (see [data-custom-skin] below). |
 | `--portal-surface-brand` | `var(--portal-raw-accent)` | ″ | Brand, in the accent (blue unless the person picked another). The fill is the same in every theme and mode, and so is the ink on it (white, or the navy on a bright accent); thin rings, underlines and small brand text use the brand ink, which lightens on dark canvases and darkens on light ones for contrast. |
 | `--portal-text-on-brand` | `var(--portal-raw-accent-on)` | ″ |  |
 | `--portal-loading-subtitle` | `var(--portal-raw-loading-subtitle-dark)` | `var(--portal-raw-loading-subtitle-light)` | The loading screen's subtitle (HADESK-464): the slate for this mode (see raw.css). |
@@ -869,7 +870,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-thumb-frame` | `var(--portal-raw-ink-14)` | `color-mix(in srgb, var(--ui-base) 12%, transparent)` |  |
 | `--portal-thumb-frame-selected` | `var(--portal-text-brand)` | ″ |  |
 | `--portal-thumb-ring-selected` | `color-mix(in srgb, var(--portal-text-brand) 25%, transparent)` | `color-mix(in srgb, var(--portal-text-brand) 10%, transparent)` |  |
-| `--portal-composer-fill` | `color-mix( in srgb, var(--portal-raw-pure-white) 8%, color-mix( in srgb, var(--portal-surface-tint) 10%, color-mix(in srgb, var(--portal-raw-black) 80%, var(--ui-chat-surface-background)) ) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 98%, var(--ui-chat-surface-background))` | The composer card (msg 16292:15670): white .05 / blue .10 / black .80 at .94, flattened onto the stage so the transcript never shows through. Figma's card lets 6% of the art through, which lifts it to #171635 on Wing; the opaque card takes white .08 to land there. Light draws it white (16292:27185). Its resting prompt is the card's heading line (16292:15681), a step back from typed text. |
+| `--portal-composer-fill` | `var(--portal-raw-navy-mid)` | `color-mix(in srgb, var(--portal-raw-pure-white) 98%, var(--ui-chat-surface-background))` | The composer card (msg 16292:15670): opaque navy-mid, so the transcript never shows through. Light draws it white (16292:27185). Its resting prompt is the card's heading line (16292:15681), a step back from typed text. |
 | `--portal-composer-prompt-ink` | `var(--portal-text-tertiary)` | ″ |  |
 | `--portal-composer-cta-fill` | `var(--portal-raw-ink-90)` | ″ | The composer's high-contrast CTA circle: Talk, Stop and the dictation strip's insert. Ink at .9 carrying the card's own colour — black-on-white in light, white-on-navy in dark (HADESK-378). |
 | `--portal-composer-cta-ink` | `var(--portal-composer-fill)` | ″ |  |
@@ -890,24 +891,24 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-text-quiet-opacity` | `0.6` | `0.64` | The floor as a layer opacity, for a live line that dims as a whole: full-ink regular text quieted by opacity, not a pale ink stacked under a fade (the working row, design review 2026-11-17). Never below 60%: a dimmer line stops being readable (LB-08). |
 | `--portal-backdrop-opacity` | `0.8` | ″ | What the rest of the first-time splash fades to while one of its rows is lit (Figma 18924:28709, 18924:28895: everything but that row dims by a fifth): one value for the card's dimmed ink and, inverted, the navigation veil laid around the place the row points at. |
 | `--portal-surface-canvas` | `var(--portal-skin-window, var(--ui-bg-chrome))` | `var(--portal-skin-window, color-mix(in srgb, var(--ui-base) 5%, var(--ui-bg-chrome)))` | Window canvas (rails, titlebar band): the skin's own canvas, else its chrome. Under the launch's artwork (portal-artwork.css) it is that artwork's ground instead. |
-| `--portal-artwork-ground-vanilla` | `color-mix( in srgb, var(--portal-raw-pure-white) 2%, color-mix( in srgb, var(--portal-raw-black) 94%, color-mix(in srgb, var(--portal-surface-tint) 20%, var(--portal-raw-navy)) ) )` | ″ | The artworks' grounds (Prod - Desktop › Brand 16291:10506, each row's Background fill): brand blue under black .94 and white .05 (Vanilla 16292:10768), black .90 (Wing 16292:13812), black .96 (Angel 16292:17116, Ascend 16292:20301); Karborn lays black .98 on the blue and lightens it with a blue .10 filter (16292:35757). Light paints #f2f2f2 under both of its artworks (16292:26683). HADESK-861 "After B" darkens the rail's default (Vanilla / no artwork) ground to white .02 / black .94 / the brand tint at .20 over the navy, the first rung of the three-column ladder. |
-| `--portal-artwork-ground-wing` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix(in srgb, var(--portal-raw-black) 90%, var(--portal-surface-tint)) )` | ″ |  |
-| `--portal-artwork-ground-photo` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix(in srgb, var(--portal-raw-black) 96%, var(--portal-surface-tint)) )` | ″ |  |
-| `--portal-artwork-ground-karborn` | `color-mix( in srgb, var(--portal-surface-tint) 10%, color-mix(in srgb, var(--portal-raw-black) 98%, var(--portal-surface-tint)) )` | ″ |  |
+| `--portal-artwork-ground-vanilla` | `var(--portal-raw-navy-deep)` | ″ | The artworks' grounds (Prod - Desktop › Brand 16291:10506): the navy-deep layer, a step toward the canvas or toward black per artwork. Light paints the mist under both of its artworks (16292:26683). |
+| `--portal-artwork-ground-wing` | `color-mix(in srgb, var(--portal-raw-navy) 60%, var(--portal-raw-navy-deep))` | ″ |  |
+| `--portal-artwork-ground-photo` | `color-mix(in srgb, var(--portal-raw-black) 30%, var(--portal-raw-navy-deep))` | ″ |  |
+| `--portal-artwork-ground-karborn` | `color-mix(in srgb, var(--portal-raw-black) 45%, var(--portal-raw-navy-deep))` | ″ |  |
 | `--portal-artwork-ground-light` | `var(--portal-raw-white)` | ″ |  |
-| `--portal-surface-stage-veil` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix(in srgb, var(--portal-raw-black) 85%, color-mix(in srgb, var(--portal-surface-tint) 35%, transparent)) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 80%, transparent)` | Panels over the artwork are veils, Figma's three-layer fills (top layer first), so the art reads through each at its own strength: navy, the brand blue under black, where the previous design put chat on a neutral (white 5% on black). The stage of a new chat and a page body (Panel/flexible 16292:18060, 16292:19906): white .05 / black .85 / blue .35 (HADESK-861 "After B": the stage's #0D0D1C rung, shared by Settings and Connections bodies). |
-| `--portal-surface-stage-veil-conversation` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix(in srgb, var(--portal-raw-black) 85%, color-mix(in srgb, var(--portal-surface-tint) 35%, transparent)) )` | `color-mix( in srgb, var(--portal-raw-black) 2%, color-mix(in srgb, var(--portal-raw-pure-white) 96%, transparent) )` | A conversation strengthens it to focus the transcript (05 · Workspace/Chat 16292:18949): white .05 / black .85 / blue .35 (HADESK-861 "After B"). |
-| `--portal-surface-stage` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix( in srgb, var(--portal-raw-black) 85%, color-mix(in srgb, var(--portal-surface-tint) 35%, var(--portal-surface-canvas)) ) )` | `color-mix( in srgb, var(--portal-raw-black) 2%, color-mix(in srgb, var(--portal-raw-pure-white) 96%, var(--portal-surface-canvas)) )` | The stage flattened onto the canvas: what covers inside a conversation paint (the docked composer's floor, overlays on the transcript) where the art itself is not repainted. |
-| `--portal-sidebar-background` | `color-mix( in srgb, var(--portal-raw-pure-white) 2%, color-mix( in srgb, var(--portal-raw-black) 85%, color-mix(in srgb, var(--portal-surface-tint) 30%, var(--portal-surface-canvas)) ) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 98%, var(--portal-surface-canvas))` | The chat sidebar's opaque fill (the shared sidebar surface, sheets): its veil flattened onto the canvas. HADESK-861 "After B": white .02 / black .85 / blue .30 — the sidebar's #0A0A17 rung, between the rail and the stage. |
-| `--portal-page-background` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix( in srgb, var(--portal-raw-black) 85%, color-mix(in srgb, var(--portal-surface-tint) 35%, var(--portal-surface-canvas)) ) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 80%, var(--portal-surface-canvas))` | Routed pages lay their nav and body on the window canvas like chat (06 · Settings/Account 16292:19723): the band shows the art, the body is the new chat's stage, flattened here for what covers it. HADESK-861 "After B" keeps Settings, Connections and every page body on the stage's rung. |
+| `--portal-surface-stage-veil` | `color-mix(in srgb, var(--portal-surface-tint) 88%, transparent)` | `color-mix(in srgb, var(--portal-raw-pure-white) 80%, transparent)` | Panels over the artwork are navy veils, so the art reads through faintly. The stage of a new chat and a page body (Panel/flexible 16292:18060, 16292:19906). |
+| `--portal-surface-stage-veil-conversation` | `color-mix(in srgb, var(--portal-surface-tint) 94%, transparent)` | `color-mix( in srgb, var(--portal-raw-black) 2%, color-mix(in srgb, var(--portal-raw-pure-white) 96%, transparent) )` | A conversation strengthens it to focus the transcript (05 · Workspace/Chat 16292:18949). |
+| `--portal-surface-stage` | `color-mix(in srgb, var(--portal-surface-tint) 92%, var(--portal-surface-canvas))` | `color-mix( in srgb, var(--portal-raw-black) 2%, color-mix(in srgb, var(--portal-raw-pure-white) 96%, var(--portal-surface-canvas)) )` | The stage flattened onto the canvas: what covers inside a conversation paint (the docked composer's floor, overlays on the transcript) where the art itself is not repainted. |
+| `--portal-sidebar-background` | `color-mix(in srgb, var(--portal-raw-navy) 50%, var(--portal-raw-navy-deep))` | `var(--portal-raw-mist)` | The chat sidebar's opaque fill (the shared sidebar surface, sheets): the rung between the navy-deep rail and the navy stage. |
+| `--portal-page-background` | `color-mix(in srgb, var(--portal-surface-tint) 92%, var(--portal-surface-canvas))` | `color-mix(in srgb, var(--portal-raw-pure-white) 80%, var(--portal-surface-canvas))` | Routed pages lay their nav and body on the window canvas like chat (06 · Settings/Account 16292:19723): the body is the stage's navy. |
 | `--portal-page-sidebar-background` | `var(--portal-sidebar-background)` | ″ |  |
-| `--portal-surface-collection` | `color-mix( in srgb, var(--portal-raw-pure-white) 2%, color-mix(in srgb, var(--portal-raw-black) 65%, color-mix(in srgb, var(--portal-surface-tint) 10%, transparent)) )` | `color-mix(in srgb, var(--portal-raw-black) 5%, transparent)` | A collection's cards and table on a page body (Library 1163:18113, 1163:18155): white .02 / black .50 / blue .10 over the stage. |
-| `--portal-surface-elevated` | `var(--portal-raw-elevated-dark)` | `var(--portal-raw-elevated-light)` | Menus, popovers, dialogs, drawers, toasts: the solid floating fill (#0D0D1E on dark, #FFFFFF on light). Solid, never see-through (LB-08). |
-| `--portal-surface-floating` | `var(--portal-raw-floating-dark)` | `var(--portal-surface-elevated)` | Model picker, filter, provider, effort, and help floating menus: opaque #202033 on dark, elevated white on light. |
-| `--portal-surface-card` | `color-mix( in srgb, var(--portal-raw-pure-white) 7%, color-mix(in srgb, var(--portal-raw-black) 55%, color-mix(in srgb, var(--portal-surface-tint) 20%, transparent)) )` | `color-mix(in srgb, var(--portal-raw-black) 5%, transparent)` | Cards of grouped rows (1036:7576, 18563:9589): HADESK-861 "After B" lifts them off the page as content groups — white .07 / black .55 / blue .20, no outer rim. |
+| `--portal-surface-collection` | `color-mix(in srgb, var(--portal-raw-navy-mid) 50%, transparent)` | `color-mix(in srgb, var(--portal-raw-black) 5%, transparent)` | A collection's cards and table on a page body (Library 1163:18113, 1163:18155): navy-mid at half. |
+| `--portal-surface-elevated` | `var(--portal-raw-elevated-dark)` | `var(--portal-raw-elevated-light)` | Menus, popovers, dialogs, drawers, toasts: the solid floating fill (navy-mid on dark, white on light). Solid, never see-through (LB-08). |
+| `--portal-surface-floating` | `var(--portal-raw-floating-dark)` | `var(--portal-surface-elevated)` | Model picker, filter, provider, effort, and help floating menus: opaque navy-mid on dark, elevated white on light. |
+| `--portal-surface-card` | `color-mix(in srgb, var(--portal-raw-navy-mid) 85%, transparent)` | `color-mix(in srgb, var(--portal-raw-black) 5%, transparent)` | Cards of grouped rows (1036:7576, 18563:9589): navy-mid lifts them off the page as content groups, no outer rim. |
 | `--portal-settings-card` | `var(--portal-surface-card)` | `color-mix(in srgb, var(--portal-raw-black) 5%, transparent)` | Global Settings' and Connections' cards share that lifted fill (18563:9589); their dividers light/10 and section heads at .8 ink. |
 | `--portal-settings-divider` | `var(--portal-raw-ink-10)` | ″ |  |
-| `--portal-welcome-card` | `color-mix( in srgb, var(--portal-raw-pure-white) 2%, color-mix(in srgb, var(--portal-raw-black) 60%, color-mix(in srgb, var(--portal-surface-tint) 20%, transparent)) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 85%, transparent)` | The first-time splash's cards (Onboarding 18695:17163 "Information", the artwork cards): white .02 / black .60 / blue .20 over the stage. |
+| `--portal-welcome-card` | `color-mix(in srgb, var(--portal-raw-navy-mid) 70%, transparent)` | `color-mix(in srgb, var(--portal-raw-pure-white) 85%, transparent)` | The first-time splash's cards (Onboarding 18695:17163 "Information", the artwork cards): navy-mid over the stage. |
 | `--portal-surface-brand-card` | `var(--portal-raw-brand-10)` | ″ | Hermes' answer to a message held until sign up (18695:18641): the accent at 10%. |
 | `--portal-badge-ok-fill` | `var(--portal-raw-badge-green)` | `var(--portal-raw-badge-green-tint)` | Status labels (redesign/status-label.tsx): dark wears the solid pill with crisp ink, light the pale tint with the deepened ink; every pair is ≥ 4.5:1 in both modes, computed in status-label.test.tsx. The waiting names are the settings and agent badges' aliases. |
 | `--portal-badge-ok-ink` | `var(--portal-raw-pure-white)` | `var(--portal-raw-badge-green)` |  |
@@ -925,9 +926,9 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-surface-selected` | `var(--portal-raw-ink-10)` | ″ | Neutral selection: list rows, nav rows (1036:7409), with --portal-stroke-selected. |
 | `--portal-surface-row-hover` | `var(--portal-raw-ink-7)` | ″ | A row under the pointer on a panel, the stage or a card: hover 7%, selected 10%, one level per state everywhere (LB-08). |
 | `--portal-surface-skeleton` | `var(--portal-raw-ink-8)` | ″ | Content still loading (skeleton bars, tiles and rows): one quiet ink block on any surface. |
-| `--portal-surface-chrome` | `color-mix( in srgb, var(--portal-raw-pure-white) 5%, color-mix(in srgb, var(--portal-raw-black) 60%, color-mix(in srgb, var(--portal-surface-tint) 20%, transparent)) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 20%, transparent)` | 30px chrome buttons and the session pill: the band's navy tile, white .05 / black .60 / blue .20 (16292:15285, 16292:15297), the glyph at .4; hover and pressed brighten a step each. |
-| `--portal-surface-chrome-hover` | `color-mix( in srgb, var(--portal-raw-pure-white) 8%, color-mix(in srgb, var(--portal-raw-black) 60%, color-mix(in srgb, var(--portal-surface-tint) 30%, transparent)) )` | `var(--portal-raw-ink-5)` |  |
-| `--portal-surface-chrome-pressed` | `color-mix( in srgb, var(--portal-raw-pure-white) 10%, color-mix(in srgb, var(--portal-raw-black) 60%, color-mix(in srgb, var(--portal-surface-tint) 40%, transparent)) )` | `var(--portal-raw-ink-10)` |  |
+| `--portal-surface-chrome` | `color-mix(in srgb, var(--portal-raw-navy-mid) 60%, transparent)` | `color-mix(in srgb, var(--portal-raw-pure-white) 20%, transparent)` | 30px chrome buttons and the session pill: a navy-mid tile (16292:15285, 16292:15297), the glyph at .4; hover and pressed brighten a step each. |
+| `--portal-surface-chrome-hover` | `color-mix(in srgb, var(--portal-raw-navy-mid) 80%, transparent)` | `var(--portal-raw-ink-5)` |  |
+| `--portal-surface-chrome-pressed` | `var(--portal-raw-navy-mid)` | `var(--portal-raw-ink-10)` |  |
 | `--portal-text-chrome` | `var(--portal-raw-ink-40)` | `color-mix(in srgb, var(--ui-base) 48%, transparent)` |  |
 | `--portal-status-chip-fill` | `var(--portal-surface-chrome)` | `color-mix(in srgb, var(--portal-raw-pure-white) 60%, transparent)` | The status bar's chips (tab 1262:39845): the band's chrome tile in dark, white .6 in light. |
 | `--portal-hud-ink-user` | `color-mix(in srgb, var(--portal-raw-blue-ink-dark) 55%, var(--portal-raw-pure-white))` | ″ | Your own lines in the HUD's transcript: the brand ink lightened to body-text contrast on its navy sheet. One value in both modes; the sheet is always dark. |
@@ -961,8 +962,8 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-stroke-selected` | `var(--portal-raw-ink-5)` | ″ |  |
 | `--portal-stroke-floating` | `var(--portal-raw-ink-10)` | ″ |  |
 | `--portal-stroke-floating-menu` | `var(--portal-raw-ink-14)` | ″ | 1px 14%-ink perimeter stroke for model picker, filter, provider, effort, and help floating menus. |
-| `--portal-status-online` | `var(--portal-raw-green-60)` | `var(--portal-raw-mint-deep)` | Status inks, one set for the whole redesign (sidebar machines, dots, chips, page status text): online is secondary/green at .6 (1089:8305, the newest sidebar), pending Figma's orange, failed its soft red; each passes 4.5:1 on its mode's panels. |
-| `--portal-status-pending` | `var(--portal-raw-orange)` | `color-mix(in srgb, var(--portal-raw-orange) 70%, var(--portal-raw-black))` |  |
+| `--portal-status-online` | `var(--portal-raw-green-60)` | `var(--portal-raw-mint-deep)` | Status inks, one set for the whole redesign (sidebar machines, dots, chips, page status text): online is secondary/green at .8 (1089:8305, the newest sidebar), pending Figma's orange, failed its soft red; each passes 4.5:1 on its mode's panels. |
+| `--portal-status-pending` | `var(--portal-raw-orange)` | `color-mix(in srgb, var(--portal-raw-orange) 55%, var(--portal-raw-black))` |  |
 | `--portal-status-attention` | `var(--portal-raw-amber)` | `var(--portal-raw-badge-amber)` |  |
 | `--portal-status-error-ink` | `var(--portal-raw-danger-soft)` | `var(--portal-raw-danger)` |  |
 | `--portal-badge-online-fill` | `color-mix(in srgb, var(--portal-status-online) 12%, transparent)` | ″ | Status badges (components/ui/badge.tsx success / warn): the status ink on a tint of itself, so each mode's ink brings its own tint. |
@@ -996,7 +997,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-surface-switch-hover` | `color-mix(in srgb, var(--ui-base) 20%, transparent)` | ″ |  |
 | `--portal-stroke-checkbox-hover` | `color-mix(in srgb, var(--ui-base) 45%, transparent)` | ″ |  |
 | `--portal-surface-card-inline` | `color-mix(in srgb, var(--ui-base) 5%, var(--ui-chat-surface-background))` | `color-mix(in srgb, var(--ui-base) 2%, var(--ui-chat-surface-background))` |  |
-| `--portal-sidebar-panel-background` | `color-mix( in srgb, var(--portal-raw-pure-white) 2%, color-mix(in srgb, var(--portal-raw-black) 85%, color-mix(in srgb, var(--portal-surface-tint) 30%, transparent)) )` | `color-mix(in srgb, var(--portal-raw-pure-white) 98%, transparent)` | The chat sidebar, side tool panels and page navs (Panel 16292:18203): white .02 / black .85 / blue .30 (HADESK-861 "After B": one rung with the sidebar's own fill), so the art still reads through. |
+| `--portal-sidebar-panel-background` | `color-mix(in srgb, var(--portal-raw-navy-deep) 70%, transparent)` | `color-mix(in srgb, var(--portal-raw-pure-white) 98%, transparent)` | The chat sidebar, side tool panels and page navs (Panel 16292:18203): navy-deep veil, so the art still reads through. |
 | `--portal-orb-mask-blue` | `var(--portal-raw-blue)` | ″ | Agent orb cyanotype duotone masks (Figma Artwork 17032:1351). |
 | `--portal-orb-mask-violet` | `var(--portal-raw-violet)` | ″ |  |
 | `--portal-orb-mask-pink` | `var(--portal-raw-pink)` | ″ |  |
@@ -1025,22 +1026,22 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-font-display` | `var(--dt-font-chosen, 'Oswald'), var(--dt-font-sans)` | ″ | H1, panel, dialog and drawer titles, the wordmark. |
-| `--portal-font-body` | `var(--dt-font-chosen, 'Mona Sans'), var(--dt-font-sans)` | ″ | Every other line of UI. |
+| `--portal-font-display` | `var(--dt-font-chosen, 'Cinzel'), var(--dt-font-sans)` | ″ | H1, panel, dialog and drawer titles, the wordmark. |
+| `--portal-font-body` | `var(--dt-font-chosen, 'Inter'), var(--dt-font-sans)` | ″ | Every other line of UI. |
 | `--portal-font-mono` | `var(--dt-font-mono)` | ″ | Raw data only: code, paths, ids, slugs and backend output, where columns and glyph shapes carry meaning. The theme's mono, the bundled JetBrains Mono standing in for Aeonik Fono. |
 | `--portal-font-signal` | `var(--dt-font-chosen, var(--dt-font-mono)), var(--dt-font-mono)` | ″ | Signal text drawn in the mono face (Figma's Nous/Uppercase and Nous/Metadata: tags, statuses, eyebrows, keycaps, captions, status-bar chips, an agent's own words). It is read, not parsed, so a chosen font leads it too; without one it is the mono face Figma draws. |
-| `--portal-type-loading-headline-size` | `clamp(30px, 3.2vw, 34px)` | ″ | The loading screen's headline (HADESK-464): Oswald Regular, 34px at a wide window, down to 30 at a narrow one, on the display tracking step. |
-| `--portal-tracking-loading-headline` | `-1px` | ″ |  |
-| `--portal-type-display-xl-size` | `2.5rem` | ″ | Page H1, agent name (1036:7378). |
-| `--portal-type-display-lg-size` | `1.875rem` | ″ | Panel title, sub-page H2, dialog and drawer title (1036:7476, 1038:7797). |
-| `--portal-type-display-md-size` | `2.25rem` | ″ | Messaging platform drawer title (HADESK-411, Figma 2937:10668: Oswald Light 36/44). |
-| `--portal-type-display-sm-size` | `1.25rem` | ″ | Global nav brand mark (HADESK-265 / Figma 2659:20401: Oswald Light 20/24, -1%). |
+| `--portal-type-loading-headline-size` | `clamp(26px, 2.8vw, 30px)` | ″ | The loading screen's headline (HADESK-464): Cinzel, 30px at a wide window, down to 26 at a narrow one, on the display tracking step. |
+| `--portal-tracking-loading-headline` | `0.02em` | ″ |  |
+| `--portal-type-display-xl-size` | `2rem` | ″ | Page H1, agent name (1036:7378). |
+| `--portal-type-display-lg-size` | `1.5rem` | ″ | Panel title, sub-page H2, dialog and drawer title (1036:7476, 1038:7797). |
+| `--portal-type-display-md-size` | `1.75rem` | ″ | Messaging platform drawer title (HADESK-411, Figma 2937:10668). |
+| `--portal-type-display-sm-size` | `1.125rem` | ″ | Global nav brand mark (HADESK-265 / Figma 2659:20401). |
 | `--portal-type-section-size` | `0.875rem` | ″ | Section heading, stat value (1036:7481). |
 | `--portal-type-body-size` | `0.875rem` | ″ | Row label, button, tab, input value (label 500, body 400); a dialog's body, its field labels and its lists (design review 2026-11-17: 14px body in the redesign). |
 | `--portal-type-ui-size` | `0.875rem` | ″ | Nav row, sidebar row, menu item, description. Figma draws 13px (1036:7410); the designer asked for 14 after seeing it in the app (2026-11-13). |
 | `--portal-type-meta-size` | `0.75rem` | ″ | Timestamps, row meta, the composer's model row (906:19738). |
 | `--portal-type-micro-size` | `0.75rem` | ″ | Nav counts, tags, the "You" label (1036:7434). |
-| `--portal-type-tray-title-size` | `1.75rem` | ″ | The notifications tray's title and card title (HADESK-1076): Oswald Regular 28/32 over Mona Sans 16/22. The rest of the tray rides the 14px body and 12px meta steps. |
+| `--portal-type-tray-title-size` | `1.375rem` | ″ | The notifications tray's title and card title (HADESK-1076): Cinzel over Inter 16/22. The rest of the tray rides the 14px body and 12px meta steps. |
 | `--portal-type-tray-card-title-size` | `1rem` | ″ |  |
 | `--portal-type-keycap-size` | `0.6875rem` | ″ | Keycaps (1038:7401): one step under micro, so ⌘ N sits inside its 20px cap. |
 | `--portal-type-composer-size` | `0.9375rem` | ″ | The simplified composer's own two steps (HADESK-378, Yuna's prototype): the editor is 15/22, the queued line and the sub-row's pills ride the prototype's 13. |
@@ -1049,25 +1050,25 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-type-caption-size` | `0.75rem` | ″ | UPPERCASE group labels, table headers, stat labels, menu labels (1036:7408). |
 | `--portal-type-chip-size` | `0.75rem` | ″ | UPPERCASE DEFAULT / RUNNING / EMPTY chips (1036:7318). |
 | `--portal-type-field-touch-min` | `16px` | ″ | The smallest text a field may use on a coarse pointer in the browser: iOS Safari zooms into any focused field under 16px (px, not rem: the zoom rule reads CSS pixels). |
-| `--portal-settings-h1-line` | `3rem` | ″ | Global Settings (16292:16447): the H1 at Figma's display tracking (Oswald ExtraLight); row labels in the 14px body; descriptions in Mona Sans (the mono face is for raw data only). |
+| `--portal-settings-h1-line` | `2.5rem` | ″ | Global Settings (16292:16447): the H1 on the display tracking; row labels in the 14px body; descriptions in Inter (the mono face is for raw data only). |
 | `--portal-settings-h1-tracking` | `var(--portal-tracking-title)` | ″ |  |
 | `--portal-settings-row-label-size` | `0.875rem` | ″ |  |
 | `--portal-settings-row-label-line` | `1.4` | ″ |  |
 | `--portal-settings-section-line` | `1.25rem` | ″ | Section heads: Nous/Compact SemiBold on a 20px line, at the UI step (Figma's 13 drawn at 14). |
 | `--portal-settings-meta-font` | `var(--portal-font-body)` | ″ |  |
-| `--portal-weight-display` | `400` | ″ | Weights (HADESK-332): Oswald display headers stay Regular 400; Mona Sans shifts up one step (400 -> 500, 500 -> 600, 600/700 unchanged) for legibility on dark surfaces. |
-| `--portal-weight-light` | `300` | ″ |  |
-| `--portal-weight-regular` | `500` | ″ |  |
-| `--portal-weight-medium` | `600` | ″ |  |
+| `--portal-weight-display` | `600` | ″ | Weights: Cinzel display headers are SemiBold (BRAND.md: 600-700); Inter runs 400 / 500 / 600. |
+| `--portal-weight-light` | `400` | ″ |  |
+| `--portal-weight-regular` | `400` | ″ |  |
+| `--portal-weight-medium` | `500` | ″ |  |
 | `--portal-weight-semibold` | `600` | ″ |  |
-| `--font-weight-normal` | `500` | ″ |  |
-| `--font-weight-medium` | `600` | ″ |  |
-| `--portal-tracking-title` | `-1px` | ″ | Tracking per role: display headers take -1px (HADESK-332), small UI opens up, captions and chips open most. |
-| `--portal-tracking-overview` | `-1px` | ″ |  |
-| `--portal-tracking-display` | `-1px` | ″ |  |
+| `--font-weight-normal` | `400` | ″ |  |
+| `--font-weight-medium` | `500` | ″ |  |
+| `--portal-tracking-title` | `0.02em` | ″ | Tracking per role: Cinzel's capitals take a little air, small UI opens up, captions and chips open most. |
+| `--portal-tracking-overview` | `0.02em` | ″ |  |
+| `--portal-tracking-display` | `0.02em` | ″ |  |
 | `--portal-tracking-ui` | `0.01em` | ″ |  |
 | `--portal-tracking-chip` | `0.04em` | ″ |  |
-| `--portal-tracking-caption` | `0.06em` | ″ |  |
+| `--portal-tracking-caption` | `0.08em` | ″ |  |
 
 #### Space and layout (`space.css`)
 
@@ -1174,24 +1175,24 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-radius-tray-count` | `6px` | ″ | The tray's own steps (HADESK-1076): the unread count's 6px rounded rectangle and the 8px card badge tile. The notice card itself takes the 10px sheet-card step. |
-| `--portal-radius-tray-badge` | `8px` | ″ |  |
-| `--portal-radius-tray-qr` | `8px` | ″ | The mobile app card's QR tile: the tray's one white square. |
+| `--portal-radius-tray-count` | `4px` | ″ | The tray's own steps (HADESK-1076): the unread count's and the card badge's small rounded rectangles. The notice card itself takes the sheet-card step. |
+| `--portal-radius-tray-badge` | `4px` | ″ |  |
+| `--portal-radius-tray-qr` | `4px` | ″ | The mobile app card's QR tile: the tray's one white square. |
 | `--portal-radius-chip` | `2px` | ″ | Chips, counts, segments, tags (877:4186). |
-| `--portal-radius-control` | `3px` | ″ | Buttons, inputs, selects, checkboxes, keycaps, chrome buttons, page-panel rows (1036:7409). |
+| `--portal-radius-control` | `4px` | ″ | Buttons, inputs, selects, checkboxes, keycaps, chrome buttons, page-panel rows (1036:7409). |
 | `--portal-radius-card` | `4px` | ″ | Cards, tables, banners, menus (1036:7576, 878:6044). |
-| `--portal-radius-tile` | `12px` | ″ | Media cards and the collections they sit beside (Library 1163:18113: 12px; its table draws 15, held to the card's step). |
-| `--portal-radius-sheet-card` | `0.625rem` | ″ | Messaging platform drawer cards and banners (HADESK-528, Foundations 06: 10px). |
-| `--portal-radius-surface` | `6px` | ″ | Chat content (bubble, tool row, code card) and chat-sidebar rows (491:40655, 147:7470). |
-| `--portal-radius-floating` | `8px` | ″ | Popovers, dialogs, choice tiles (616:1685). |
-| `--portal-radius-panel` | `9px` | ″ | The outer top corner of panels, the stage and the composer (906:19804). |
-| `--portal-radius-composer` | `0.75rem` | ″ | The redesigned composer's one rounded rectangle (HADESK-378). |
-| `--portal-radius-connector-card` | `1rem` | ″ | Chat in-transcript connector and catalog-install cards (HADESK-1188): the quiet 16px surface the card's rows sit on; the rows carry the dividers, not the card. |
-| `--portal-radius-composer-control` | `0.625rem` | ″ | The composer's 36px icon buttons — plus, mic, ×, ■, Mute, … (HADESK-378, Yuna's 10px). |
-| `--portal-radius-frame` | `15px` | ″ | The workspace frame: the one card the chat sidebar and the stage (or a page's nav and body) sit in, inset from the window (Content 16292:14463). Global Settings' cards round the same (Card 16292:16456). |
+| `--portal-radius-tile` | `4px` | ″ | Media cards and the collections they sit beside (Library 1163:18113), held to the card's step. |
+| `--portal-radius-sheet-card` | `0.25rem` | ″ | Messaging platform drawer cards and banners (HADESK-528, Foundations 06). |
+| `--portal-radius-surface` | `4px` | ″ | Chat content (bubble, tool row, code card) and chat-sidebar rows (491:40655, 147:7470). |
+| `--portal-radius-floating` | `4px` | ″ | Popovers, dialogs, choice tiles (616:1685). |
+| `--portal-radius-panel` | `4px` | ″ | The outer top corner of panels, the stage and the composer (906:19804). |
+| `--portal-radius-composer` | `0.5rem` | ″ | The redesigned composer's one rounded rectangle (HADESK-378). |
+| `--portal-radius-connector-card` | `0.25rem` | ″ | Chat in-transcript connector and catalog-install cards (HADESK-1188): the quiet surface the card's rows sit on; the rows carry the dividers, not the card. |
+| `--portal-radius-composer-control` | `0.375rem` | ″ | The composer's 36px icon buttons — plus, mic, ×, ■, Mute, … (HADESK-378). |
+| `--portal-radius-frame` | `4px` | ″ | The workspace frame: the one card the chat sidebar and the stage (or a page's nav and body) sit in, inset from the window (Content 16292:14463). Global Settings' cards round the same (Card 16292:16456). |
 | `--portal-radius-settings-card` | `var(--portal-radius-frame)` | ″ |  |
-| `--portal-radius-settings-link` | `9px` | ″ | The Settings column's Agent settings card (16292:16428). |
-| `--portal-radius-settings-nav-row` | `9px` | ″ | The Settings column's rows and its search tile (18563:12472, 18563:12431). |
+| `--portal-radius-settings-link` | `4px` | ″ | The Settings column's Agent settings card (16292:16428). |
+| `--portal-radius-settings-nav-row` | `4px` | ″ | The Settings column's rows and its search tile (18563:12472, 18563:12431). |
 | `--portal-radius-settings-search` | `var(--portal-radius-surface)` | ″ |  |
 | `--portal-shadow-settings-link` | `0 1px 4px var(--portal-raw-shadow-20)` | ″ |  |
 | `--portal-radius-round` | `999px` | ″ | Switch tracks, swatches, dots. |
@@ -1280,7 +1281,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--ui-sidebar-surface-background` | `var(--portal-sidebar-background)` | ″ |  |
 | `--ui-chat-surface-background` | `var(--portal-surface-stage)` | ″ |  |
 | `--ui-editor-surface-background` | `var(--portal-surface-stage)` | ″ |  |
-| `--radius-scalar` | `0.6` | ″ | Tailwind rounded-* in shared components: the redesign's squarer scale. |
+| `--radius-scalar` | `0.5` | ″ | Tailwind rounded-* in shared components: the redesign's squarer scale. |
 | `--terminal-panel-min-width` | `min(22rem, 40vw)` | ″ |  |
 | `--global-nav-width` | `var(--portal-rail-reserve)` | ″ |  |
 | `--page-nav-row-height` | `var(--portal-row-panel)` | ″ |  |
@@ -1305,9 +1306,9 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-head-bottom` | `1.5rem` | ″ | `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sidebar-head-start` | `1.875rem` | ″ | `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sidebar-head-end` | `1.75rem` | ″ | `(max-width: 639.98px)`: `0.75rem`. |
-| `--portal-sidebar-wordmark-size` | `2rem` | ″ | Chats column title (Figma 2659:20401: Oswald Light 32/36, -1px). `(max-width: 639.98px)`: `1.5rem`. |
+| `--portal-sidebar-wordmark-size` | `1.5rem` | ″ | Chats column title (Figma 2659:20401, in the display face). `(max-width: 639.98px)`: `1.25rem`. |
 | `--portal-sidebar-wordmark-line` | `2.25rem` | ″ | `(max-width: 639.98px)`: `1.75rem`. |
-| `--portal-sidebar-wordmark-tracking` | `-1px` | ″ |  |
+| `--portal-sidebar-wordmark-tracking` | `0.02em` | ″ |  |
 | `--portal-sidebar-wordmark-gap` | `0.625rem` | ″ |  |
 | `--portal-sidebar-inset` | `2rem` | ″ | The list (Centre 16292:15509): section captions and row text on a 32px inset; New chat and row fills bleed 12px past it (the 300px New chat in a 340px panel); 12px between the actions and the first section. `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sidebar-bleed` | `0.75rem` | ″ | `(max-width: 639.98px)`: `0.375rem`. |
@@ -1354,12 +1355,12 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-key-font` | `var(--portal-font-signal)` | ″ |  |
 | `--portal-sidebar-key-ink` | `var(--ui-text-tertiary)` | ″ |  |
 | `--portal-sidebar-search-button` | `var(--portal-row-chrome)` | ″ |  |
-| `--portal-sidebar-machine-fill` | `var(--portal-raw-ink-2)` | ″ | An open machine is one card (set 16292:15581): radius 12, light/2, 5px in from the rows on each side, its header 16px over and under its name; its agents 6px inside it. |
-| `--portal-sidebar-machine-radius` | `12px` | ″ |  |
+| `--portal-sidebar-machine-fill` | `var(--portal-raw-ink-2)` | ″ | An open machine is one card (set 16292:15581): radius 4, light/2, 5px in from the rows on each side, its header 16px over and under its name; its agents 6px inside it. |
+| `--portal-sidebar-machine-radius` | `4px` | ″ |  |
 | `--portal-sidebar-machine-pad` | `0.3125rem` | ″ |  |
 | `--portal-sidebar-machine-head` | `2.5rem` | ″ |  |
-| `--portal-sidebar-agent-inset` | `0.375rem` | ″ | Agent cards (16292:15592; HADESK-505 / HADESK-861 "After B"): radius 9, 10px leading pad + 6px inset (16px total leading, matching 16px trailing), 12px over and under, a soft drop shadow and a 1px top highlight. The resting card is a cool lavender veil; the open chat is the brand's Cobalt ramp, and an agent whose own Bot Chat is the focused tab wears the deeper solid Bot Mode cobalt. Light: blue .10 / white .80 under a 1px brand rule, the open one brand .35, the others brand .10 (16292:25188, 16292:25226), the CRT texture at 90%. The fill roles are gradient IMAGE layers: the card's ground composites them as a layer, so a flat fill is wrapped the same way. |
-| `--portal-sidebar-agent-radius` | `9px` | ″ |  |
+| `--portal-sidebar-agent-inset` | `0.375rem` | ″ | Agent cards (16292:15592; HADESK-505 / HADESK-861 "After B"): radius 4, 10px leading pad + 6px inset (16px total leading, matching 16px trailing), 12px over and under, a soft drop shadow and a 1px top highlight. The resting card is a steel veil; the open chat is the brand's steel ramp, and an agent whose own Bot Chat is the focused tab wears the solid steel-to-navy of Bot Mode. Light: blue .10 / white .80 under a 1px brand rule, the open one brand .35, the others brand .10 (16292:25188, 16292:25226). The fill roles are gradient IMAGE layers: the card's ground composites them as a layer, so a flat fill is wrapped the same way. |
+| `--portal-sidebar-agent-radius` | `4px` | ″ |  |
 | `--portal-sidebar-agent-pad-block` | `0.75rem` | ″ |  |
 | `--portal-sidebar-agent-pad-start` | `0.625rem` | ″ | `(max-width: 639.98px)`: `0.5rem`. |
 | `--portal-sidebar-agent-pad-end` | `1rem` | ″ | `(max-width: 639.98px)`: `0.25rem`. |
@@ -1375,7 +1376,6 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-agent-rule-open` | `var(--portal-raw-agent-chat-rim)` | `color-mix(in srgb, var(--portal-raw-blue) 35%, transparent)` |  |
 | `--portal-sidebar-agent-rule-bot` | `var(--portal-raw-agent-bot-rim)` | `var(--portal-sidebar-agent-rule-open)` |  |
 | `--portal-sidebar-agent-hover` | `var(--portal-raw-ink-4)` | ″ |  |
-| `--portal-sidebar-agent-texture-opacity` | `0.05` | `0.9` |  |
 | `--portal-sidebar-agent-subtitle` | `var(--ui-text-quaternary)` | ″ |  |
 | `--portal-sidebar-agent-subtitle-open` | `var(--ui-text-secondary)` | `var(--ui-text-quaternary)` | On the open agent's brand slab the floor needs .7 to hold 4.5:1. |
 | `--portal-sidebar-chats-pad` | `0.375rem` | ″ | An agent's chats (list 1250:37633): 6px over and under, rows as wide as the agent's card, the dot 24px into the row, the title 22px after it, the age 14px from the row's end. |
@@ -1401,10 +1401,10 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-device-menu-radius` | `var(--portal-sidebar-popover-radius)` | ″ |  |
 | `--portal-device-row` | `2.25rem` | ″ |  |
 | `--portal-sidebar-amber` | `var(--portal-status-attention)` | ″ |  |
-| `--portal-sidebar-popover-radius` | `10px` | ″ |  |
+| `--portal-sidebar-popover-radius` | `4px` | ″ |  |
 | `--portal-sidebar-count-fill` | `var(--portal-raw-brand-25)` | `var(--portal-raw-brand-10)` |  |
-| `--portal-sidebar-count-radius` | `10px` | ″ |  |
-| `--portal-sidebar-offer-fill` | `var(--portal-sidebar-card)` | ″ | The usage-stats offer (1370:34567): the agent card's light/5, radius and drop on the sidebar's opaque fill, so rows never show through; 16px pads, the text on the list's 32px inset past the lattice art, which lightens in at Figma's .8 (light multiplies it in, inverted, so the streak reads dark on white). |
+| `--portal-sidebar-count-radius` | `4px` | ″ |  |
+| `--portal-sidebar-offer-fill` | `var(--portal-sidebar-card)` | ″ | The usage-stats offer (1370:34567): the agent card's light/5, radius and drop on the sidebar's opaque fill, so rows never show through; 16px pads; the text sits on the list's 32px inset. |
 | `--portal-sidebar-offer-ground` | `var(--portal-sidebar-background)` | ″ |  |
 | `--portal-sidebar-offer-radius` | `var(--portal-sidebar-agent-radius)` | ″ |  |
 | `--portal-sidebar-offer-shadow` | `var(--portal-sidebar-agent-shadow)` | ″ |  |
@@ -1415,9 +1415,6 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-offer-body-ink` | `var(--portal-sidebar-meta)` | ″ |  |
 | `--portal-sidebar-offer-share-ink` | `var(--ui-text-primary)` | ″ |  |
 | `--portal-sidebar-offer-decline-ink` | `var(--portal-sidebar-meta)` | ″ |  |
-| `--portal-sidebar-offer-art-blend` | `lighten` | `multiply` |  |
-| `--portal-sidebar-offer-art-filter` | `none` | `invert(1) hue-rotate(180deg)` |  |
-| `--portal-sidebar-offer-art-opacity` | `0.8` | ″ |  |
 
 <!-- design-tokens:end -->
 
@@ -1451,39 +1448,15 @@ scroller ends `--portal-page-end-space` above the floor. Global Settings keeps i
 
 ### Page hero (`app/redesign/page-hero.tsx`)
 
-A band of artwork behind the top of a page's stage that fades into the page. Three pages carry one:
-the agent page (`tide`, 18563:12658), Account & Plan (`stream`, 18563:12067) and Machines (`veil`,
-18563:12326); no other Settings page does. `<PageHero art="…" />` takes the art as a variant
-(`PageHeroArt`) and renders one decorative, `aria-hidden`, pointer-transparent box. Mount it as a
-child of the stage, after any page sidebar panel and before the header; the stage must be its
-containing block (`position: relative`: the agent page's `.agent-management`, Settings'
-`[data-slot='overlay-main']`, which takes `relative` only while it shows a band). The box sits at the
-stage's top from `--page-stage-nav` (0 where the page has none) at Figma's own geometry per art
-(`--page-hero-min-width`, the panel width Figma draws it on, and `--page-hero-height`). The band keeps
-that height on every stage (scaled in proportion it covered the whole page on a wide window) and a
-narrower stage crops it at the far side. On a wider one `stream`, a band across the top, stretches
-sideways; `tide` and `veil`, whose light is in the far top corner, stay Figma's size in that corner,
-clear of the page's column (`tide` fades its top line in over 6rem where its box starts). Its following siblings become `position: relative` so they paint over it. The page frame
-placeholder carries it too (`PageFrame.hero`), so it does not pop in when the page's code lands.
-
-Each art is two baked images in `src/assets/` (`page-hero-<art>-dark.avif`, `-light.avif`) with
-Figma's fade already in them, painted with one blend mode and nothing else: dark `screen`s a
-navy-on-black image (black is a no-op), light `multiply`s a tinted-on-white one (white is a no-op), so
-the band fades into whatever veil the stage paints. No mask, filter, gradient or fixed attachment at
-paint time; it sits still while the page scrolls, and scrolling over it measured no cost against the
-same page without it. `tide` is baked from the source image and Figma's mask (light: the art
-excluded from the panel, then lightened with the brand blue, divided back out of the light ground);
-`stream` and `veil` from Figma's own 2x renders of the panel's mask group with the panel's ground
-taken back out (inverse screen for dark, a divide for light, the light grain floor lifted), cropped
-where the art ends with a 48px fade. Keep each under ~150KB (tide 101/35KB, stream 50/16KB, veil
-42/52KB, dark/light). A new art is a new `PageHeroArt` value plus its geometry and two
-`--page-hero-art` rules in `page-hero.css`. A control drawn over the band needs a solid fill of its
-own: a translucent ink fill vanishes over the art's brightest part (the agent header's overflow
-button takes `--portal-surface-elevated`).
-
-A page whose header opens with an eyebrow line (the agent page) starts its stage at
-`--portal-page-eyebrow-top`, one eyebrow above `--portal-settings-top`, so its H1 lands where a
-Settings page title does; below wide both are the page top.
+The brand's flat 45-degree stripes (`assets/lancer-stripes.svg`) in the top far corner of a page's
+stage. Three pages carry it: the agent page (`tide`), Account & Plan (`stream`) and Machines (`veil`);
+no other Settings page does. `<PageHero art="…" />` renders a decorative, `aria-hidden`,
+pointer-transparent box; the variant only sets its width (`page-hero.css`). Mount it as a child of the
+stage, after any page sidebar panel and before the header; the stage must be its containing block
+(`position: relative`). The band keeps to `--portal-page-top`, above the title, so it never sits behind
+text, and mirrors in right-to-left. Its following siblings become `position: relative` so they paint
+over it. The page frame placeholder carries it too (`PageFrame.hero`), so it does not pop in when the
+page's code lands. Compact widths shorten it.
 
 ### Routines (`app/routines/`)
 
@@ -2192,14 +2165,12 @@ ink beside the brand pixel.
   that the redesign draws differently from a shared glyph gets its own alias
   (`Gateway`: the classic globe, the redesign's `server`). Directional glyphs
   mirror in RTL from `RTL_MIRRORED`, not per component.
-- **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the
-  `nous-girl` mark on a fixed tile, theme-aware: black girl on white in light
-  mode, white girl on the `#0d1117` dark tile in dark mode (keyed off
-  `renderedMode` so bright surfaces in dark skins stay on the light mark).
-  The marks are generated by `scripts/generate_icons.py` from the girl SVGs
-  - squircle backgrounds (`assets/nous-girl-*.svg` × `assets/backgrounds/`).
-    It replaced scattered Sparkles glyphs in updates / onboarding / about. Use it
-    for hero/brand moments; don't reintroduce decorative star/sparkle icons.
+- **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph: the lance mark
+  (`assets/brand/lancer-mark-*.svg`) in the app-icon squircle, theme-aware (keyed off `renderedMode`
+  so bright surfaces in dark skins stay on the light mark). The PNGs keep their historical
+  `nous-girl*` filenames, which code loads by name; `scripts/generate_icons.py` generates them. It
+  replaced scattered Sparkles glyphs in updates / onboarding / about. Use it for hero/brand moments;
+  don't reintroduce decorative star/sparkle icons.
 
 ## Motion
 

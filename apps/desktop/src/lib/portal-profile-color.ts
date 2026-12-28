@@ -21,11 +21,11 @@ const MASKS: readonly { at: number; swatch: PortalAgentSwatch }[] = [
   {
     at: 240,
     swatch: {
-      hue: '#0000f2',
+      hue: '#3b5584',
       id: 'blue',
       label: 'Blue',
-      solid: '#0000f2',
-      token: 'var(--portal-orb-mask-blue, #0000f2)'
+      solid: '#3b5584',
+      token: 'var(--portal-orb-mask-blue, #3b5584)'
     }
   },
   {

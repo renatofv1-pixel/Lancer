@@ -1,7 +1,8 @@
 /* The redesign's discovery surfaces: the splashes in the chat area (Onboarding 18695:17147, E5
    18677:29814), the rename splash's nav spotlight, the notifications tray (E6 18677:29931) and the
    landing's guidance. Every splash is the stage's own art under its veil, so it follows the
-   launch's artwork and both themes. */
+   launch's artwork and both themes; with no artwork picked it wears the brand stripes beside its
+   column. */
 
 /* A splash is the stage itself, not a card on it: the stage's own veil over the art, edge to edge,
    so the chat sidebar can come back beside it (18695:17294) with nothing moving but the stage's
@@ -21,6 +22,31 @@
   background: var(--artwork-stage-noise), linear-gradient(var(--portal-surface-stage-veil)), var(--artwork-paint);
   background-color: var(--portal-surface-canvas);
   background-blend-mode: normal, normal, var(--artwork-blend);
+}
+
+/* The brand stripes (assets/brand/BRAND.md › Grafismo) in the room past the 640 column, never
+   behind its text: the room is the only width they take, so a narrow stage has none: below
+   58rem the room is a sliver that reads as a clipping glitch. A picked
+   artwork (or a custom skin) keeps the stage to itself. */
+@container discovery-splash (min-width: 58rem) {
+  :root[data-shell='portal']:not([data-custom-skin]):is(
+      .dark[data-artwork-dark='none'],
+      :not(.dark)[data-artwork-light='none']
+    )
+    .discovery-splash-layer::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: clamp(0px, calc((100% - var(--portal-column-landing)) / 2 - 1rem), 30rem);
+    /* Cover, so the bands run the stage's full height instead of ending on a flat edge. */
+    background: url('../../assets/lancer-stripes.svg') right center / cover no-repeat;
+    content: '';
+    pointer-events: none;
+  }
+}
+
+:root[data-shell='portal'] .discovery-splash-layer:dir(rtl)::before {
+  transform: scaleX(-1);
 }
 
 /* The held reply's way in is the one brand gesture on it, so it wears the accent. */
@@ -115,13 +141,13 @@
   gap: 1rem;
 }
 
-/* "HERMES AGENT": Nous/Uppercase, 10/16 mono at the ladder's floor (Figma's .4 fails AA). */
+/* The eyebrow: mono, caps, in the brand ink (BRAND.md: eyebrow → title → support). */
 :root[data-shell='portal'] .discovery-welcome-eyebrow {
   margin: 0;
-  color: var(--portal-text-quaternary);
+  color: var(--portal-text-brand);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-caption-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   letter-spacing: var(--portal-tracking-caption);
   line-height: 1.6;
   text-transform: uppercase;
@@ -160,6 +186,7 @@
   font-weight: var(--portal-weight-display);
   letter-spacing: var(--portal-tracking-display);
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 :root[data-shell='portal'] .discovery-welcome-title:focus {
@@ -308,7 +335,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.2;
 }
 
@@ -320,7 +347,7 @@
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
   font-variant-numeric: tabular-nums;
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   text-align: end;
 }
 
@@ -342,7 +369,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.3;
 }
 
@@ -371,7 +398,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.2;
 }
 
@@ -453,7 +480,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-compact-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   /* token-exempt: Figma's 17px line on the 13px body */
   line-height: 1.3077;
 }
@@ -580,7 +607,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.2;
 }
 
@@ -1058,7 +1085,7 @@
   cursor: pointer;
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.2;
   text-decoration: underline;
   text-underline-position: from-font;
@@ -1074,7 +1101,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 :root[data-shell='portal'] .discovery-ideas-toggle:hover {
@@ -1231,7 +1258,7 @@
   color: var(--portal-text-secondary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 :root[data-shell='portal'] .discovery-check-in-chevron {
@@ -1286,7 +1313,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.2;
 }
 
@@ -1345,7 +1372,7 @@
   color: var(--portal-text-quaternary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   letter-spacing: var(--portal-tracking-ui);
   line-height: 1.4;
 }
@@ -1394,7 +1421,7 @@
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.36;
 }
 
@@ -1476,7 +1503,7 @@
   color: var(--portal-text-secondary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.5;
 }
 
@@ -1512,43 +1539,27 @@
   max-block-size: calc(100dvh - 2rem);
 }
 
-/* Behind the content: the wing in the upper-right and its static grain. Neither takes a pointer. */
-:root[data-shell='portal'] :is(.discovery-tray-wing, .discovery-tray-grain) {
+/* Behind the header: the brand stripes in the top far corner. It takes no pointer. */
+:root[data-shell='portal'] .discovery-tray-wing {
   position: absolute;
   z-index: -1;
   inset-block-start: 0;
   inset-inline-end: 0;
-  inline-size: 13rem;
-  block-size: 12rem;
+  inline-size: 9rem;
+  block-size: 3rem;
+  background: url('../../assets/lancer-stripes.svg') right top / 16rem auto no-repeat;
+  opacity: 0.35;
+  animation: discovery-tray-wing-in var(--portal-motion-tray-wing) ease-out both;
   pointer-events: none;
 }
 
-/* The final state is 0.17; the entrance fades to it once, when the popover mounts. */
-:root[data-shell='portal'] .discovery-tray-wing {
-  opacity: 0.17;
-  mask-image: linear-gradient(to bottom, var(--portal-raw-black), transparent 174px);
-  mask-mode: alpha;
-  animation: discovery-tray-wing-in var(--portal-motion-tray-wing) ease-out both;
+:root[data-shell='portal'] .discovery-tray-wing:dir(rtl) {
+  transform: scaleX(-1);
 }
 
-:root[data-shell='portal'] .discovery-tray-wing::before {
-  position: absolute;
-  inset: 0;
-  background-color: var(--portal-text-primary);
-  mask: url('../../assets/catalog-wing-retro.svg') top right / contain no-repeat;
-  mask-mode: luminance;
-  content: '';
-}
-
+/* No grain on flat surfaces. */
 :root[data-shell='portal'] .discovery-tray-grain {
-  background-image: url('../../assets/portal-noise-dark.svg');
-  mix-blend-mode: soft-light;
-  opacity: 0.065;
-  mask-image: linear-gradient(to bottom, var(--portal-raw-black), transparent 174px);
-}
-
-:root[data-shell='portal']:not(.dark) .discovery-tray-grain {
-  background-image: url('../../assets/portal-noise-light.svg');
+  display: none;
 }
 
 @keyframes discovery-tray-wing-in {
@@ -1557,19 +1568,19 @@
   }
 
   to {
-    opacity: 0.17;
+    opacity: 0.35;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-shell='portal'] .discovery-tray-wing {
-    opacity: 0.17;
+    opacity: 0.35;
     animation: none;
   }
 }
 
 :root[data-shell='portal'][data-renderer-animations-paused] .discovery-tray-wing {
-  opacity: 0.17;
+  opacity: 0.35;
   animation: none;
 }
 

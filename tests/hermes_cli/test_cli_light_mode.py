@@ -152,6 +152,34 @@ class TestSkinConfigHook:
 
 
 
+    def test_default_skin_chrome_is_readable_on_a_light_terminal(self, cli_mod, monkeypatch):
+        """Styles with their own bg are read against it, the rest against white."""
+        from hermes_cli.skin_engine import get_active_skin, get_prompt_toolkit_style_overrides, set_active_skin
+
+        def luminance(color):
+            channels = (int(color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+            r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        monkeypatch.setenv("HERMES_LIGHT", "1")
+        previous = get_active_skin().name
+        unreadable = {}
+        try:
+            set_active_skin("default")
+            for name, style in get_prompt_toolkit_style_overrides().items():
+                tokens = style.split()
+                fg = next((t for t in tokens if t.startswith("#")), None)
+                if fg is None:
+                    continue
+                bg = next((t[3:] for t in tokens if t.startswith("bg:")), "#FFFFFF")
+                low, high = sorted((luminance(fg), luminance(bg)))
+                if (high + 0.05) / (low + 0.05) < 3:
+                    unreadable[name] = style
+        finally:
+            set_active_skin(previous)
+        assert not unreadable
+
+
     def test_hook_is_idempotent(self, cli_mod):
         # Calling the installer twice must not double-wrap (the marker
         # attribute is the guard).

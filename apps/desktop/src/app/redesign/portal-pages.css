@@ -342,7 +342,7 @@
   color: var(--ui-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-keycap-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   text-transform: uppercase;
 }
 

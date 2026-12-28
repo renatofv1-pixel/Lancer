@@ -279,11 +279,11 @@ def relay_display_name() -> Optional[str]:
             value = str(get_active_skin().get_branding("agent_name", "") or "").strip()
         except Exception:
             value = ""
-        # The stock brand is identical on every default install: forwarding it would
-        # prefix every reply "**Hermes Agent:**" and shadow the connector's
-        # linked-owner fallback, which actually disambiguates. Only a customized
-        # name is forwarded.
-        if value == "Hermes Agent":
+        # A stock brand is identical on every default install: forwarding it would
+        # prefix every reply with it and shadow the connector's linked-owner
+        # fallback, which actually disambiguates. Only a customized name is
+        # forwarded; "Hermes Agent" is still stock for the other built-in skins.
+        if value in ("Hermes Agent", "Lancer Agent"):
             value = ""
     # Mirror the connector's ingest sanitization (trim + 64-char cap).
     return value[:64] or None

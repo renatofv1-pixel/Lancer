@@ -59,7 +59,6 @@ import {
 import { Button } from "@nous-research/ui/ui/components/button";
 import { SelectionSwitcher } from "@nous-research/ui/ui/components/selection-switcher";
 import { Spinner } from "@nous-research/ui/ui/components/spinner";
-import { Typography } from "@nous-research/ui/ui/components/typography/index";
 import { ConfirmDialog } from "@nous-research/ui/ui/components/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { SidebarFooter } from "@/components/SidebarFooter";
@@ -70,6 +69,7 @@ import { useSidebarStatus } from "@/hooks/useSidebarStatus";
 import { AuthWidget } from "@/components/AuthWidget";
 import { PageHeaderProvider } from "@/contexts/PageHeaderProvider";
 import { useProfileScope } from "@/contexts/useProfileScope";
+import { BrandLockup } from "@/components/BrandLockup";
 import { ProfileSwitcher } from "@/components/ProfileSwitcher";
 import { ShellNotices } from "@/components/ShellNotices";
 import { useSystemActions } from "@/contexts/useSystemActions";
@@ -550,9 +550,7 @@ export default function App() {
           <Menu />
         </Button>
 
-        <Typography className="font-bold text-[0.95rem] leading-[0.95] tracking-[0.05em] text-midground">
-          {t.app.brand}
-        </Typography>
+        <BrandLockup />
       </header>
 
       {mobileOpen && (
@@ -612,11 +610,7 @@ export default function App() {
               >
                 <PluginSlot name="header-left" />
 
-                <Typography className="font-bold text-[1.125rem] leading-[0.95] tracking-[0.0525rem] text-midground uppercase">
-                  Hermes
-                  <br />
-                  Agent
-                </Typography>
+                <BrandLockup />
               </div>
 
               <Button
@@ -894,7 +888,7 @@ function SidebarNavLink({
             {isActive && (
               <span
                 aria-hidden
-                className="absolute left-0 top-0 bottom-0 w-px bg-midground"
+                className="absolute left-0 top-0 bottom-0 w-0.5 bg-ring"
               />
             )}
           </>
@@ -923,7 +917,7 @@ function SidebarPluginNav({
       <span
         className={cn(
           "px-5 pt-2.5 pb-1",
-          "font-sans text-display text-xs tracking-[0.12em] text-text-tertiary",
+          "font-mono text-display text-xs tracking-[0.08em] text-text-tertiary",
           linkProps.collapsed && "lg:hidden",
         )}
         id="hermes-sidebar-plugin-nav-heading"
@@ -1055,7 +1049,7 @@ function SidebarSystemActions({
       <span
         className={cn(
           "px-5 pt-0.5 pb-0.5",
-          "font-sans text-display text-xs tracking-[0.12em] text-text-tertiary",
+          "font-mono text-display text-xs tracking-[0.08em] text-text-tertiary",
           collapsed && "lg:hidden",
         )}
       >

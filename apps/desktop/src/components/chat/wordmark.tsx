@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * The oversized display lettering of a bot's empty chat: its name, fitted to
- * the column. Hermes' own empty chat is titled with the wing instead (`Wing`).
+ * the column. Hermes' own empty chat is titled with the brand lockup instead (`Wing`).
  *
  * The doubled children are load-bearing, not a typo: `.fit-text` sizes the
  * visible span from a container query and needs the `aria-hidden` twin laid
@@ -30,7 +30,7 @@ export function Wordmark({
     <p
       aria-label={text}
       className={cn(
-        'wordmark fit-text mx-auto text-midground mix-blend-plus-lighter dark:text-foreground/90',
+        'wordmark fit-text mx-auto font-[family-name:Cinzel,var(--dt-font-sans)] text-foreground',
         className
       )}
       style={{ '--fit-min': fitMin, width } as CSSProperties}

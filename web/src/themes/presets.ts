@@ -1,5 +1,11 @@
 import { parseColor, THEME_PRESET_PALETTES, type ThemePresetPalette } from "@hermes/shared";
-import type { DashboardTheme, ThemePalette, ThemeTypography, ThemeLayout } from "./types";
+import type {
+  DashboardTheme,
+  ThemeColorOverrides,
+  ThemeLayout,
+  ThemePalette,
+  ThemeTypography,
+} from "./types";
 
 /**
  * Built-in dashboard themes.
@@ -62,24 +68,52 @@ export function webPresetFromShared(
   };
 }
 
+/** Lancer brand type (assets/brand/BRAND.md). Inter and Cinzel are bundled in
+ *  `src/assets/fonts`, JetBrains Mono in `public/fonts-terminal`. */
+const LANCER_TYPOGRAPHY: ThemeTypography = {
+  ...DEFAULT_TYPOGRAPHY,
+  fontSans: `"Inter", ${SYSTEM_SANS}`,
+  fontMono: `"JetBrains Mono", ${SYSTEM_MONO}`,
+  fontDisplay: `"Cinzel", "Inter", ${SYSTEM_SANS}`,
+};
+
+const LANCER_LAYOUT: ThemeLayout = { ...DEFAULT_LAYOUT, radius: "0.25rem" };
+
+/** navy-mid surfaces and steel-light focus/lines on the navy canvas. */
+const LANCER_COLORS: ThemeColorOverrides = {
+  card: "#182d57",
+  popover: "#182d57",
+  secondary: "#182d57",
+  muted: "#142548",
+  accent: "#22396a",
+  border: "rgba(143, 168, 214, 0.24)",
+  input: "rgba(143, 168, 214, 0.36)",
+  ring: "#8fa8d6",
+  destructive: "#ff6b70",
+  destructiveForeground: "#061024",
+};
+
 // ---------------------------------------------------------------------------
 // Themes
 // ---------------------------------------------------------------------------
 
 export const defaultTheme: DashboardTheme = {
   name: "default",
-  label: "Hermes Teal",
-  description: "Classic dark teal — the canonical Hermes look",
+  label: "Lancer",
+  description: "Navy and white — the Lancer AI identity",
   palette: {
-    background: { hex: "#041c1c", alpha: 1 },
-    midground: { hex: "#ffe6cb", alpha: 1 },
+    background: { hex: "#0b1b3a", alpha: 1 },
+    midground: { hex: "#ffffff", alpha: 1 },
     foreground: { hex: "#ffffff", alpha: 0 },
-    warmGlow: "rgba(255, 189, 56, 0.35)",
+    warmGlow: "rgba(59, 85, 132, 0.3)",
     noiseOpacity: 1,
   },
-  typography: DEFAULT_TYPOGRAPHY,
-  layout: DEFAULT_LAYOUT,
-  terminalBackground: "#000000",
+  typography: LANCER_TYPOGRAPHY,
+  layout: LANCER_LAYOUT,
+  colorOverrides: LANCER_COLORS,
+  terminalBackground: "#061024",
+  terminalForeground: "#f2f5fa",
+  swatchColors: ["#0b1b3a", "#ffffff", "#3b5584"],
 };
 
 export const midnightTheme: DashboardTheme = {
@@ -230,16 +264,20 @@ export const nousBlueTheme: DashboardTheme = {
  */
 export const defaultLargeTheme: DashboardTheme = {
   name: "default-large",
-  label: "Hermes Teal (Large)",
-  description: "Hermes Teal with bigger fonts and roomier spacing",
+  label: "Lancer (Large)",
+  description: "Lancer with bigger fonts and roomier spacing",
   palette: defaultTheme.palette,
+  colorOverrides: LANCER_COLORS,
+  terminalBackground: defaultTheme.terminalBackground,
+  terminalForeground: defaultTheme.terminalForeground,
+  swatchColors: defaultTheme.swatchColors,
   typography: {
-    ...DEFAULT_TYPOGRAPHY,
+    ...LANCER_TYPOGRAPHY,
     baseSize: "18px",
     lineHeight: "1.65",
   },
   layout: {
-    ...DEFAULT_LAYOUT,
+    ...LANCER_LAYOUT,
     density: "spacious",
   },
 };

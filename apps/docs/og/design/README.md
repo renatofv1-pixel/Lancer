@@ -1,7 +1,7 @@
 # Docs share cards
 
-`card.html` is the source of the docs share card: the navy Nous "Retro" field, the pixel HERMES-AGENT wordmark, the
-engraved wing and the tone ramp, with a deterministic `render(t)` for the looping video. It produces three committed
+`card.html` is the source of the docs share card: a flat navy field, the Lancer lockup and
+45-degree bands (assets/brand/BRAND.md), with a deterministic `render(t)` for the looping video. It produces three committed
 files:
 
 | File | What |
@@ -22,5 +22,5 @@ ffmpeg -y -framerate 24 -i "$OUT/frames/f%04d.png" -vf scale=1200:630:flags=lanc
 cp "$OUT/docs.png" "$OUT/docs.mp4" ../../public/img/og/ && cp "$OUT/page-bg.png" ../assets/
 ```
 
-Fonts: Oswald, Mona Sans and DM Mono (SIL Open Font License), fetched from Google Fonts for the render; the static
-TTFs in `../assets/fonts/` are the ones the build uses.
+Fonts: Cinzel, Inter and JetBrains Mono (SIL Open Font License), fetched from Google Fonts for the render; the static
+TTFs in `../assets/fonts/` (Oswald, Mona Sans, DM Mono) are the ones `route.tsx` draws the per-page text with.

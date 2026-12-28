@@ -392,20 +392,17 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 
 :root[data-shell='portal'] .portal-nav-wing-glyph {
   position: absolute;
-  /* Figma 2676:31924: 12×24 Hermes wing centred cleanly inside the 20×28 blue badge.
-     catalog-wing-retro.svg carries intrinsic 78.1×156.92 with no viewBox, so scale(0.155)
-     maps it to 12.1×24.3px without mask-size clipping or edge cropping. */
+  /* The lance mark (catalog-wing-retro.svg, a square) centred inside the 20x28 brand badge. */
   top: 50%;
   left: 50%;
-  width: 78.1px;
-  height: 156.92px;
+  width: 16px;
+  height: 16px;
   background: currentColor;
   mask-mode: luminance;
-  mask-position: 0 0;
+  mask-position: center;
   mask-repeat: no-repeat;
-  mask-size: 78.1px 156.92px;
-  transform: translate(-50%, -50%) rotate(15deg) scale(0.155);
-  transform-origin: center;
+  mask-size: contain;
+  transform: translate(-50%, -50%);
 }
 
 :root[data-shell='portal'] .portal-nav-brand {
@@ -422,6 +419,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   text-overflow: clip;
   transform: translateX(var(--nav-label-x));
   white-space: nowrap;
+  text-transform: uppercase;
 }
 :root[data-shell='portal'] [data-expanded='true'] .portal-nav-brand {
   text-overflow: ellipsis;
@@ -1949,7 +1947,7 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-micro-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 :root[data-shell='portal'] [data-slot='bot-screen-badge'] {
@@ -2055,7 +2053,7 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
 :root[data-shell='portal'] [data-slot='bot-screen-hero-sub'] {
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-caption-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 :root[data-shell='portal'] [data-slot='bot-screen-hero-cta'] {
@@ -2098,7 +2096,7 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   line-height: 1.15;
   mix-blend-mode: normal;
   text-align: center;
-  text-transform: none;
+  text-transform: uppercase;
 }
 
 :root[data-shell='portal'] [data-slot='bot_chat_empty'] .wordmark > :not([aria-hidden]) {
@@ -2124,7 +2122,7 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   color: var(--portal-text-tertiary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   letter-spacing: var(--portal-tracking-ui);
   line-height: 1.4;
   text-align: center;

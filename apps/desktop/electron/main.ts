@@ -1639,7 +1639,7 @@ function getWindowBackgroundColor() {
     return rendererTitleBarTheme.background
   }
 
-  return nativeTheme.shouldUseDarkColors ? '#111111' : '#f7f7f7'
+  return nativeTheme.shouldUseDarkColors ? '#0b1b3a' : '#ffffff'
 }
 
 // Only macOS uses Electron's Window Controls Overlay (to reserve the traffic-light band's

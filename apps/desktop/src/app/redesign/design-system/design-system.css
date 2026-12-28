@@ -66,7 +66,7 @@
 .ds-not-shown code {
   font-family: var(--portal-font-mono);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
 }
 
 .ds-source,
@@ -180,7 +180,7 @@
   color: var(--portal-text-primary);
   font-family: var(--portal-font-mono);
   font-size: var(--portal-type-meta-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   overflow-wrap: anywhere;
 }
 
@@ -197,7 +197,7 @@
   color: var(--portal-text-quaternary);
   font-family: var(--portal-font-mono);
   font-size: var(--portal-type-micro-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -377,7 +377,7 @@
   color: var(--portal-text-quaternary);
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-micro-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

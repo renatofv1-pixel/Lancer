@@ -36,14 +36,10 @@
   --artwork-blend: var(--artwork-over-blend), var(--artwork-image-blend), normal;
   /* The veil a stage painter lays over the art: a conversation's unless its zone holds a new chat. */
   --artwork-veil: var(--portal-surface-stage-veil-conversation);
-  /* Figma's NOISE on the panels: the sidebar kind's in both themes, the stage's in light only. */
-  --artwork-panel-noise: url('../../assets/portal-noise-dark.png') 0 0 / 128px repeat;
+  /* The brand's surfaces are flat (assets/brand/BRAND.md: no noise). The layers stay in the painters'
+     background lists, empty, so their blend-mode lists keep lining up. */
+  --artwork-panel-noise: linear-gradient(transparent);
   --artwork-stage-noise: linear-gradient(transparent);
-}
-
-:root[data-shell='portal']:not(.dark) {
-  --artwork-panel-noise: url('../../assets/portal-noise-light.png') 0 0 / 128px repeat;
-  --artwork-stage-noise: url('../../assets/portal-noise-light-stage.png') 0 0 / 128px repeat;
 }
 
 /* Wide (breakpoints.ts): the figure sits where Figma puts it beside a docked sidebar
@@ -98,8 +94,7 @@
 }
 
 /* None (Settings › Appearance, the artwork switched off): each theme's Vanilla ground with no image
-   on it. The panels keep their grain (--artwork-panel-noise), so the window is its colour and that
-   texture. A custom skin paints no artwork at all: its theme's surfaces are the canvas. */
+   on it: the window is its flat colour. A custom skin paints no artwork at all: its theme's surfaces are the canvas. */
 :root[data-shell='portal']:is(
   [data-custom-skin],
   .dark[data-artwork-dark='none'],
@@ -110,12 +105,6 @@
   --artwork-y: 0;
   --artwork-w: 1280;
   --artwork-h: 880;
-}
-
-/* Custom skins own their surfaces: drop Portal's blue-gray Figma grain PNGs so pure-neutral and third-party skins stay true to their palette. */
-:root[data-shell='portal'][data-custom-skin] {
-  --artwork-panel-noise: linear-gradient(transparent);
-  --artwork-stage-noise: linear-gradient(transparent);
 }
 
 :root.dark[data-shell='portal']:not([data-custom-skin])[data-artwork-dark='none'] {

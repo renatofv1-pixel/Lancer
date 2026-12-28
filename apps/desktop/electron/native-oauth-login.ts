@@ -67,11 +67,11 @@ const closePage = (heading: string) =>
   <title>${heading} · Hermes</title>
   <style>
     ${callbackFonts}
-    body { margin: 0; background: #f2f2f2; color: #0000f2; font: 16px/1.5 "Mona Sans", system-ui, sans-serif; }
+    body { margin: 0; background: #ffffff; color: #0b1b3a; font: 16px/1.5 Inter, system-ui, sans-serif; }
     main { display: grid; place-content: center; min-height: 100svh; box-sizing: border-box; padding: 24px; text-align: center; }
-    h1 { margin: 0; font: 300 36px/1.1 Oswald, sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+    h1 { margin: 0; font: 600 32px/1.15 Cinzel, serif; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
     p { margin: 16px 0 0; text-wrap: balance; }
-    @media (prefers-color-scheme: dark) { body { background: #0000f2; color: #f2f2f2; } }
+    @media (prefers-color-scheme: dark) { body { background: #0b1b3a; color: #ffffff; } }
   </style>
 </head>
 <body>

@@ -1,7 +1,7 @@
 /* "Create an Account" (Figma 18695:18439) at the foot of the chat sidebar, in the usage-stats card's
    slot: under the list on the sidebar's opaque fill, the brand fill in the accent with the on-brand
-   ink, Figma's portrait (anime-hermes, the hand holding the orb) screened onto it at the leading
-   corner. 84 tall, 9 corners, 16 padding; the words clear the portrait by 62. */
+   ink, the brand stripes in its far end. 84 tall, 9 corners, 16 padding; the words and the chevron
+   stop short of the stripes. */
 .portal-sidebar .portal-account-offer {
   position: relative;
   isolation: isolate;
@@ -12,8 +12,8 @@
   overflow: hidden;
   min-block-size: 5.25rem;
   margin: 0 var(--portal-sidebar-gutter) var(--portal-sidebar-gutter);
-  /* token-exempt: Figma's 62px clear of the portrait */
-  padding: 1rem 1rem 1rem 3.875rem;
+  /* token-exempt: room for the stripes at the far end */
+  padding: 1rem 3.875rem 1rem 1rem;
   border: 0;
   border-radius: var(--portal-radius-panel);
   background-color: var(--portal-surface-brand);
@@ -27,18 +27,11 @@
   content: '';
   position: absolute;
   z-index: -1;
-  /* token-exempt: Figma's image slot, 153.8 x 85.8 from 45.3px before the card's start to 2px under it */
-  inset-block-end: -0.125rem;
-  inset-inline-start: -2.83rem;
-  inline-size: 9.6125rem;
-  block-size: 5.365rem;
-  background: url('../../../../assets/account-portrait.avif') center / cover no-repeat;
-  mix-blend-mode: screen;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 3.25rem;
+  background: url('../../../../assets/lancer-stripes.svg') right top / auto 100% no-repeat;
   pointer-events: none;
-}
-
-.portal-sidebar .portal-account-offer:dir(rtl)::before {
-  transform: scaleX(-1);
 }
 
 .portal-sidebar .portal-account-offer:hover {
@@ -68,7 +61,7 @@
 .portal-account-offer-body {
   font-family: var(--portal-font-signal);
   font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-display);
+  font-weight: var(--portal-weight-regular);
   line-height: 1.2;
   opacity: 0.8;
 }

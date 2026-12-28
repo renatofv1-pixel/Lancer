@@ -485,7 +485,7 @@ class CLIChatTurnMixin:
                     _cprint(answer_label())
                 if not turn.box_opened:
                     turn.box_opened = True
-                    label = " ☤ Hermes "
+                    label = " ➶ Lancer "
                     if self.show_timestamps:
                         label = f"{label}{datetime.now().strftime(self.timestamp_format)} "
                     w = self._scrollback_box_width(getattr(self.console, "width", 80))
@@ -1000,7 +1000,7 @@ class CLIChatTurnMixin:
                     from agent.plan_limits import limit_next_steps_from_payload
                     ChatConsole().print(Panel(
                         limit_next_steps_from_payload(_limit, markup=True),
-                        title="[#CD7F32 bold]⚡ Limit reached[/]", title_align="left", border_style="#CD7F32",
+                        title="[#6C87BD bold]⚡ Limit reached[/]", title_align="left", border_style="#6C87BD",
                         box=rich_box.HORIZONTALS, padding=(1, 4), width=self._scrollback_box_width(),
                     ))
                 except Exception:
@@ -1020,8 +1020,8 @@ class CLIChatTurnMixin:
                 _cta_lines.append(t("cli.chat.billing_cta_switch"))
                 try:
                     ChatConsole().print(Panel(
-                        "\n".join(_cta_lines), title=f"[#CD7F32 bold]{t('cli.chat.out_of_credits_title')}[/]",
-                        title_align="left", border_style="#CD7F32", box=rich_box.HORIZONTALS,
+                        "\n".join(_cta_lines), title=f"[#6C87BD bold]{t('cli.chat.out_of_credits_title')}[/]",
+                        title_align="left", border_style="#6C87BD", box=rich_box.HORIZONTALS,
                         padding=(1, 4), width=self._scrollback_box_width(),
                     ))
                 except Exception:
@@ -1029,21 +1029,21 @@ class CLIChatTurnMixin:
 
 
 def print_reply_box(cli, response, *, mode=None):
-    """The settled reply in the active layout's answer box (``☤ Hermes``): a reply this terminal did
+    """The settled reply in the active layout's answer box (``➶ Lancer``): a reply this terminal did
     not stream, its own or one another surface's turn produced (``gateway_tools_notify``)."""
     from cli import ChatConsole, _cprint, _maybe_remap_for_light_mode, _render_final_assistant_content
     mode = cli.final_response_markdown if mode is None else mode
     try:
         from hermes_cli.skin_engine import get_active_skin
         _skin = get_active_skin()
-        label = _skin.get_branding("response_label", "☤ Hermes")
-        _resp_color = _maybe_remap_for_light_mode(_skin.get_color("response_border", "#CD7F32"))
-        _resp_text = _maybe_remap_for_light_mode(_skin.get_color("banner_text", "#FFF8DC"))
+        label = _skin.get_branding("response_label", "➶ Lancer")
+        _resp_color = _maybe_remap_for_light_mode(_skin.get_color("response_border", "#8FA8D6"))
+        _resp_text = _maybe_remap_for_light_mode(_skin.get_color("banner_text", "#DCE3F1"))
     except Exception:
         logging.getLogger(__name__).debug("reply box skin unreadable; default colours", exc_info=True)
-        label = "☤ Hermes"
-        _resp_color = _maybe_remap_for_light_mode("#CD7F32")
-        _resp_text = _maybe_remap_for_light_mode("#FFF8DC")
+        label = "➶ Lancer"
+        _resp_color = _maybe_remap_for_light_mode("#8FA8D6")
+        _resp_text = _maybe_remap_for_light_mode("#DCE3F1")
     if getattr(cli, "_modern_layout", False):
         from hermes_cli.cli_modern_layout import answer_label, closing_separator
         _cprint(answer_label())

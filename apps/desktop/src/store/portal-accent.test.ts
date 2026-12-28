@@ -98,8 +98,8 @@ describe('the redesign’s accent', () => {
       first.pickPortalAccent(accent)
       const lightInk = root.style.getPropertyValue('--portal-custom-light')
       const darkInk = root.style.getPropertyValue('--portal-custom-dark')
-      expect(contrastRatio(lightInk, mix('#f2f2f2', accent, 0.12))).toBeGreaterThanOrEqual(4.5)
-      expect(contrastRatio(darkInk, mix('#0b0b24', accent, 0.25))).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(lightInk, mix('#f2f5fa', accent, 0.12))).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(darkInk, mix('#182d57', accent, 0.25))).toBeGreaterThanOrEqual(4.5)
     }
 
     stop()
