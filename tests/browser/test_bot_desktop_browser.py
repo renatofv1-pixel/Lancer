@@ -101,6 +101,17 @@ def test_dock_browser_caps_its_disk_cache():
     assert 0 < int(cap.split("=", 1)[1]) <= 512 * 1024 * 1024
 
 
+def test_agent_and_dock_browser_both_fill_the_screen(monkeypatch):
+    """The persistent profile restores its last window size; without the flag one small window stays small."""
+    from browser.launcher import build_chromium_argv
+
+    monkeypatch.setattr("browser.session_cloud.chromium_args", list)
+    agent = build_chromium_argv("/opt/chrome", "/p/dir", packaged=False, headed=True, sandbox_bypass=False,
+                                extra_args=browser.SHARED_PROFILE_ARGS)
+    assert "--start-maximized" in agent
+    assert "--start-maximized" in browser.dock_argv("/opt/chrome", "/p/dir")
+
+
 def _fake_running_instance(user_data_dir, pid: int, port: int) -> None:
     (user_data_dir / "DevToolsActivePort").write_text(f"{port}\n/devtools/browser/abc\n", encoding="utf-8")
     os.symlink(f"host-{pid}", user_data_dir / "SingletonLock")
